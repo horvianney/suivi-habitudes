@@ -120,6 +120,31 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .habit-summary strong{min-width:42px;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:21px}
 .habit-summary .bar{flex:1}
 .habit-summary-note{margin:8px 0 0;color:var(--mut);font-size:11px}
+.pomodoro-intro{text-align:center}
+.pomodoro-kicker{color:var(--acc);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.pomodoro-intro h2{justify-content:center;margin:5px 0;font-size:24px}
+.pomodoro-intro p{margin:0;color:var(--mut);font-size:14px}
+.pomodoro-phases{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0}
+.pomodoro-phases button{padding:8px 12px;background:var(--bg);color:var(--mut);font-size:13px}
+.pomodoro-phases button.on{background:var(--accb);color:var(--acc)}
+.pomodoro-stage{display:grid;justify-items:center;gap:14px;padding:8px 0 18px}
+.pomodoro-ring{position:relative;display:grid;place-items:center;width:min(64vw,260px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--acc) 0% var(--progress),var(--line) var(--progress) 100%)}
+.pomodoro-ring:before{position:absolute;inset:12px;border:1px solid var(--line);border-radius:50%;background:var(--card);content:""}
+.pomodoro-ring-content{position:relative;display:grid;justify-items:center;line-height:1.15}
+.pomodoro-time{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(48px,8vw,72px);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.pomodoro-phase-label{margin-top:7px;color:var(--mut);font-size:13px}
+.pomodoro-status{color:var(--mut);font-size:13px}
+.pomodoro-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+.pomodoro-controls button{min-width:120px}
+.pomodoro-summary{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;color:var(--mut);font-size:13px}
+.pomodoro-summary strong{color:var(--ink)}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.settings-grid label{display:grid;gap:5px;color:var(--mut);font-size:13px}
+.settings-grid input{width:100%}
+.settings-note{margin:10px 0 0;color:var(--mut);font-size:12px}
+.settings-error{margin:10px 0 0;color:var(--dan);font-size:13px}
+.insight-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--acc);font-size:13px}
+.insight-link:hover{border-color:var(--acc);background:var(--accb)}
 .grid{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:8px}
 .grid button{aspect-ratio:1;padding:0;border-radius:5px;background:var(--line);color:var(--mut);font-size:11px;font-weight:400}
 .grid button.on{background:var(--ok);color:#fff}.grid button.t{outline:2px solid var(--acc)}
@@ -140,7 +165,7 @@ textarea{width:100%;height:110px;margin-top:8px;font:12px monospace;background:v
 .page-header .app-status{margin-top:10px}
 .app-status[hidden]{display:none}
 .app-status button{flex:none;padding:6px 10px;font-size:13px}
-@media(max-width:480px){.activity-edit{grid-template-columns:1fr}.history-item>span{flex-basis:100%}}
+@media(max-width:480px){.activity-edit,.settings-grid{grid-template-columns:1fr}.history-item>span{flex-basis:100%}.pomodoro-phases{gap:5px}.pomodoro-phases button{padding:8px 9px;font-size:12px}}
 @media(max-width:1199px){
  .app-shell{grid-template-columns:240px minmax(0,1fr);gap:18px;padding:16px}
  .sidebar{padding:22px 14px}
@@ -156,7 +181,7 @@ textarea{width:100%;height:110px;margin-top:8px;font:12px monospace;background:v
  .page-header h1{font-size:25px}
  .insights-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:min(100%,720px);margin:14px auto 0}
  #nav{position:fixed;z-index:40;right:0;bottom:0;left:0;display:flex;justify-content:center;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card);box-shadow:0 -8px 24px rgba(15,27,45,.08)}
- #nav button{flex:1;justify-content:center;gap:7px;max-width:180px;padding:9px 7px;border:0;border-radius:10px;color:var(--mut);font-size:12px}
+ #nav button{flex:1;flex-direction:column;justify-content:center;gap:2px;max-width:180px;padding:5px 4px;border:0;border-radius:10px;color:var(--mut);font-size:10px}
  #nav button:hover{background:var(--bg);color:var(--ink)}
  #nav button.on{background:var(--accb);color:var(--acc)}
  #nav button svg{width:18px;height:18px;color:inherit}
@@ -180,7 +205,8 @@ textarea{width:100%;height:110px;margin-top:8px;font:12px monospace;background:v
 </div>
 <script>
 const K='suivi.v1',BK='suivi.v1.backup',CATS=['Code','Apprentissage','Business','Sport','Repos','Autre'];
-let S={habits:[],acts:[],run:null,goals:{habits:{},cats:{}},notes:{}},tab='today',statRange=30,storageError='',noteSaveTimer=null,noteDay='',calendarMonth=null,calendarOpen=false,calendarFocusTarget='',historyLimit=20,editingActivityId=null,editingActivityCategory='Code',activityEditError='',activityCategory='Code',goalCategory='Code',openDropdownId='';
+const defaultPomodoro=()=>({focusMinutes:25,shortBreakMinutes:5,longBreakMinutes:15,longBreakEvery:4,completedSessions:0,phase:'focus',remainingMs:25*60000,running:false,startedAt:0});
+let S={habits:[],acts:[],run:null,goals:{habits:{},cats:{}},notes:{},pomodoro:defaultPomodoro()},tab='today',statRange=30,storageError='',noteSaveTimer=null,noteDay='',calendarMonth=null,calendarOpen=false,calendarFocusTarget='',historyLimit=20,editingActivityId=null,editingActivityCategory='Code',activityEditError='',activityCategory='Code',goalCategory='Code',openDropdownId='',pomodoroSettingsError='';
 
 const isPlainObject=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const validDateKey=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(new Date(v+'T12:00:00').getTime());
@@ -210,7 +236,28 @@ function validateData(value){
   if(!validDateKey(day)||typeof text!=='string'||text.length>4000){errors.push('Une note quotidienne est invalide.');return false}
   return true;
  })): (value.notes===undefined?{}:(errors.push('Les notes quotidiennes sont invalides.'),{}));
- return {ok:errors.length===0,errors,value:{habits,acts,run,goals:{habits:habitGoals,cats:catGoals},notes}};
+ const defaultPomo=defaultPomodoro(),sourcePomo=value.pomodoro===undefined?defaultPomo:value.pomodoro;
+ let pomodoro=defaultPomo;
+ if(!isPlainObject(sourcePomo))errors.push('Les réglages Pomodoro sont invalides.');
+ else{
+  const candidate={...defaultPomo,...sourcePomo};
+  const validPhase=['focus','shortBreak','longBreak'].includes(candidate.phase);
+  if(!Number.isInteger(candidate.focusMinutes)||candidate.focusMinutes<1||candidate.focusMinutes>120||
+     !Number.isInteger(candidate.shortBreakMinutes)||candidate.shortBreakMinutes<1||candidate.shortBreakMinutes>60||
+     !Number.isInteger(candidate.longBreakMinutes)||candidate.longBreakMinutes<1||candidate.longBreakMinutes>120||
+     !Number.isInteger(candidate.longBreakEvery)||candidate.longBreakEvery<2||candidate.longBreakEvery>10||
+     !Number.isInteger(candidate.completedSessions)||candidate.completedSessions<0||candidate.completedSessions>1000000||
+     !validPhase||!Number.isFinite(candidate.remainingMs)||candidate.remainingMs<0||candidate.remainingMs>120*60000||
+     typeof candidate.running!=='boolean'||!Number.isFinite(candidate.startedAt)||candidate.startedAt<0||
+     (candidate.running&&candidate.startedAt===0)){
+   errors.push('Les réglages Pomodoro sont invalides.');
+  }else pomodoro={
+   focusMinutes:candidate.focusMinutes,shortBreakMinutes:candidate.shortBreakMinutes,longBreakMinutes:candidate.longBreakMinutes,
+   longBreakEvery:candidate.longBreakEvery,completedSessions:candidate.completedSessions,phase:candidate.phase,
+   remainingMs:candidate.remainingMs,running:candidate.running,startedAt:candidate.startedAt
+  };
+ }
+ return {ok:errors.length===0,errors,value:{habits,acts,run,goals:{habits:habitGoals,cats:catGoals},notes,pomodoro}};
 }
 
 function loadState(){
@@ -248,6 +295,9 @@ calendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dur=ms=>{const m=Math.round(ms/60000);return m>=60?Math.floor(m/60)+' h '+pad(m%60):m+' min'};
+function pomodoroDuration(phase){const p=S.pomodoro;return (phase==='focus'?p.focusMinutes:phase==='longBreak'?p.longBreakMinutes:p.shortBreakMinutes)*60000}
+function pomodoroRemaining(){const p=S.pomodoro;return p.running?Math.max(0,Math.min(p.remainingMs,p.remainingMs-(Date.now()-p.startedAt))):p.remainingMs}
+function formatPomodoroTime(ms){const seconds=Math.ceil(Math.max(0,ms)/1000);return pad(Math.floor(seconds/60))+':'+pad(seconds%60)}
 const localInputDate=ms=>{const d=new Date(ms);return Number.isFinite(d.getTime())?`${dk(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`:''};
 const dateFromKey=key=>{const [y,m,d]=key.split('-').map(Number);return new Date(y,m-1,d)};
 function vNoteCalendar(){
@@ -326,7 +376,7 @@ function vStats(){
  const cat={};S.acts.filter(a=>wk.has(actDay(a))).forEach(a=>cat[a.cat]=(cat[a.cat]||0)+a.end-a.start);
  const cm=Math.max(...Object.values(cat),1),tot=per.reduce((a,b)=>a+b,0);
  const J=['di','lu','ma','me','je','ve','sa'];
- let h=`<section class="card"><h2>Temps par jour <span class="mut">${dur(tot)} sur 7 jours</span></h2><div class="cols">${per.map((p,i)=>`<div title="${dur(p)}"><i style="height:${Math.round(p/mx*100)}%"></i>${J[days[i].getDay()]}</div>`).join('')}</div></section>`;
+ let h=`<section class="card"><h2>Analyses détaillées</h2><p class="mut">Retrouvez les tendances longues et les détails de vos activités.</p><div class="f"><button class="g" data-a="tab" data-id="today">Retour au tableau de bord</button></div></section><section class="card"><h2>Temps par jour <span class="mut">${dur(tot)} sur 7 jours</span></h2><div class="cols">${per.map((p,i)=>`<div title="${dur(p)}"><i style="height:${Math.round(p/mx*100)}%"></i>${J[days[i].getDay()]}</div>`).join('')}</div></section>`;
  const now=new Date(),rangeFrom=addD(now,-statRange+1);
  const periodActs=S.acts.filter(a=>new Date(a.start)>=rangeFrom&&new Date(a.start)<=now);
  const periodTotal=periodActs.reduce((sum,a)=>sum+a.end-a.start,0);
@@ -353,9 +403,23 @@ function vStats(){
  }).join('');
  h+=`</section>`;
  h+=vActivityHistory();
- h+=`<section class="card"><h2>Sauvegarde</h2>`;
+ return h;
+}
+function vPomodoro(){
+ const p=S.pomodoro,labels={focus:'Concentration',shortBreak:'Pause courte',longBreak:'Pause longue'};
+ const remaining=pomodoroRemaining(),duration=pomodoroDuration(p.phase),progress=Math.max(0,Math.min(100,(1-remaining/duration)*100));
+ const status=p.running?'Session en cours':remaining<duration?'En pause':'Prêt à démarrer';
+ let h=`<section class="card"><div class="pomodoro-intro"><span class="pomodoro-kicker">Méthode CALME</span><h2>Pomodoro</h2><p>Avancez par sessions de concentration et pauses régulières.</p></div><div class="pomodoro-phases">${[['focus','Concentration'],['shortBreak','Pause courte'],['longBreak','Pause longue']].map(([key,label])=>`<button class="${p.phase===key?'on':''}" data-a="pomoPhase" data-id="${key}" aria-pressed="${p.phase===key}">${label}</button>`).join('')}</div><div class="pomodoro-stage"><div class="pomodoro-ring" id="pomodoroRing" style="--progress:${progress}%"><div class="pomodoro-ring-content"><strong class="pomodoro-time" id="pomodoroTimer" aria-live="off">${formatPomodoroTime(remaining)}</strong><span class="pomodoro-phase-label">${labels[p.phase]}</span></div></div><span class="pomodoro-status" role="status" aria-live="polite">${status}</span></div><div class="pomodoro-controls">${p.running?'<button data-a="pomoPause">Mettre en pause</button>':'<button data-a="pomoStart">'+(remaining<duration?'Reprendre':'Démarrer')+'</button>'}<button class="g" data-a="pomoReset">Réinitialiser</button><button class="g" data-a="pomoSkip">Passer à la suite</button></div><div class="pomodoro-summary"><strong>${p.completedSessions}</strong><span>session(s) terminée(s)</span><span>·</span><span>Pause longue toutes les ${p.longBreakEvery}</span></div></section>`;
+ h+=`<section class="card"><h2>Un rythme simple</h2><p class="mut">Concentrez-vous sur une seule tâche, puis prenez une pause. Après ${p.longBreakEvery} sessions, le minuteur propose une pause longue.</p><div class="f"><button class="g" data-a="tab" data-id="settings">Ajuster les durées</button></div></section>`;
+ return h;
+}
+function vSettings(){
+ const p=S.pomodoro;
+ let h=`<section class="card"><h2>Réglages Pomodoro</h2><p class="mut">Personnalisez la durée de concentration et des pauses.</p><div class="settings-grid"><label for="pomoFocus">Concentration (minutes)<input id="pomoFocus" type="number" min="1" max="120" step="1" value="${p.focusMinutes}"></label><label for="pomoShort">Pause courte (minutes)<input id="pomoShort" type="number" min="1" max="60" step="1" value="${p.shortBreakMinutes}"></label><label for="pomoLong">Pause longue (minutes)<input id="pomoLong" type="number" min="1" max="120" step="1" value="${p.longBreakMinutes}"></label><label for="pomoInterval">Pause longue après (sessions)<input id="pomoInterval" type="number" min="2" max="10" step="1" value="${p.longBreakEvery}"></label></div>`;
+ if(pomodoroSettingsError)h+=`<p class="settings-error" role="alert">${esc(pomodoroSettingsError)}</p>`;
+ h+=`<div class="f"><button data-a="savePomoSettings">Enregistrer les durées</button></div><p class="settings-note">L’enregistrement remet à zéro le minuteur de la phase en cours.</p></section><section class="card"><h2>Sauvegarde des données</h2>`;
  if(storageError)h+=`<p style="color:var(--dan)">${esc(storageError)}</p>`;
- h+=`<p class="mut">Les données restent dans ce navigateur. Téléchargez une sauvegarde pour les conserver ailleurs.</p><div class="f"><button class="g" data-a="exp">Exporter les données</button><button class="g" data-a="imp">Importer un fichier</button><button class="g" data-a="restore">Restaurer la sauvegarde</button></div><input type="file" id="importFile" accept=".json,application/json" hidden><div id="ex"></div></section>`;
+ h+=`<p class="mut">Vos données restent dans ce navigateur. Exportez une copie ou restaurez une sauvegarde.</p><div class="f"><button class="g" data-a="exp">Exporter les données</button><button class="g" data-a="imp">Importer un fichier</button><button class="g" data-a="restore">Restaurer la sauvegarde</button></div><input type="file" id="importFile" accept=".json,application/json" hidden><div id="ex"></div></section>`;
  return h;
 }
 function vInsights(){
@@ -374,20 +438,40 @@ function vInsights(){
  h+=`<section class="insight-card"><div class="insight-card-heading"><h3>Activité du jour</h3><span>${todayActs.length} ${todayActs.length===1?'activité':'activités'}</span></div><div class="donut-wrap"><div class="donut-chart" style="background:conic-gradient(${donutStops})" role="img" aria-label="Temps aujourd’hui : ${dur(totalToday)}"><div class="donut-center"><strong>${dur(totalToday)}</strong><span>aujourd’hui</span></div></div></div>`;
  h+=categories.length?`<ul class="insight-legend">${categories.map(item=>`<li><span class="legend-label"><i style="background:${item.color}"></i>${esc(item.name)}</span><strong>${dur(item.time)}</strong></li>`).join('')}</ul>`:'<p class="insight-empty">Ajoutez une activité pour voir sa répartition.</p>';
  h+=`</section><section class="insight-card"><div class="insight-card-heading"><h3>Cette semaine</h3><span>7 derniers jours</span></div><div class="week-total">${dur(weekTotal)}</div><div class="week-chart" role="img" aria-label="Temps par jour sur les sept derniers jours">${dayTotals.map((value,index)=>{const height=value?Math.max(value/weekMax*100,5):0;return `<div class="week-column" title="${weekdays[days[index].getDay()]} : ${dur(value)}"><div class="week-track"><i style="height:${height}%"></i></div><span>${weekdays[days[index].getDay()]}</span></div>`}).join('')}</div></section>`;
- h+=`<section class="insight-card"><div class="insight-card-heading"><h3>Habitudes du jour</h3><span>${completed}/${S.habits.length}</span></div><div class="habit-summary"><strong>${habitPct}%</strong><div class="bar"><i style="width:${habitPct}%;background:var(--ok)"></i></div></div><p class="habit-summary-note">${S.habits.length?'Habitudes terminées aujourd’hui':'Ajoutez une habitude pour suivre votre régularité.'}</p></section>`;
+ h+=`<section class="insight-card"><div class="insight-card-heading"><h3>Habitudes du jour</h3><span>${completed}/${S.habits.length}</span></div><div class="habit-summary"><strong>${habitPct}%</strong><div class="bar"><i style="width:${habitPct}%;background:var(--ok)"></i></div></div><p class="habit-summary-note">${S.habits.length?'Habitudes terminées aujourd’hui':'Ajoutez une habitude pour suivre votre régularité.'}</p></section><button class="insight-link" data-a="tab" data-id="${tab==='stats'?'today':'stats'}">${tab==='stats'?'Retour au tableau de bord':'Analyses détaillées'} <span aria-hidden="true">→</span></button>`;
  return h;
 }
 function render(){
  const d=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
- $('ttl').textContent={today:d.charAt(0).toUpperCase()+d.slice(1),habits:'Habitudes',stats:'Statistiques'}[tab];
- $('v').innerHTML=tab==='today'?vToday():tab==='habits'?vHabits():vStats();
+ $('ttl').textContent={today:d.charAt(0).toUpperCase()+d.slice(1),habits:'Habitudes',pomodoro:'Pomodoro',settings:'Paramètres',stats:'Analyses détaillées'}[tab];
+ $('v').innerHTML=tab==='today'?vToday():tab==='habits'?vHabits():tab==='pomodoro'?vPomodoro():tab==='settings'?vSettings():vStats();
  const icons={
   today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17M8 14h.01M12 14h.01M16 14h.01"/></svg>',
   habits:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="m8 12 2.5 2.5L16 9M9 2.5v3M15 2.5v3"/></svg>',
-  stats:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-8M22 20H2"/></svg>'
+  pomodoro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="13" r="8.5"/><path d="M12 8v5l3 2M9 2h6M18.5 5.5l1.5 1.5"/></svg>',
+  settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 1 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 1 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 1 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 1 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 1 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>'
  };
- $('nav').innerHTML=[['today','Aujourd’hui'],['habits','Habitudes'],['stats','Statistiques']].map(([k,label])=>`<button data-a="tab" data-id="${k}" class="${k===tab?'on':''}" aria-current="${k===tab?'page':'false'}">${icons[k]}<span>${label}</span>${k===tab?'<i class="nav-indicator" aria-hidden="true"></i>':''}</button>`).join('');
+ $('nav').innerHTML=[['today','Aujourd’hui'],['habits','Habitudes'],['pomodoro','Pomodoro'],['settings','Paramètres']].map(([k,label])=>`<button data-a="tab" data-id="${k}" class="${k===tab?'on':''}" aria-current="${k===tab?'page':'false'}">${icons[k]}<span>${label}</span>${k===tab?'<i class="nav-indicator" aria-hidden="true"></i>':''}</button>`).join('');
  $('insights').innerHTML=vInsights();
+}
+function advancePomodoro(){
+ const p=S.pomodoro;
+ if(p.phase==='focus'){
+  p.completedSessions++;
+  p.phase=p.completedSessions%p.longBreakEvery===0?'longBreak':'shortBreak';
+ }else p.phase='focus';
+ p.running=false;p.startedAt=0;p.remainingMs=pomodoroDuration(p.phase);
+ save();render();
+}
+function updatePomodoroClock(){
+ const p=S.pomodoro;
+ if(!p.running)return;
+ const remaining=pomodoroRemaining();
+ if(remaining<=0){advancePomodoro();return}
+ const timer=$('pomodoroTimer');
+ if(timer)timer.textContent=formatPomodoroTime(remaining);
+ const ring=$('pomodoroRing');
+ if(ring)ring.style.setProperty('--progress',`${Math.max(0,Math.min(100,(1-remaining/pomodoroDuration(p.phase))*100))}%`);
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');
@@ -399,6 +483,21 @@ document.addEventListener('click',e=>{
  const a=b.dataset.a,id=b.dataset.id,t=T();
  if(openDropdownId&&!b.closest('.category-dropdown'))openDropdownId='';
  if(a==='tab'){tab=id;editingActivityId=null;activityEditError='';calendarOpen=false;openDropdownId=''}
+ else if(a==='pomoStart'){const p=S.pomodoro;if(p.remainingMs<=0)p.remainingMs=pomodoroDuration(p.phase);p.running=true;p.startedAt=Date.now()}
+ else if(a==='pomoPause'){const p=S.pomodoro;p.remainingMs=pomodoroRemaining();p.running=false;p.startedAt=0}
+ else if(a==='pomoReset'){const p=S.pomodoro;p.running=false;p.startedAt=0;p.remainingMs=pomodoroDuration(p.phase)}
+ else if(a==='pomoSkip'){const p=S.pomodoro;p.phase=p.phase==='focus'?'shortBreak':'focus';p.running=false;p.startedAt=0;p.remainingMs=pomodoroDuration(p.phase)}
+ else if(a==='pomoPhase'&&['focus','shortBreak','longBreak'].includes(id)){const p=S.pomodoro;p.phase=id;p.running=false;p.startedAt=0;p.remainingMs=pomodoroDuration(p.phase)}
+ else if(a==='savePomoSettings'){
+  const fields=[$('pomoFocus'),$('pomoShort'),$('pomoLong'),$('pomoInterval')],values=fields.map(field=>Number(field.value)),limits=[[1,120],[1,60],[1,120],[2,10]];
+  if(fields.some((field,index)=>!field.value.trim()||!field.checkValidity()||!Number.isInteger(values[index])||values[index]<limits[index][0]||values[index]>limits[index][1])){
+   pomodoroSettingsError='Vérifiez les durées et les limites indiquées.';
+   render();return;
+  }
+  const p=S.pomodoro;
+  p.focusMinutes=values[0];p.shortBreakMinutes=values[1];p.longBreakMinutes=values[2];p.longBreakEvery=values[3];
+  p.running=false;p.startedAt=0;p.remainingMs=pomodoroDuration(p.phase);pomodoroSettingsError='';
+ }
  else if(a==='range'){statRange=parseInt(id,10)===90?90:30}
  else if(a==='dropdowntoggle'){calendarOpen=false;openDropdownId=openDropdownId===id?'':id;calendarFocusTarget=`dropdown-${id}`}
  else if(a==='dropdownselect'){
@@ -500,7 +599,7 @@ document.addEventListener('change',async e=>{
  }catch(error){alert('Le fichier n’est pas un JSON valide.')}
  e.target.value='';
 });
-setInterval(()=>{const el=$('el');if(el&&S.run)el.textContent=clock(Date.now()-S.run.start)},1000);
+setInterval(()=>{const el=$('el');if(el&&S.run)el.textContent=clock(Date.now()-S.run.start);updatePomodoroClock()},1000);
 let installPrompt=null;
 function updateAppStatus(message,showInstall){
  const el=$('appStatus');

@@ -74,6 +74,8 @@ Ce fichier journalise les mises à jour applicatives, les décisions techniques 
 - Adaptation aux écrans intermédiaires et aux téléphones avec navigation inférieure et panneaux empilés; cache PWA actualisé.
 - Adoption de F-Mind comme nom du site et de la méthode CALME comme signature de productivité dans l’interface et la PWA.
 - Élargissement de la barre latérale sur ordinateur et tablette pour donner plus d’espace à la navigation.
+- Ajout d’un minuteur Pomodoro configurable, avec pauses courtes/longues, progression circulaire et sauvegarde persistante.
+- Remplacement de l’onglet Statistiques par Paramètres; les analyses détaillées restent accessibles depuis le panneau latéral.
 - Conservation des sauvegardes/imports existants avec une migration automatique vers une collection de notes vide.
 - Validation : scénario simulé couvrant la sauvegarde d’une note, la migration d’anciennes données et la modification d’une activité.
 - Validation visuelle et interactive du calendrier : mois en français, sélection d’une date passée et retour à aujourd’hui.
