@@ -65,6 +65,7 @@ Ce fichier journalise les mises à jour applicatives, les décisions techniques 
 - Ajout de notes quotidiennes datées, consultables et modifiables depuis le sélecteur de date.
 - Remplacement du calendrier natif par un calendrier intégré, localisé en français et cohérent avec le thème clair/sombre.
 - Navigation par mois, bouton « Aujourd’hui », jours futurs désactivés et fermeture avec Échap ou clic extérieur.
+- Remplacement des menus natifs de catégorie par des menus intégrés, cohérents avec le calendrier et utilisables au clavier; mise à jour du cache PWA hors ligne.
 - Enregistrement automatique des notes et sauvegarde immédiate lors du changement de champ ou de la fermeture.
 - Ajout d’un historique paginé des activités.
 - Modification du nom, de la catégorie, de l’heure de début et de fin d’une activité.

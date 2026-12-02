@@ -48,6 +48,17 @@ input[type=text],input[type=number],input[type=date],select{font:inherit;color:v
 .date-picker-day:disabled{opacity:.28;cursor:not-allowed}
 .date-picker-foot{display:flex;justify-content:flex-end;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
 .date-picker-foot button{padding:7px 10px}
+.category-dropdown{position:relative;flex:0 1 160px;min-width:0}
+.activity-edit .category-dropdown{width:100%;flex:1}
+.category-dropdown-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);text-align:left}
+.category-dropdown-trigger:hover{border-color:var(--acc)}
+.category-dropdown-trigger span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.category-dropdown-trigger svg{flex:none;color:var(--mut)}
+.category-dropdown-menu{position:absolute;z-index:25;top:calc(100% + 6px);left:0;width:max(100%,190px);max-width:calc(100vw - 64px);max-height:min(45vh,280px);overflow-y:auto;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:0 8px 24px rgba(15,27,45,.18)}
+.category-dropdown.opens-up .category-dropdown-menu{top:auto;bottom:calc(100% + 6px)}
+.category-dropdown-option{display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 10px;border-radius:7px;background:transparent;color:var(--ink);font-weight:500;text-align:left}
+.category-dropdown-option:hover,.category-dropdown-option[aria-pressed="true"]{background:var(--accb);color:var(--acc)}
+.category-dropdown-option svg{color:var(--acc)}
 button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 14px;background:var(--acc);color:#fff;cursor:pointer}
 button.g{background:var(--accb);color:var(--acc)}button.x{background:none;color:var(--mut);padding:4px 8px;font-weight:400}
 button.stop{background:var(--dan)}
@@ -70,6 +81,7 @@ textarea{width:100%;height:110px;margin-top:8px;font:12px monospace;background:v
 .activity-edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 14px}
 .activity-edit label{display:flex;flex-direction:column;gap:4px;color:var(--mut);font-size:13px}
 .activity-edit input,.activity-edit select{width:100%}
+.activity-edit-field{display:flex;flex-direction:column;gap:4px;color:var(--mut);font-size:13px}
 .edit-error{color:var(--dan);font-size:14px}
 .app-status{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;color:var(--mut);font-size:13px}
 .app-status[hidden]{display:none}
@@ -81,7 +93,7 @@ textarea{width:100%;height:110px;margin-top:8px;font:12px monospace;background:v
 <nav id="nav"></nav>
 <script>
 const K='suivi.v1',BK='suivi.v1.backup',CATS=['Code','Apprentissage','Business','Sport','Repos','Autre'];
-let S={habits:[],acts:[],run:null,goals:{habits:{},cats:{}},notes:{}},tab='today',statRange=30,storageError='',noteSaveTimer=null,noteDay='',calendarMonth=null,calendarOpen=false,calendarFocusTarget='',historyLimit=20,editingActivityId=null,activityEditError='';
+let S={habits:[],acts:[],run:null,goals:{habits:{},cats:{}},notes:{}},tab='today',statRange=30,storageError='',noteSaveTimer=null,noteDay='',calendarMonth=null,calendarOpen=false,calendarFocusTarget='',historyLimit=20,editingActivityId=null,editingActivityCategory='Code',activityEditError='',activityCategory='Code',goalCategory='Code',openDropdownId='';
 
 const isPlainObject=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const validDateKey=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(new Date(v+'T12:00:00').getTime());
@@ -166,11 +178,14 @@ function vNoteCalendar(){
  h+=`</div><div class="date-picker-foot"><button class="g" type="button" data-a="notetoday">Aujourd’hui</button></div></div>`;
  return h;
 }
+function vCategoryDropdown(id,value){
+ const options=`<div class="category-dropdown-menu" id="menu-${id}" role="group" aria-label="Catégorie" ${openDropdownId===id?'':'hidden'}>${CATS.map(category=>`<button class="category-dropdown-option" type="button" data-a="dropdownselect" data-id="${id}" data-value="${esc(category)}" aria-pressed="${category===value}"><span>${esc(category)}</span>${category===value?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>':''}</button>`).join('')}</div>`;
+ return `<div class="category-dropdown${id==='cat'?'':' opens-up'}"><input type="hidden" id="${id}" value="${esc(value)}"><button class="category-dropdown-trigger" type="button" id="dropdown-${id}" data-a="dropdowntoggle" data-id="${id}" aria-expanded="${openDropdownId===id}" aria-controls="menu-${id}"><span>${esc(value)}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>${options}</div>`;
+}
 const clock=ms=>{const s=Math.floor(ms/1000);return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)};
 const actDay=a=>dk(new Date(a.start));
 const streak=h=>{let d=new Date();if(!h.days[dk(d)])d=addD(d,-1);let n=0;while(h.days[dk(d)]){n++;d=addD(d,-1)}return n};
 const sumRange=(from,to)=>S.acts.filter(a=>{const d=actDay(a);return d>=dk(from)&&d<=dk(to)}).reduce((sum,a)=>sum+a.end-a.start,0);
-const opts=()=>CATS.map(c=>`<option>${c}</option>`).join('');
 const $=id=>document.getElementById(id);
 
 loadState();
@@ -183,7 +198,7 @@ function vToday(){
  h+=hs.length?hs.map(x=>`<label class="row"><input type="checkbox" data-a="tog" data-id="${x.id}" ${x.days[t]?'checked':''}><span>${esc(x.name)}</span><small class="mut">${streak(x)} j de suite</small></label>`).join(''):'<p class="mut">Aucune habitude pour l’instant. Ajoutez la première dans l’onglet Habitudes.</p>';
  h+=`</section><section class="card"><h2>Activité</h2>`;
  if(S.run){h+=`<div class="mut">${esc(S.run.label)} (${esc(S.run.cat)})</div><div class="big" id="el">${clock(Date.now()-S.run.start)}</div><button class="stop" data-a="stop">Arrêter et enregistrer</button>`}
- else{h+=`<div class="f"><input type="text" id="lbl" placeholder="Que faites-vous ?"><select id="cat">${opts()}</select></div><div class="f"><button data-a="start">Démarrer le chrono</button><input type="number" id="min" min="1" placeholder="min"><button class="g" data-a="addm">Ajouter manuellement</button></div>`}
+ else{h+=`<div class="f"><input type="text" id="lbl" placeholder="Que faites-vous ?">${vCategoryDropdown('cat',activityCategory)}</div><div class="f"><button data-a="start">Démarrer le chrono</button><input type="number" id="min" min="1" placeholder="min"><button class="g" data-a="addm">Ajouter manuellement</button></div>`}
  h+=`</section><section class="card"><h2>Aujourd’hui <span class="mut">${dur(tot)} au total</span></h2>`;
  h+=acts.length?acts.map(a=>`<div class="row"><span>${esc(a.label)} <small class="mut">${esc(a.cat)}</small></span><small class="mut">${dur(a.end-a.start)}</small><button class="x" data-a="dela" data-id="${a.id}" aria-label="Supprimer">✕</button></div>`).join(''):'<p class="mut">Aucune activité enregistrée aujourd’hui.</p>';
  const selectedDate=dateFromKey(noteDay),rawDateLabel=selectedDate.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),dateLabel=rawDateLabel.charAt(0).toUpperCase()+rawDateLabel.slice(1);
@@ -208,7 +223,7 @@ function vActivityHistory(){
   let item=`<div class="row history-item"><span>${esc(a.label)} <small class="mut">${esc(a.cat)} · ${new Date(a.start).toLocaleString('fr-FR')}</small></span><small class="mut">${dur(a.end-a.start)}</small>`;
   item+=`<button class="g" data-a="editact" data-id="${id}">${editing?'Fermer':'Modifier'}</button><button class="x" data-a="dela" data-id="${id}" aria-label="Supprimer l’activité ${esc(a.label)}">✕</button></div>`;
   if(editing){
-   item+=`<div class="activity-edit"><label>Nom<input type="text" id="editLabel" maxlength="200" value="${esc(a.label)}"></label><label>Catégorie<select id="editCat">${CATS.map(c=>`<option value="${esc(c)}" ${c===a.cat?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label>Début<input type="datetime-local" id="editStart" value="${localInputDate(a.start)}"></label><label>Fin<input type="datetime-local" id="editEnd" value="${localInputDate(a.end)}"></label></div>`;
+   item+=`<div class="activity-edit"><label>Nom<input type="text" id="editLabel" maxlength="200" value="${esc(a.label)}"></label><div class="activity-edit-field"><span>Catégorie</span>${vCategoryDropdown('editCat',editingActivityCategory)}</div><label>Début<input type="datetime-local" id="editStart" value="${localInputDate(a.start)}"></label><label>Fin<input type="datetime-local" id="editEnd" value="${localInputDate(a.end)}"></label></div>`;
    if(activityEditError) item+=`<p class="edit-error">${esc(activityEditError)}</p>`;
    item+=`<div class="f"><button data-a="saveact" data-id="${id}">Enregistrer</button><button class="g" data-a="cancelact">Annuler</button></div>`;
   }
@@ -243,7 +258,7 @@ function vStats(){
  h+=hExtra;
  h+=`<section class="card"><h2>Par catégorie</h2>${Object.keys(cat).length?Object.entries(cat).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="cat"><b>${esc(c)}</b><div class="bar"><i style="width:${v/cm*100}%"></i></div><span class="mut">${dur(v)}</span></div>`).join(''):'<p class="mut">Pas encore de données cette semaine.</p>'}</section>`;
  h+=`<section class="card"><h2>Régularité des habitudes</h2>${S.habits.length?S.habits.map(x=>{const r=days.filter(d=>x.days[dk(d)]).length,goal=x.goal||S.goals.habits[x.id]||7;return `<div class="cat"><b>${esc(x.name)}</b><div class="bar"><i style="width:${Math.min(r/goal*100,100)}%;background:var(--ok)"></i></div><span class="mut">${r}/${goal}</span></div>`}).join(''):'<p class="mut">Aucune habitude suivie.</p>'}</section>`;
- h+=`<section class="card"><h2>Objectifs par catégorie</h2><div class="f"><select id="goalCat">${opts()}</select><input type="number" id="goalMinutes" min="1" placeholder="Minutes / semaine"></div><div class="f"><button class="g" data-a="savecatgoal">Définir l’objectif</button></div>`;
+ h+=`<section class="card"><h2>Objectifs par catégorie</h2><div class="f">${vCategoryDropdown('goalCat',goalCategory)}<input type="number" id="goalMinutes" min="1" placeholder="Minutes / semaine"></div><div class="f"><button class="g" data-a="savecatgoal">Définir l’objectif</button></div>`;
  h+=CATS.map(c=>{
   const minutes=S.goals.cats[c]||0;if(!minutes)return '';
   const actual=Math.round(cat[c]/60000)||0,pct=Math.min(actual/minutes*100,100);
@@ -266,11 +281,22 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');
  if(!b){
   if(calendarOpen&&!e.target.closest('.note-date-field')){calendarOpen=false;const picker=$('noteCalendar'),toggle=$('noteDateToggle');if(picker)picker.remove();if(toggle)toggle.setAttribute('aria-expanded','false')}
+  if(openDropdownId&&!e.target.closest('.category-dropdown')){const menu=$(`menu-${openDropdownId}`),toggle=$(`dropdown-${openDropdownId}`);if(menu)menu.hidden=true;if(toggle)toggle.setAttribute('aria-expanded','false');openDropdownId=''}
   return;
  }
  const a=b.dataset.a,id=b.dataset.id,t=T();
- if(a==='tab'){tab=id;editingActivityId=null;activityEditError=''}
+ if(openDropdownId&&!b.closest('.category-dropdown'))openDropdownId='';
+ if(a==='tab'){tab=id;editingActivityId=null;activityEditError='';calendarOpen=false;openDropdownId=''}
  else if(a==='range'){statRange=parseInt(id,10)===90?90:30}
+ else if(a==='dropdowntoggle'){calendarOpen=false;openDropdownId=openDropdownId===id?'':id;calendarFocusTarget=`dropdown-${id}`}
+ else if(a==='dropdownselect'){
+  const value=b.dataset.value,input=$(id);
+  if(input)input.value=value;
+  if(id==='cat')activityCategory=value;
+  else if(id==='goalCat')goalCategory=value;
+  else if(id==='editCat')editingActivityCategory=value;
+  openDropdownId='';calendarFocusTarget=`dropdown-${id}`;
+ }
  else if(a==='calendartoggle'){calendarOpen=!calendarOpen;if(calendarOpen){const d=dateFromKey(noteDay);calendarMonth=new Date(d.getFullYear(),d.getMonth(),1)}calendarFocusTarget='noteDateToggle'}
  else if(a==='calendarprev'||a==='calendarnext'){
   const nextMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+(a==='calendarprev'?-1:1),1),currentMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
@@ -281,11 +307,11 @@ document.addEventListener('click',e=>{
   const day=a==='notetoday'?T():id;
   if(validDateKey(day)&&day<=T()){noteDay=day;const d=dateFromKey(day);calendarMonth=new Date(d.getFullYear(),d.getMonth(),1);calendarOpen=false;calendarFocusTarget='noteDateToggle'}
  }
- else if(a==='editact'){editingActivityId=editingActivityId===id?null:id;activityEditError=''}
+ else if(a==='editact'){editingActivityId=editingActivityId===id?null:id;const activity=S.acts.find(x=>x.id===id);editingActivityCategory=activity?activity.cat:'Code';activityEditError=''}
  else if(a==='saveact'){
   const activity=S.acts.find(x=>x.id===id),label=$('editLabel').value.trim(),category=$('editCat').value,start=new Date($('editStart').value).getTime(),end=new Date($('editEnd').value).getTime();
   if(!activity||!label||!CATS.includes(category)||!Number.isFinite(start)||!Number.isFinite(end)||end<=start){activityEditError='Vérifiez le nom et les dates : la fin doit être après le début.';render();return}
-  activity.label=label.slice(0,200);activity.cat=category;activity.start=start;activity.end=end;editingActivityId=null;activityEditError='';
+  activity.label=label.slice(0,200);activity.cat=category;activity.start=start;activity.end=end;editingActivityId=null;editingActivityCategory=category;activityEditError='';
  }
  else if(a==='cancelact'){editingActivityId=null;activityEditError=''}
  else if(a==='moreacts'){historyLimit+=20}
@@ -319,6 +345,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
  if(calendarOpen&&e.key==='Escape'){calendarOpen=false;render();$('noteDateToggle').focus()}
+ else if(openDropdownId&&e.key==='Escape'){const focusId=`dropdown-${openDropdownId}`;openDropdownId='';render();$(focusId).focus()}
 });
 document.addEventListener('input',e=>{
  if(e.target.id!=='todayNote')return;
