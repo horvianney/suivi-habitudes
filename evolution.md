@@ -69,6 +69,7 @@ Ce fichier journalise les mises à jour applicatives, les décisions techniques 
 - Enregistrement automatique des notes et sauvegarde immédiate lors du changement de champ ou de la fermeture.
 - Ajout d’un historique paginé des activités.
 - Modification du nom, de la catégorie, de l’heure de début et de fin d’une activité.
+- Saisie manuelle des activités en heures et en minutes, avec conversion en durée enregistrée.
 - Conservation des sauvegardes/imports existants avec une migration automatique vers une collection de notes vide.
 - Validation : scénario simulé couvrant la sauvegarde d’une note, la migration d’anciennes données et la modification d’une activité.
 - Validation visuelle et interactive du calendrier : mois en français, sélection d’une date passée et retour à aujourd’hui.

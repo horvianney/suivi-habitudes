@@ -27,6 +27,8 @@ h1{font-size:26px}h2{font-size:18px;margin-bottom:10px;display:flex;justify-cont
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok)}
 input[type=text],input[type=number],input[type=date],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:0}
 .f{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.f input[type=text]{flex:1 1 140px}.f input[type=number]{width:90px}
+.duration-field{display:flex;align-items:center;gap:4px;color:var(--mut);font-size:13px}
+.f .duration-field input{width:64px;padding:9px 7px}
 .note-date-field{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:4px}
 .note-date-field label{color:var(--mut);font-size:13px;font-weight:600}
 .note-date-toggle{display:flex;align-items:center;gap:10px;width:100%;max-width:280px;min-height:48px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(15,27,45,.08);text-align:left}
@@ -198,7 +200,7 @@ function vToday(){
  h+=hs.length?hs.map(x=>`<label class="row"><input type="checkbox" data-a="tog" data-id="${x.id}" ${x.days[t]?'checked':''}><span>${esc(x.name)}</span><small class="mut">${streak(x)} j de suite</small></label>`).join(''):'<p class="mut">Aucune habitude pour l’instant. Ajoutez la première dans l’onglet Habitudes.</p>';
  h+=`</section><section class="card"><h2>Activité</h2>`;
  if(S.run){h+=`<div class="mut">${esc(S.run.label)} (${esc(S.run.cat)})</div><div class="big" id="el">${clock(Date.now()-S.run.start)}</div><button class="stop" data-a="stop">Arrêter et enregistrer</button>`}
- else{h+=`<div class="f"><input type="text" id="lbl" placeholder="Que faites-vous ?">${vCategoryDropdown('cat',activityCategory)}</div><div class="f"><button data-a="start">Démarrer le chrono</button><input type="number" id="min" min="1" placeholder="min"><button class="g" data-a="addm">Ajouter manuellement</button></div>`}
+ else{h+=`<div class="f"><input type="text" id="lbl" placeholder="Que faites-vous ?">${vCategoryDropdown('cat',activityCategory)}</div><div class="f"><button data-a="start">Démarrer le chrono</button><label class="duration-field"><input type="number" id="hours" min="0" step="any" placeholder="0" aria-label="Heures"><span aria-hidden="true">h</span></label><label class="duration-field"><input type="number" id="minutes" min="0" max="59" step="1" placeholder="0" aria-label="Minutes"><span aria-hidden="true">min</span></label><button class="g" data-a="addm">Ajouter manuellement</button></div>`}
  h+=`</section><section class="card"><h2>Aujourd’hui <span class="mut">${dur(tot)} au total</span></h2>`;
  h+=acts.length?acts.map(a=>`<div class="row"><span>${esc(a.label)} <small class="mut">${esc(a.cat)}</small></span><small class="mut">${dur(a.end-a.start)}</small><button class="x" data-a="dela" data-id="${a.id}" aria-label="Supprimer">✕</button></div>`).join(''):'<p class="mut">Aucune activité enregistrée aujourd’hui.</p>';
  const selectedDate=dateFromKey(noteDay),rawDateLabel=selectedDate.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),dateLabel=rawDateLabel.charAt(0).toUpperCase()+rawDateLabel.slice(1);
@@ -322,7 +324,16 @@ document.addEventListener('click',e=>{
  else if(a==='savecatgoal'){const c=$('goalCat').value,m=parseInt($('goalMinutes').value,10);if(!(m>0))return;S.goals.cats[c]=m}
  else if(a==='start'){const c=$('cat').value;S.run={label:$('lbl').value.trim()||c,cat:c,start:Date.now()}}
  else if(a==='stop'){S.acts.push({id:uid(),label:S.run.label,cat:S.run.cat,start:S.run.start,end:Date.now()});S.run=null}
- else if(a==='addm'){const m=parseFloat($('min').value);if(!(m>0))return;const c=$('cat').value,end=Date.now();S.acts.push({id:uid(),label:$('lbl').value.trim()||c,cat:c,start:end-m*60000,end})}
+ else if(a==='addm'){
+  const hoursInput=$('hours'),minutesInput=$('minutes');
+  hoursInput.setCustomValidity('');minutesInput.setCustomValidity('');
+  if(!hoursInput.value&&!minutesInput.value){hoursInput.setCustomValidity('Saisissez une durée en heures ou en minutes.');hoursInput.reportValidity();return}
+  if(!hoursInput.checkValidity()){hoursInput.reportValidity();return}
+  if(!minutesInput.checkValidity()){minutesInput.reportValidity();return}
+  const total=(Number(hoursInput.value)||0)*60+(Number(minutesInput.value)||0);
+  if(!Number.isFinite(total)||total<=0){hoursInput.setCustomValidity('La durée doit être supérieure à zéro.');hoursInput.reportValidity();return}
+  const c=$('cat').value,end=Date.now();S.acts.push({id:uid(),label:$('lbl').value.trim()||c,cat:c,start:end-total*60000,end});
+ }
  else if(a==='dela'){const activity=S.acts.find(x=>x.id===id);if(activity&&confirm(`Supprimer l’activité « ${activity.label} » ?`)){S.acts=S.acts.filter(x=>x.id!==id);if(editingActivityId===id)editingActivityId=null}}
  else if(a==='exp'){
   const blob=new Blob([JSON.stringify({version:1,...S},null,2)],{type:'application/json'});
