@@ -25,8 +25,12 @@ h1{font-size:26px}h2{font-size:18px;margin-bottom:10px;display:flex;justify-cont
 .row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0}.row span{flex:1}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok)}
-input[type=text],input[type=number],select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:0}
+input[type=text],input[type=number],input[type=date],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:0}
 .f{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.f input[type=text]{flex:1 1 140px}.f input[type=number]{width:90px}
+.note-date-field{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.note-date-field label{color:var(--mut);font-size:13px;font-weight:600}
+#noteDate{width:100%;max-width:250px;min-height:46px;padding:10px 12px;border-radius:10px;font-weight:600;font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(15,27,45,.08)}
+#noteDate::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.75;padding:3px}
 button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 14px;background:var(--acc);color:#fff;cursor:pointer}
 button.g{background:var(--accb);color:var(--acc)}button.x{background:none;color:var(--mut);padding:4px 8px;font-weight:400}
 button.stop{background:var(--dan)}
@@ -148,7 +152,7 @@ function vToday(){
  else{h+=`<div class="f"><input type="text" id="lbl" placeholder="Que faites-vous ?"><select id="cat">${opts()}</select></div><div class="f"><button data-a="start">Démarrer le chrono</button><input type="number" id="min" min="1" placeholder="min"><button class="g" data-a="addm">Ajouter manuellement</button></div>`}
  h+=`</section><section class="card"><h2>Aujourd’hui <span class="mut">${dur(tot)} au total</span></h2>`;
  h+=acts.length?acts.map(a=>`<div class="row"><span>${esc(a.label)} <small class="mut">${esc(a.cat)}</small></span><small class="mut">${dur(a.end-a.start)}</small><button class="x" data-a="dela" data-id="${a.id}" aria-label="Supprimer">✕</button></div>`).join(''):'<p class="mut">Aucune activité enregistrée aujourd’hui.</p>';
- h+=`</section><section class="card"><h2>Notes quotidiennes</h2><label class="mut" for="noteDate">Date de la note</label><div class="f"><input type="date" id="noteDate" value="${noteDay}" max="${T()}"></div><textarea class="note-field" id="todayNote" maxlength="4000" placeholder="Comment s’est passée cette journée ?">${esc(S.notes[noteDay]||'')}</textarea><small class="mut">Enregistrée automatiquement sur cet appareil.</small></section>`;
+ h+=`</section><section class="card"><h2>Notes quotidiennes</h2><div class="note-date-field"><label for="noteDate">Date de la note</label><input type="date" id="noteDate" value="${noteDay}" max="${T()}"></div><textarea class="note-field" id="todayNote" maxlength="4000" placeholder="Comment s’est passée cette journée ?">${esc(S.notes[noteDay]||'')}</textarea><small class="mut">Enregistrée automatiquement sur cet appareil.</small></section>`;
  return h;
 }
 function vHabits(){

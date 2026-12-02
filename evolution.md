@@ -63,6 +63,7 @@ Ce fichier journalise les mises à jour applicatives, les décisions techniques 
 ### Phase 5 — Notes quotidiennes et édition
 
 - Ajout de notes quotidiennes datées, consultables et modifiables depuis le sélecteur de date.
+- Amélioration du sélecteur de date : champ élargi, cohérent avec le thème et le reste des contrôles.
 - Enregistrement automatique des notes et sauvegarde immédiate lors du changement de champ ou de la fermeture.
 - Ajout d’un historique paginé des activités.
 - Modification du nom, de la catégorie, de l’heure de début et de fin d’une activité.
