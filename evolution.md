@@ -77,6 +77,7 @@ Ce fichier journalise les mises à jour applicatives, les décisions techniques 
 - Ajout d’un minuteur Pomodoro configurable, avec pauses courtes/longues, progression circulaire et sauvegarde persistante.
 - Remplacement de l’onglet Statistiques par Paramètres; les analyses détaillées restent accessibles depuis le panneau latéral.
 - Ajustement de la vue PC compacte pour conserver les trois colonnes et rapprocher l’affichage du modèle fourni.
+- Agrandissement des textes, cartes et graphiques dans les colonnes sur PC, en conservant la mise en page compacte.
 - Conservation des sauvegardes/imports existants avec une migration automatique vers une collection de notes vide.
 - Validation : scénario simulé couvrant la sauvegarde d’une note, la migration d’anciennes données et la modification d’une activité.
 - Validation visuelle et interactive du calendrier : mois en français, sélection d’une date passée et retour à aujourd’hui.
