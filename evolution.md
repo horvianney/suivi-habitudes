@@ -59,3 +59,17 @@ Ce fichier journalise les mises à jour applicatives, les décisions techniques 
 - Ajout de l’indication d’état hors ligne et du bouton d’installation lorsqu’il est proposé par le navigateur.
 - L’installation nécessite un contexte sécurisé : HTTPS ou `localhost`; l’ouverture directe du fichier HTML ne prend pas en charge les service workers.
 - Validation : syntaxe JavaScript vérifiée, manifeste et icônes contrôlés, scénario de pré-cache et de navigation hors ligne simulé.
+
+### Phase 5 — Notes quotidiennes et édition
+
+- Ajout de notes quotidiennes datées, consultables et modifiables depuis le sélecteur de date.
+- Enregistrement automatique des notes et sauvegarde immédiate lors du changement de champ ou de la fermeture.
+- Ajout d’un historique paginé des activités.
+- Modification du nom, de la catégorie, de l’heure de début et de fin d’une activité.
+- Conservation des sauvegardes/imports existants avec une migration automatique vers une collection de notes vide.
+- Validation : scénario simulé couvrant la sauvegarde d’une note, la migration d’anciennes données et la modification d’une activité.
+
+### Orientation recommandée pour la synchronisation
+
+- Utiliser Supabase et PostgreSQL comme base distante, avec authentification et règles d’accès par utilisateur.
+- Garder un stockage local IndexedDB pour préserver l’usage hors ligne; la synchronisation cloud reste prévue en Phase 7 et n’est pas encore activée.
