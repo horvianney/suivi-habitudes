@@ -72,6 +72,7 @@ Ce fichier journalise les mises à jour applicatives, les décisions techniques 
 - Saisie manuelle des activités en heures et en minutes, avec conversion en durée enregistrée.
 - Réorganisation de l’affichage PC en trois zones : navigation latérale soignée, contenu central conservé et statistiques avec anneau circulaire, activité hebdomadaire et progression des habitudes.
 - Adaptation aux écrans intermédiaires et aux téléphones avec navigation inférieure et panneaux empilés; cache PWA actualisé.
+- Adoption de F-Mind comme nom du site et de la méthode CALME comme signature de productivité dans l’interface et la PWA.
 - Conservation des sauvegardes/imports existants avec une migration automatique vers une collection de notes vide.
 - Validation : scénario simulé couvrant la sauvegarde d’une note, la migration d’anciennes données et la modification d’une activité.
 - Validation visuelle et interactive du calendrier : mois en français, sélection d’une date passée et retour à aujourd’hui.

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Suivi : habitudes et activités</title>
+<title>F-Mind — Méthode CALME</title>
 <meta name="theme-color" content="#2f5bea">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -167,7 +167,7 @@ textarea{width:100%;height:110px;margin-top:8px;font:12px monospace;background:v
 </style></head><body>
 <div class="app-shell">
  <aside class="sidebar">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-copy"><strong>Suivi</strong><small>ESPACE PERSONNEL</small></span></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">F</span><span class="brand-copy"><strong>F-Mind</strong><small>MÉTHODE CALME</small></span></div>
   <div class="sidebar-label">MENU PRINCIPAL</div>
   <nav id="nav" aria-label="Navigation principale"></nav>
   <div class="sidebar-footer"><div class="sidebar-footer-mark"></div><strong>Un jour à la fois.</strong><span>Chaque petit pas compte.</span></div>
@@ -448,7 +448,7 @@ document.addEventListener('click',e=>{
  else if(a==='exp'){
   const blob=new Blob([JSON.stringify({version:1,...S},null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob),link=document.createElement('a');
-  link.href=url;link.download=`suivi-${T()}.json`;document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+  link.href=url;link.download=`f-mind-${T()}.json`;document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
   return;
  }
  else if(a==='imp'){$('importFile').click();return}
@@ -525,16 +525,16 @@ function updateAppStatus(message,showInstall){
 window.addEventListener('beforeinstallprompt',event=>{
  event.preventDefault();
  installPrompt=event;
- updateAppStatus('Suivi peut être installé sur cet appareil.',true);
+ updateAppStatus('F-Mind peut être installé sur cet appareil.',true);
 });
 window.addEventListener('appinstalled',()=>{
  installPrompt=null;
- updateAppStatus('Suivi est installé sur cet appareil.',false);
+ updateAppStatus('F-Mind est installé sur cet appareil.',false);
 });
 window.addEventListener('online',()=>updateAppStatus('Connexion rétablie. Vos données restent enregistrées sur cet appareil.',Boolean(installPrompt)));
 window.addEventListener('offline',()=>updateAppStatus('Mode hors ligne. Vos données restent disponibles sur cet appareil.',Boolean(installPrompt)));
 if(!window.isSecureContext||!('serviceWorker' in navigator)){
- updateAppStatus('Pour l’installation hors ligne, ouvrez Suivi depuis localhost ou une adresse HTTPS.',false);
+ updateAppStatus('Pour l’installation hors ligne, ouvrez F-Mind depuis localhost ou une adresse HTTPS.',false);
 }else{
  navigator.serviceWorker.register('./service-worker.js').then(()=>navigator.serviceWorker.ready).then(()=>{
   updateAppStatus(navigator.onLine?'Application disponible hors ligne.':'Mode hors ligne. Vos données restent disponibles sur cet appareil.',Boolean(installPrompt));

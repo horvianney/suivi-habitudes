@@ -1,8 +1,8 @@
 {
   "id": "./Suivi%20_%20habitudes%20et%20activit%C3%A9s.html",
-  "name": "Suivi : habitudes et activités",
-  "short_name": "Suivi",
-  "description": "Suivez vos habitudes, vos activités et vos objectifs.",
+  "name": "F-Mind — Méthode CALME",
+  "short_name": "F-Mind",
+  "description": "Votre espace de productivité basé sur la méthode CALME.",
   "lang": "fr",
   "start_url": "./Suivi%20_%20habitudes%20et%20activit%C3%A9s.html",
   "scope": "./",
