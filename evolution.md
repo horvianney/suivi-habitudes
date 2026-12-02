@@ -81,6 +81,10 @@ Ce fichier journalise les mises à jour applicatives, les décisions techniques 
 - Gestion personnalisée des catégories : ajout, suppression, validation des noms et conservation des catégories dans l’historique des activités.
 - Ajout de raccourcis clavier pour la navigation et mémorisation de l’onglet actif lors de l’actualisation.
 - Adoption du logo F-Mind fourni et harmonisation de l’interface et des icônes PWA avec sa palette violette et sombre.
+- Harmonisation des barres de défilement de la page et des panneaux avec la palette violette, sur les thèmes clair et sombre.
+- Conservation du nom et de la durée saisis dans le formulaire d’activité lors du changement de catégorie.
+- Ajout d’un effet de survol discret et violet au bouton « Ajouter manuellement ».
+- Mise en forme des flèches natives des champs numériques et suppression de leur fond distinctif pour les intégrer visuellement aux champs.
 - Conservation des sauvegardes/imports existants avec une migration automatique vers une collection de notes vide.
 - Validation : scénario simulé couvrant la sauvegarde d’une note, la migration d’anciennes données et la modification d’une activité.
 - Validation visuelle et interactive du calendrier : mois en français, sélection d’une date passée et retour à aujourd’hui.
