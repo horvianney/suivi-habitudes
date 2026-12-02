@@ -2,31 +2,31 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>F-Mind — Méthode CALME</title>
-<meta name="theme-color" content="#2f5bea">
+<meta name="theme-color" content="#0a0a0f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="icon" href="./fmind-logo.png" type="image/png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#eef1f5;--card:#fff;--ink:#0f1b2d;--mut:#66758a;--line:#d9dfe7;--acc:#2f5bea;--accb:#e6ecff;--ok:#1f9d6b;--okb:#dff4ea;--dan:#c2410c;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1320;--card:#141d2e;--ink:#e8edf6;--mut:#8b9bb2;--line:#25324a;--acc:#6f93ff;--accb:#1b2a52;--ok:#34d399;--okb:#123a2e;--dan:#fb923c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0c1320;--card:#141d2e;--ink:#e8edf6;--mut:#8b9bb2;--line:#25324a;--acc:#6f93ff;--accb:#1b2a52;--ok:#34d399;--okb:#123a2e;--dan:#fb923c;color-scheme:dark}
+--bg:#f4f2ff;--card:#fff;--ink:#201d32;--mut:#706c83;--line:#e2def1;--brand:#7c6fff;--acc:#6957e8;--acc-action:#6652e5;--accb:#eeebff;--ok:#1f9d6b;--okb:#dff4ea;--dan:#c2410c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0f;--card:#14131c;--ink:#f0eef8;--mut:#aaa5bb;--line:#2b2938;--brand:#7c6fff;--acc:#968cff;--acc-action:#705de8;--accb:#292443;--ok:#34d399;--okb:#123a2e;--dan:#fb923c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a0f;--card:#14131c;--ink:#f0eef8;--mut:#aaa5bb;--line:#2b2938;--brand:#7c6fff;--acc:#968cff;--acc-action:#705de8;--accb:#292443;--ok:#34d399;--okb:#123a2e;--dan:#fb923c;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100%}
 .app-shell{display:grid;grid-template-columns:270px minmax(0,1fr) 300px;gap:20px;align-items:start;max-width:1680px;min-height:100vh;margin:0 auto;padding:20px}
-.sidebar{position:sticky;top:20px;display:flex;flex-direction:column;gap:26px;height:calc(100vh - 40px);min-height:600px;padding:24px 16px;border:1px solid rgba(255,255,255,.08);border-radius:22px;background:radial-gradient(ellipse at 10% 0%,rgba(75,101,157,.25),transparent 42%),linear-gradient(160deg,#172238,#101827 72%);box-shadow:0 18px 45px rgba(13,24,43,.2);color:#f3f5fa}
+.sidebar{position:sticky;top:20px;display:flex;flex-direction:column;gap:26px;height:calc(100vh - 40px);min-height:600px;padding:24px 16px;border:1px solid rgba(255,255,255,.08);border-radius:22px;background:radial-gradient(ellipse at 10% 0%,rgba(124,111,255,.2),transparent 42%),linear-gradient(160deg,#171522,#100f17 72%);box-shadow:0 18px 45px rgba(13,12,24,.24);color:#f3f2fa}
 .brand{display:flex;align-items:center;gap:12px;padding:2px 6px}
-.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(224,190,126,.46);border-radius:14px;background:linear-gradient(145deg,rgba(224,190,126,.22),rgba(224,190,126,.05));color:#e4c487;font-family:Georgia,serif;font-size:23px}
+.brand-mark{display:block;width:42px;height:42px;flex:none;border:1px solid rgba(255,255,255,.12);border-radius:13px;object-fit:cover}
 .brand-copy{display:grid;line-height:1.15}
 .brand-copy strong{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:18px;letter-spacing:.04em}
 .brand-copy small,.sidebar-label{color:rgba(227,233,244,.48);font-size:10px;font-weight:700;letter-spacing:.16em}
 .sidebar-label{padding:0 10px;margin-bottom:-16px}
 .sidebar-footer{margin-top:auto;padding:16px 14px;border:1px solid rgba(255,255,255,.08);border-radius:15px;background:rgba(255,255,255,.045)}
-.sidebar-footer-mark{width:26px;height:2px;margin-bottom:12px;border-radius:2px;background:#d8b576}
+.sidebar-footer-mark{width:26px;height:2px;margin-bottom:12px;border-radius:2px;background:var(--brand)}
 .sidebar-footer strong{display:block;font-size:13px;font-weight:600}
 .sidebar-footer span{display:block;margin-top:3px;color:rgba(227,233,244,.56);font-size:12px}
 .workspace{min-width:0;padding:4px 0 28px}
@@ -82,7 +82,7 @@ input[type=text],input[type=number],input[type=date],select{font:inherit;color:v
 .category-management-item:first-child{border-top:0}
 .category-management-item button{flex:none}
 .category-management-item button:disabled{opacity:.5;cursor:not-allowed}
-button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 14px;background:var(--acc);color:#fff;cursor:pointer}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 14px;background:var(--acc-action);color:#fff;cursor:pointer}
 button.g{background:var(--accb);color:var(--acc)}button.x{background:none;color:var(--mut);padding:4px 8px;font-weight:400}
 button.stop{background:var(--dan)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -91,10 +91,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #nav{display:grid;gap:7px}
 #nav button{display:flex;align-items:center;gap:12px;width:100%;max-width:none;padding:12px 13px;border:1px solid transparent;border-radius:12px;background:transparent;color:rgba(235,240,249,.65);text-align:left;transition:background .18s ease,border-color .18s ease,color .18s ease}
 #nav button:hover{background:rgba(255,255,255,.06);color:#fff}
-#nav button.on{border-color:rgba(224,190,126,.2);background:linear-gradient(110deg,rgba(224,190,126,.16),rgba(255,255,255,.045));color:#fff}
+#nav button.on{border-color:rgba(124,111,255,.28);background:linear-gradient(110deg,rgba(124,111,255,.2),rgba(255,255,255,.045));color:#fff}
 #nav button svg{width:19px;height:19px;flex:none;color:rgba(235,240,249,.54)}
-#nav button.on svg{color:#e4c487}
-.nav-indicator{width:6px;height:6px;margin-left:auto;border-radius:50%;background:#e4c487;box-shadow:0 0 10px rgba(228,196,135,.7)}
+#nav button.on svg{color:var(--brand)}
+.nav-indicator{width:6px;height:6px;margin-left:auto;border-radius:50%;background:var(--brand);box-shadow:0 0 10px rgba(124,111,255,.7)}
 .insights-panel{position:sticky;top:20px;display:grid;gap:14px;min-width:0;align-content:start}
 .insights-heading{display:flex;align-items:flex-end;justify-content:space-between;padding:3px 2px 0}
 .insights-heading h2{margin:2px 0 0;font-size:19px}
@@ -217,7 +217,10 @@ textarea{width:100%;height:110px;margin-top:8px;font:12px monospace;background:v
 @media(max-width:820px){
  .app-shell{display:block;min-height:100vh;padding:12px 12px calc(92px + env(safe-area-inset-bottom,0px))}
  .sidebar{display:contents}
- .brand,.sidebar-label,.sidebar-footer{display:none}
+ .brand{display:flex;width:min(100%,720px);margin:0 auto 12px;padding:2px 0}
+ .brand-copy strong{color:var(--ink)}
+ .brand-copy small{color:var(--mut)}
+ .sidebar-label,.sidebar-footer{display:none}
  .workspace{padding:5px 0 14px}
  .page-header{margin-bottom:13px}
  .page-header h1{font-size:25px}
@@ -235,7 +238,7 @@ textarea{width:100%;height:110px;margin-top:8px;font:12px monospace;background:v
 </style></head><body>
 <div class="app-shell">
  <aside class="sidebar">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">F</span><span class="brand-copy"><strong>F-Mind</strong><small>MÉTHODE CALME</small></span></div>
+  <div class="brand"><img class="brand-mark" src="./fmind-logo.png" alt=""><span class="brand-copy"><strong>F-Mind</strong><small>MÉTHODE CALME</small></span></div>
   <div class="sidebar-label">MENU PRINCIPAL</div>
   <nav id="nav" aria-label="Navigation principale"></nav>
   <div class="sidebar-footer"><div class="sidebar-footer-mark"></div><strong>Un jour à la fois.</strong><span>Chaque petit pas compte.</span></div>
@@ -493,7 +496,7 @@ function vSettings(){
 }
 function vInsights(){
  const today=T(),todayActs=S.acts.filter(a=>actDay(a)===today);
- const categoryColors=['#5275f5','#9a72e8','#38a88b','#e2a947','#e36d7d','#50a4bd'];
+ const categoryColors=['#7c6fff','#b56de8','#38a88b','#e2a947','#e36d7d','#50a4bd'];
  const categories=[...new Set(todayActs.map(activity=>activity.cat))].map((name,index)=>({name,color:categoryColors[index%categoryColors.length],time:todayActs.filter(activity=>activity.cat===name).reduce((sum,activity)=>sum+activity.end-activity.start,0)}));
  const totalToday=categories.reduce((sum,item)=>sum+item.time,0);
  let offset=0;
