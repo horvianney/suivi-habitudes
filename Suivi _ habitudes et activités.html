@@ -166,8 +166,26 @@ textarea{width:100%;height:110px;margin-top:8px;font:12px monospace;background:v
 .app-status[hidden]{display:none}
 .app-status button{flex:none;padding:6px 10px;font-size:13px}
 @media(max-width:480px){.activity-edit,.settings-grid{grid-template-columns:1fr}.history-item>span{flex-basis:100%}.pomodoro-phases{gap:5px}.pomodoro-phases button{padding:8px 9px;font-size:12px}}
-@media(max-width:1199px){
- .app-shell{grid-template-columns:240px minmax(0,1fr);gap:18px;padding:16px}
+@media(min-width:1000px) and (max-width:1199px){
+ .app-shell{grid-template-columns:220px minmax(0,1fr) 246px;gap:16px;padding:16px}
+ .sidebar{padding:22px 14px}
+ .insights-panel{position:sticky;grid-column:auto;grid-template-columns:minmax(0,1fr)}
+ body{font-size:14px}
+ .page-header{margin-bottom:12px}
+ .page-header h1{font-size:24px}
+ .page-kicker{font-size:9px}
+ .card{padding:14px;margin-top:12px}
+ h2{font-size:16px}
+ .mut{font-size:12px}
+ .settings-grid{gap:8px 10px}
+ .settings-grid label{gap:3px;font-size:11px}
+ .settings-grid input{padding:7px 9px;font-size:13px}
+ .settings-backup-description{font-size:11px}
+ .settings-backup-actions{flex-wrap:nowrap;gap:6px}
+ .settings-backup-actions button{padding:8px;font-size:12px;white-space:nowrap}
+}
+@media(min-width:821px) and (max-width:999px){
+ .app-shell{grid-template-columns:216px minmax(0,1fr);gap:18px;padding:16px}
  .sidebar{padding:22px 14px}
  .insights-panel{position:static;grid-column:2;grid-template-columns:repeat(2,minmax(0,1fr))}
  .insights-heading{grid-column:1/-1}
@@ -187,6 +205,7 @@ textarea{width:100%;height:110px;margin-top:8px;font:12px monospace;background:v
  #nav button svg{width:18px;height:18px;color:inherit}
  .nav-indicator{display:none}
 }
+@media(min-width:821px){.page-header .app-status:not([data-install-available="true"]){display:none}}
 @media(prefers-reduced-motion:reduce){#nav button{transition:none}}
 @media(prefers-reduced-motion:no-preference){.bar i,.cols i{transition:width .3s,height .3s}}
 </style></head><body>
@@ -419,7 +438,7 @@ function vSettings(){
  if(pomodoroSettingsError)h+=`<p class="settings-error" role="alert">${esc(pomodoroSettingsError)}</p>`;
  h+=`<div class="f"><button data-a="savePomoSettings">Enregistrer les durées</button></div><p class="settings-note">L’enregistrement remet à zéro le minuteur de la phase en cours.</p></section><section class="card"><h2>Sauvegarde des données</h2>`;
  if(storageError)h+=`<p style="color:var(--dan)">${esc(storageError)}</p>`;
- h+=`<p class="mut">Vos données restent dans ce navigateur. Exportez une copie ou restaurez une sauvegarde.</p><div class="f"><button class="g" data-a="exp">Exporter les données</button><button class="g" data-a="imp">Importer un fichier</button><button class="g" data-a="restore">Restaurer la sauvegarde</button></div><input type="file" id="importFile" accept=".json,application/json" hidden><div id="ex"></div></section>`;
+ h+=`<p class="mut settings-backup-description">Vos données restent dans ce navigateur. Exportez une copie ou restaurez une sauvegarde.</p><div class="f settings-backup-actions"><button class="g" data-a="exp">Exporter les données</button><button class="g" data-a="imp">Importer un fichier</button><button class="g" data-a="restore">Restaurer la sauvegarde</button></div><input type="file" id="importFile" accept=".json,application/json" hidden><div id="ex"></div></section>`;
  return h;
 }
 function vInsights(){
@@ -603,6 +622,7 @@ setInterval(()=>{const el=$('el');if(el&&S.run)el.textContent=clock(Date.now()-S
 let installPrompt=null;
 function updateAppStatus(message,showInstall){
  const el=$('appStatus');
+ el.dataset.installAvailable=String(Boolean(showInstall&&installPrompt));
  el.replaceChildren();
  const text=document.createElement('span');
  text.textContent=message;
