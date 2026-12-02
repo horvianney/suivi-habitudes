@@ -247,9 +247,11 @@ textarea{width:100%;height:110px;margin-top:8px;font:12px monospace;background:v
  <aside class="insights-panel" id="insights" aria-label="Résumé et statistiques"></aside>
 </div>
 <script>
-const K='suivi.v1',BK='suivi.v1.backup',CATS=['Code','Apprentissage','Business','Sport','Repos','Autre'];
+const K='suivi.v1',BK='suivi.v1.backup',TAB_KEY='f-mind.active-tab',CATS=['Code','Apprentissage','Business','Sport','Repos','Autre'];
+const VALID_TABS=['today','habits','pomodoro','settings','stats'],TAB_SHORTCUTS={today:'Alt+1',habits:'Alt+2',pomodoro:'Alt+3',settings:'Alt+4',stats:'Alt+5'},SHORTCUT_TABS={'1':'today','2':'habits','3':'pomodoro','4':'settings','5':'stats'};
 const defaultPomodoro=()=>({focusMinutes:25,shortBreakMinutes:5,longBreakMinutes:15,longBreakEvery:4,completedSessions:0,phase:'focus',remainingMs:25*60000,running:false,startedAt:0});
-let S={categories:CATS.slice(),habits:[],acts:[],run:null,goals:{habits:{},cats:Object.create(null)},notes:{},pomodoro:defaultPomodoro()},tab='today',statRange=30,storageError='',noteSaveTimer=null,noteDay='',calendarMonth=null,calendarOpen=false,calendarFocusTarget='',historyLimit=20,editingActivityId=null,editingActivityCategory='Code',activityEditError='',activityCategory='Code',goalCategory='Code',openDropdownId='',pomodoroSettingsError='',categoryError='',categoryDraft='',categoryFocusTarget='';
+function savedTab(){const value=sessionStorage.getItem(TAB_KEY);return VALID_TABS.includes(value)?value:'today'}
+let S={categories:CATS.slice(),habits:[],acts:[],run:null,goals:{habits:{},cats:Object.create(null)},notes:{},pomodoro:defaultPomodoro()},tab=savedTab(),statRange=30,storageError='',noteSaveTimer=null,noteDay='',calendarMonth=null,calendarOpen=false,calendarFocusTarget='',historyLimit=20,editingActivityId=null,editingActivityCategory='Code',activityEditError='',activityCategory='Code',goalCategory='Code',openDropdownId='',pomodoroSettingsError='',categoryError='',categoryDraft='',categoryFocusTarget='';
 
 const isPlainObject=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const validDateKey=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(new Date(v+'T12:00:00').getTime());
@@ -505,7 +507,8 @@ function vInsights(){
  h+=`<section class="insight-card"><div class="insight-card-heading"><h3>Activité du jour</h3><span>${todayActs.length} ${todayActs.length===1?'activité':'activités'}</span></div><div class="donut-wrap"><div class="donut-chart" style="background:conic-gradient(${donutStops})" role="img" aria-label="Temps aujourd’hui : ${dur(totalToday)}"><div class="donut-center"><strong>${dur(totalToday)}</strong><span>aujourd’hui</span></div></div></div>`;
  h+=categories.length?`<ul class="insight-legend">${categories.map(item=>`<li><span class="legend-label"><i style="background:${item.color}"></i>${esc(item.name)}</span><strong>${dur(item.time)}</strong></li>`).join('')}</ul>`:'<p class="insight-empty">Ajoutez une activité pour voir sa répartition.</p>';
  h+=`</section><section class="insight-card"><div class="insight-card-heading"><h3>Cette semaine</h3><span>7 derniers jours</span></div><div class="week-total">${dur(weekTotal)}</div><div class="week-chart" role="img" aria-label="Temps par jour sur les sept derniers jours">${dayTotals.map((value,index)=>{const height=value?Math.max(value/weekMax*100,5):0;return `<div class="week-column" title="${weekdays[days[index].getDay()]} : ${dur(value)}"><div class="week-track"><i style="height:${height}%"></i></div><span>${weekdays[days[index].getDay()]}</span></div>`}).join('')}</div></section>`;
- h+=`<section class="insight-card"><div class="insight-card-heading"><h3>Habitudes du jour</h3><span>${completed}/${S.habits.length}</span></div><div class="habit-summary"><strong>${habitPct}%</strong><div class="bar"><i style="width:${habitPct}%;background:var(--ok)"></i></div></div><p class="habit-summary-note">${S.habits.length?'Habitudes terminées aujourd’hui':'Ajoutez une habitude pour suivre votre régularité.'}</p></section><button class="insight-link" data-a="tab" data-id="${tab==='stats'?'today':'stats'}">${tab==='stats'?'Retour au tableau de bord':'Analyses détaillées'} <span aria-hidden="true">→</span></button>`;
+ const analyticsTab=tab==='stats'?'today':'stats',analyticsLabel=tab==='stats'?'Retour au tableau de bord':'Analyses détaillées';
+ h+=`<section class="insight-card"><div class="insight-card-heading"><h3>Habitudes du jour</h3><span>${completed}/${S.habits.length}</span></div><div class="habit-summary"><strong>${habitPct}%</strong><div class="bar"><i style="width:${habitPct}%;background:var(--ok)"></i></div></div><p class="habit-summary-note">${S.habits.length?'Habitudes terminées aujourd’hui':'Ajoutez une habitude pour suivre votre régularité.'}</p></section><button class="insight-link" data-a="tab" data-id="${analyticsTab}" aria-keyshortcuts="${TAB_SHORTCUTS[analyticsTab]}" title="${analyticsLabel} (${TAB_SHORTCUTS[analyticsTab]})">${analyticsLabel} <span aria-hidden="true">→</span></button>`;
  return h;
 }
 function render(){
@@ -518,8 +521,15 @@ function render(){
   pomodoro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="13" r="8.5"/><path d="M12 8v5l3 2M9 2h6M18.5 5.5l1.5 1.5"/></svg>',
   settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 1 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 1 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 1 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 1 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 1 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>'
  };
- $('nav').innerHTML=[['today','Aujourd’hui'],['habits','Habitudes'],['pomodoro','Pomodoro'],['settings','Paramètres']].map(([k,label])=>`<button data-a="tab" data-id="${k}" class="${k===tab?'on':''}" aria-current="${k===tab?'page':'false'}">${icons[k]}<span>${label}</span>${k===tab?'<i class="nav-indicator" aria-hidden="true"></i>':''}</button>`).join('');
+ $('nav').innerHTML=[['today','Aujourd’hui'],['habits','Habitudes'],['pomodoro','Pomodoro'],['settings','Paramètres']].map(([k,label])=>`<button data-a="tab" data-id="${k}" class="${k===tab?'on':''}" aria-current="${k===tab?'page':'false'}" aria-keyshortcuts="${TAB_SHORTCUTS[k]}" title="${label} (${TAB_SHORTCUTS[k]})">${icons[k]}<span>${label}</span>${k===tab?'<i class="nav-indicator" aria-hidden="true"></i>':''}</button>`).join('');
  $('insights').innerHTML=vInsights();
+}
+function setActiveTab(nextTab){
+ if(!VALID_TABS.includes(nextTab))return false;
+ tab=nextTab;
+ sessionStorage.setItem(TAB_KEY,tab);
+ editingActivityId=null;activityEditError='';calendarOpen=false;openDropdownId='';
+ return true;
 }
 function advancePomodoro(){
  const p=S.pomodoro;
@@ -549,7 +559,7 @@ document.addEventListener('click',e=>{
  }
  const a=b.dataset.a,id=b.dataset.id,t=T();
  if(openDropdownId&&!b.closest('.category-dropdown'))openDropdownId='';
- if(a==='tab'){tab=id;editingActivityId=null;activityEditError='';calendarOpen=false;openDropdownId=''}
+ if(a==='tab'){setActiveTab(id)}
  else if(a==='pomoStart'){const p=S.pomodoro;if(p.remainingMs<=0)p.remainingMs=pomodoroDuration(p.phase);p.running=true;p.startedAt=Date.now()}
  else if(a==='pomoPause'){const p=S.pomodoro;p.remainingMs=pomodoroRemaining();p.running=false;p.startedAt=0}
  else if(a==='pomoReset'){const p=S.pomodoro;p.running=false;p.startedAt=0;p.remainingMs=pomodoroDuration(p.phase)}
@@ -649,7 +659,11 @@ document.addEventListener('click',e=>{
  if(categoryFocusTarget){const focusTarget=$(categoryFocusTarget);if(focusTarget)focusTarget.focus();categoryFocusTarget=''}
 });
 document.addEventListener('keydown',e=>{
- if(e.target.id==='newCategory'&&e.key==='Enter'){e.preventDefault();document.querySelector('[data-a="addCategory"]').click()}
+ const target=e.target,editingField=target instanceof HTMLElement&&(target.isContentEditable||target.matches('input,textarea,select'));
+ if(e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.repeat&&!editingField&&SHORTCUT_TABS[e.key]){
+  e.preventDefault();setActiveTab(SHORTCUT_TABS[e.key]);render();return;
+ }
+ if(target.id==='newCategory'&&e.key==='Enter'){e.preventDefault();document.querySelector('[data-a="addCategory"]').click()}
  else if(calendarOpen&&e.key==='Escape'){calendarOpen=false;render();$('noteDateToggle').focus()}
  else if(openDropdownId&&e.key==='Escape'){const focusId=`dropdown-${openDropdownId}`;openDropdownId='';render();$(focusId).focus()}
 });
