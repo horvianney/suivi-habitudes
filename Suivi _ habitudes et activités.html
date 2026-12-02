@@ -27,10 +27,27 @@ h1{font-size:26px}h2{font-size:18px;margin-bottom:10px;display:flex;justify-cont
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok)}
 input[type=text],input[type=number],input[type=date],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:0}
 .f{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.f input[type=text]{flex:1 1 140px}.f input[type=number]{width:90px}
-.note-date-field{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.note-date-field{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:4px}
 .note-date-field label{color:var(--mut);font-size:13px;font-weight:600}
-#noteDate{width:100%;max-width:250px;min-height:46px;padding:10px 12px;border-radius:10px;font-weight:600;font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(15,27,45,.08)}
-#noteDate::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.75;padding:3px}
+.note-date-toggle{display:flex;align-items:center;gap:10px;width:100%;max-width:280px;min-height:48px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(15,27,45,.08);text-align:left}
+.note-date-toggle:hover{border-color:var(--acc)}
+.note-date-toggle svg{flex:none;color:var(--acc)}
+.note-date-toggle span{flex:1}
+.date-picker{position:absolute;z-index:20;bottom:calc(100% + 8px);left:0;width:min(100%,300px);max-height:min(60vh,360px);overflow-y:auto;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 8px 24px rgba(15,27,45,.16)}
+.date-picker-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.date-picker-head strong{text-transform:capitalize}
+.date-picker-head button{min-width:40px;padding:7px 10px}
+.date-picker-head button:disabled{opacity:.35;cursor:not-allowed}
+.date-picker-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.date-picker-weekday{padding:4px 0;color:var(--mut);font-size:11px;font-weight:600;text-align:center;text-transform:capitalize}
+.date-picker-day{aspect-ratio:1;padding:0;border-radius:8px;background:transparent;color:var(--ink);font-size:13px;font-weight:500}
+.date-picker-day:hover:not(:disabled){background:var(--accb);color:var(--acc)}
+.date-picker-day.other-month{color:var(--mut);opacity:.65}
+.date-picker-day.today:not(.selected){outline:1px solid var(--acc)}
+.date-picker-day.selected{background:var(--acc);color:#fff}
+.date-picker-day:disabled{opacity:.28;cursor:not-allowed}
+.date-picker-foot{display:flex;justify-content:flex-end;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.date-picker-foot button{padding:7px 10px}
 button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 14px;background:var(--acc);color:#fff;cursor:pointer}
 button.g{background:var(--accb);color:var(--acc)}button.x{background:none;color:var(--mut);padding:4px 8px;font-weight:400}
 button.stop{background:var(--dan)}
@@ -64,7 +81,7 @@ textarea{width:100%;height:110px;margin-top:8px;font:12px monospace;background:v
 <nav id="nav"></nav>
 <script>
 const K='suivi.v1',BK='suivi.v1.backup',CATS=['Code','Apprentissage','Business','Sport','Repos','Autre'];
-let S={habits:[],acts:[],run:null,goals:{habits:{},cats:{}},notes:{}},tab='today',statRange=30,storageError='',noteSaveTimer=null,noteDay='',historyLimit=20,editingActivityId=null,activityEditError='';
+let S={habits:[],acts:[],run:null,goals:{habits:{},cats:{}},notes:{}},tab='today',statRange=30,storageError='',noteSaveTimer=null,noteDay='',calendarMonth=null,calendarOpen=false,calendarFocusTarget='',historyLimit=20,editingActivityId=null,activityEditError='';
 
 const isPlainObject=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const validDateKey=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(new Date(v+'T12:00:00').getTime());
@@ -128,10 +145,27 @@ const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const T=()=>dk(new Date());
 noteDay=T();
+calendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dur=ms=>{const m=Math.round(ms/60000);return m>=60?Math.floor(m/60)+' h '+pad(m%60):m+' min'};
 const localInputDate=ms=>{const d=new Date(ms);return Number.isFinite(d.getTime())?`${dk(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`:''};
+const dateFromKey=key=>{const [y,m,d]=key.split('-').map(Number);return new Date(y,m-1,d)};
+function vNoteCalendar(){
+ const monthStart=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),1),offset=(monthStart.getDay()+6)%7;
+ const now=new Date(),currentMonth=new Date(now.getFullYear(),now.getMonth(),1),atCurrentMonth=monthStart.getTime()>=currentMonth.getTime();
+ const monthLabel=monthStart.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+ const weekdays=Array.from({length:7},(_,i)=>new Date(2024,0,1+i).toLocaleDateString('fr-FR',{weekday:'short'}));
+ let h=`<div class="date-picker" id="noteCalendar" role="dialog" aria-label="Choisir la date de la note"><div class="date-picker-head"><button class="g" type="button" id="calendarPrev" data-a="calendarprev" aria-label="Mois précédent">‹</button><strong>${esc(monthLabel)}</strong><button class="g" type="button" id="calendarNext" data-a="calendarnext" aria-label="Mois suivant" ${atCurrentMonth?'disabled':''}>›</button></div><div class="date-picker-grid" role="group" aria-label="${esc(monthLabel)}">`;
+ h+=weekdays.map(day=>`<span class="date-picker-weekday" aria-hidden="true">${esc(day.replace('.',''))}</span>`).join('');
+ for(let i=0;i<42;i++){
+  const date=addD(monthStart,i-offset),key=dk(date),sameMonth=date.getMonth()===monthStart.getMonth(),selected=key===noteDay,today=key===T(),future=key>T();
+  const label=date.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  h+=`<button class="date-picker-day${sameMonth?'':' other-month'}${today?' today':''}${selected?' selected':''}" type="button" data-a="notedate" data-id="${key}" aria-label="${esc(label)}" aria-pressed="${selected}" ${future?'disabled':''}>${date.getDate()}</button>`;
+ }
+ h+=`</div><div class="date-picker-foot"><button class="g" type="button" data-a="notetoday">Aujourd’hui</button></div></div>`;
+ return h;
+}
 const clock=ms=>{const s=Math.floor(ms/1000);return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)};
 const actDay=a=>dk(new Date(a.start));
 const streak=h=>{let d=new Date();if(!h.days[dk(d)])d=addD(d,-1);let n=0;while(h.days[dk(d)]){n++;d=addD(d,-1)}return n};
@@ -152,7 +186,8 @@ function vToday(){
  else{h+=`<div class="f"><input type="text" id="lbl" placeholder="Que faites-vous ?"><select id="cat">${opts()}</select></div><div class="f"><button data-a="start">Démarrer le chrono</button><input type="number" id="min" min="1" placeholder="min"><button class="g" data-a="addm">Ajouter manuellement</button></div>`}
  h+=`</section><section class="card"><h2>Aujourd’hui <span class="mut">${dur(tot)} au total</span></h2>`;
  h+=acts.length?acts.map(a=>`<div class="row"><span>${esc(a.label)} <small class="mut">${esc(a.cat)}</small></span><small class="mut">${dur(a.end-a.start)}</small><button class="x" data-a="dela" data-id="${a.id}" aria-label="Supprimer">✕</button></div>`).join(''):'<p class="mut">Aucune activité enregistrée aujourd’hui.</p>';
- h+=`</section><section class="card"><h2>Notes quotidiennes</h2><div class="note-date-field"><label for="noteDate">Date de la note</label><input type="date" id="noteDate" value="${noteDay}" max="${T()}"></div><textarea class="note-field" id="todayNote" maxlength="4000" placeholder="Comment s’est passée cette journée ?">${esc(S.notes[noteDay]||'')}</textarea><small class="mut">Enregistrée automatiquement sur cet appareil.</small></section>`;
+ const selectedDate=dateFromKey(noteDay),rawDateLabel=selectedDate.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),dateLabel=rawDateLabel.charAt(0).toUpperCase()+rawDateLabel.slice(1);
+ h+=`</section><section class="card"><h2>Notes quotidiennes</h2><div class="note-date-field"><label for="noteDateToggle">Date de la note</label><button class="note-date-toggle" type="button" id="noteDateToggle" data-a="calendartoggle" aria-haspopup="dialog" aria-expanded="${calendarOpen}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>${esc(dateLabel)}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>${calendarOpen?vNoteCalendar():''}</div><textarea class="note-field" id="todayNote" maxlength="4000" placeholder="Comment s’est passée cette journée ?">${esc(S.notes[noteDay]||'')}</textarea><small class="mut">Enregistrée automatiquement sur cet appareil.</small></section>`;
  return h;
 }
 function vHabits(){
@@ -228,10 +263,24 @@ function render(){
  $('nav').innerHTML=[['today','Aujourd’hui'],['habits','Habitudes'],['stats','Stats']].map(([k,l])=>`<button data-a="tab" data-id="${k}" class="${k===tab?'on':''}">${l}</button>`).join('');
 }
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-a]');if(!b)return;
+ const b=e.target.closest('[data-a]');
+ if(!b){
+  if(calendarOpen&&!e.target.closest('.note-date-field')){calendarOpen=false;const picker=$('noteCalendar'),toggle=$('noteDateToggle');if(picker)picker.remove();if(toggle)toggle.setAttribute('aria-expanded','false')}
+  return;
+ }
  const a=b.dataset.a,id=b.dataset.id,t=T();
  if(a==='tab'){tab=id;editingActivityId=null;activityEditError=''}
  else if(a==='range'){statRange=parseInt(id,10)===90?90:30}
+ else if(a==='calendartoggle'){calendarOpen=!calendarOpen;if(calendarOpen){const d=dateFromKey(noteDay);calendarMonth=new Date(d.getFullYear(),d.getMonth(),1)}calendarFocusTarget='noteDateToggle'}
+ else if(a==='calendarprev'||a==='calendarnext'){
+  const nextMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+(a==='calendarprev'?-1:1),1),currentMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+  if(a==='calendarprev'||nextMonth.getTime()<currentMonth.getTime()){calendarMonth=nextMonth;calendarFocusTarget=a==='calendarprev'?'calendarPrev':'calendarNext'}
+ }
+ else if(a==='notedate'||a==='notetoday'){
+  if(noteSaveTimer){clearTimeout(noteSaveTimer);noteSaveTimer=null;save()}
+  const day=a==='notetoday'?T():id;
+  if(validDateKey(day)&&day<=T()){noteDay=day;const d=dateFromKey(day);calendarMonth=new Date(d.getFullYear(),d.getMonth(),1);calendarOpen=false;calendarFocusTarget='noteDateToggle'}
+ }
  else if(a==='editact'){editingActivityId=editingActivityId===id?null:id;activityEditError=''}
  else if(a==='saveact'){
   const activity=S.acts.find(x=>x.id===id),label=$('editLabel').value.trim(),category=$('editCat').value,start=new Date($('editStart').value).getTime(),end=new Date($('editEnd').value).getTime();
@@ -266,6 +315,10 @@ document.addEventListener('click',e=>{
   }catch(e){alert('Impossible de lire la sauvegarde de secours.')}
  }
  save();render();
+ if(calendarFocusTarget){const focusTarget=$(calendarFocusTarget);if(focusTarget)focusTarget.focus();calendarFocusTarget=''}
+});
+document.addEventListener('keydown',e=>{
+ if(calendarOpen&&e.key==='Escape'){calendarOpen=false;render();$('noteDateToggle').focus()}
 });
 document.addEventListener('input',e=>{
  if(e.target.id!=='todayNote')return;
@@ -280,12 +333,6 @@ window.addEventListener('pagehide',()=>{
  if(noteSaveTimer){clearTimeout(noteSaveTimer);noteSaveTimer=null;save()}
 });
 document.addEventListener('change',async e=>{
- if(e.target.id==='noteDate'){
-  if(noteSaveTimer){clearTimeout(noteSaveTimer);noteSaveTimer=null;save()}
-  noteDay=validDateKey(e.target.value)?e.target.value:T();
-  $('todayNote').value=S.notes[noteDay]||'';
-  return;
- }
  if(e.target.id==='todayNote'){
   clearTimeout(noteSaveTimer);noteSaveTimer=null;save();
   e.target.nextElementSibling.textContent=storageError||'Enregistrée automatiquement sur cet appareil.';

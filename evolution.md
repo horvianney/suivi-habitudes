@@ -63,12 +63,14 @@ Ce fichier journalise les mises à jour applicatives, les décisions techniques 
 ### Phase 5 — Notes quotidiennes et édition
 
 - Ajout de notes quotidiennes datées, consultables et modifiables depuis le sélecteur de date.
-- Amélioration du sélecteur de date : champ élargi, cohérent avec le thème et le reste des contrôles.
+- Remplacement du calendrier natif par un calendrier intégré, localisé en français et cohérent avec le thème clair/sombre.
+- Navigation par mois, bouton « Aujourd’hui », jours futurs désactivés et fermeture avec Échap ou clic extérieur.
 - Enregistrement automatique des notes et sauvegarde immédiate lors du changement de champ ou de la fermeture.
 - Ajout d’un historique paginé des activités.
 - Modification du nom, de la catégorie, de l’heure de début et de fin d’une activité.
 - Conservation des sauvegardes/imports existants avec une migration automatique vers une collection de notes vide.
 - Validation : scénario simulé couvrant la sauvegarde d’une note, la migration d’anciennes données et la modification d’une activité.
+- Validation visuelle et interactive du calendrier : mois en français, sélection d’une date passée et retour à aujourd’hui.
 
 ### Orientation recommandée pour la synchronisation
 
