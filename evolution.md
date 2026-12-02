@@ -85,6 +85,8 @@ Ce fichier journalise les mises à jour applicatives, les décisions techniques 
 - Conservation du nom et de la durée saisis dans le formulaire d’activité lors du changement de catégorie.
 - Ajout d’un effet de survol discret et violet au bouton « Ajouter manuellement ».
 - Mise en forme des flèches natives des champs numériques et suppression de leur fond distinctif pour les intégrer visuellement aux champs.
+- Ajout direct d’une nouvelle catégorie depuis le menu de catégorie de l’activité, avec sélection immédiate et conservation du formulaire en cours.
+- Réduction des catégories par défaut à Code, Apprentissage et Business, avec migration des anciennes valeurs par défaut sans supprimer les catégories des activités historiques.
 - Conservation des sauvegardes/imports existants avec une migration automatique vers une collection de notes vide.
 - Validation : scénario simulé couvrant la sauvegarde d’une note, la migration d’anciennes données et la modification d’une activité.
 - Validation visuelle et interactive du calendrier : mois en français, sélection d’une date passée et retour à aujourd’hui.

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'suivi-shell-v20';
+const CACHE_NAME = 'suivi-shell-v22';
 const APP_PATH = './Suivi%20_%20habitudes%20et%20activit%C3%A9s.html';
 
 self.addEventListener('install', event => {

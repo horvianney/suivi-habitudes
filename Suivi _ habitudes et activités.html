@@ -85,6 +85,15 @@ input[type=text],input[type=number],input[type=date],select{font:inherit;color:v
 .category-dropdown-option{display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 10px;border-radius:7px;background:transparent;color:var(--ink);font-weight:500;text-align:left}
 .category-dropdown-option:hover,.category-dropdown-option[aria-pressed="true"]{background:var(--accb);color:var(--acc)}
 .category-dropdown-option svg{color:var(--acc)}
+.category-dropdown-add{margin-top:5px;padding-top:6px;border-top:1px solid var(--line)}
+.category-dropdown-add-trigger{width:100%;padding:8px 10px;background:transparent;color:var(--acc);text-align:left}
+.category-dropdown-add-trigger:hover{background:var(--accb)}
+.category-dropdown-add-form{display:grid;gap:7px;padding:5px 3px 3px}
+.category-dropdown-add-form input{width:100%;padding:7px 9px;font:inherit}
+.category-dropdown-add-actions{display:flex;gap:6px}
+.category-dropdown-add-actions button{flex:1;padding:7px 8px;font-size:12px}
+.category-dropdown-add-actions .g{background:var(--accb);color:var(--acc)}
+.category-dropdown-error{margin:0;color:var(--dan);font-size:12px}
 .category-management-list{display:grid;gap:8px;margin-top:12px}
 .category-management-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
 .category-management-item:first-child{border-top:0}
@@ -260,11 +269,11 @@ textarea{width:100%;height:110px;margin-top:8px;font:12px monospace;background:v
  <aside class="insights-panel" id="insights" aria-label="Résumé et statistiques"></aside>
 </div>
 <script>
-const K='suivi.v1',BK='suivi.v1.backup',TAB_KEY='f-mind.active-tab',CATS=['Code','Apprentissage','Business','Sport','Repos','Autre'];
+const K='suivi.v1',BK='suivi.v1.backup',TAB_KEY='f-mind.active-tab',CATS=['Code','Apprentissage','Business'],LEGACY_DEFAULT_CATS=['Code','Apprentissage','Business','Sport','Repos','Autre'];
 const VALID_TABS=['today','habits','pomodoro','settings','stats'],TAB_SHORTCUTS={today:'Alt+1',habits:'Alt+2',pomodoro:'Alt+3',settings:'Alt+4',stats:'Alt+5'},SHORTCUT_TABS={'1':'today','2':'habits','3':'pomodoro','4':'settings','5':'stats'};
 const defaultPomodoro=()=>({focusMinutes:25,shortBreakMinutes:5,longBreakMinutes:15,longBreakEvery:4,completedSessions:0,phase:'focus',remainingMs:25*60000,running:false,startedAt:0});
 function savedTab(){const value=sessionStorage.getItem(TAB_KEY);return VALID_TABS.includes(value)?value:'today'}
-let S={categories:CATS.slice(),habits:[],acts:[],run:null,goals:{habits:{},cats:Object.create(null)},notes:{},pomodoro:defaultPomodoro()},tab=savedTab(),statRange=30,storageError='',noteSaveTimer=null,noteDay='',calendarMonth=null,calendarOpen=false,calendarFocusTarget='',historyLimit=20,editingActivityId=null,editingActivityCategory='Code',activityEditError='',activityCategory='Code',activityDraft={label:'',hours:'',minutes:''},goalCategory='Code',openDropdownId='',pomodoroSettingsError='',categoryError='',categoryDraft='',categoryFocusTarget='';
+let S={categories:CATS.slice(),habits:[],acts:[],run:null,goals:{habits:{},cats:Object.create(null)},notes:{},pomodoro:defaultPomodoro()},tab=savedTab(),statRange=30,storageError='',noteSaveTimer=null,noteDay='',calendarMonth=null,calendarOpen=false,calendarFocusTarget='',historyLimit=20,editingActivityId=null,editingActivityCategory='Code',activityEditError='',activityCategory='Code',activityDraft={label:'',hours:'',minutes:''},goalCategory='Code',openDropdownId='',pomodoroSettingsError='',categoryError='',categoryDraft='',categoryFocusTarget='',categoryDropdownAdding=false,categoryDropdownDraft='',categoryDropdownError='';
 
 const isPlainObject=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const validDateKey=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(new Date(v+'T12:00:00').getTime());
@@ -337,6 +346,11 @@ function loadState(){
   const parsed=JSON.parse(raw),checked=validateData(parsed);
   if(!checked.ok){throw new Error(checked.errors.join(' '))}
   S=checked.value;
+  if(Array.isArray(parsed.categories)&&parsed.categories.length===LEGACY_DEFAULT_CATS.length&&parsed.categories.every((category,index)=>category===LEGACY_DEFAULT_CATS[index])){
+   S.categories=CATS.slice();
+   Object.keys(S.goals.cats).forEach(category=>{if(!S.categories.includes(category))delete S.goals.cats[category]});
+   save();
+  }
  }catch(e){
   storageError='Des données sauvegardées sont illisibles. Une sauvegarde de secours sera utilisée si disponible.';
   const backup=localStorage.getItem(BK);
@@ -387,7 +401,9 @@ function vNoteCalendar(){
 }
 function vCategoryDropdown(id,value){
  const categories=id==='editCat'&&!S.categories.includes(value)?[value,...S.categories]:S.categories;
- const options=`<div class="category-dropdown-menu" id="menu-${id}" role="group" aria-label="Catégorie" ${openDropdownId===id?'':'hidden'}>${categories.map(category=>`<button class="category-dropdown-option" type="button" data-a="dropdownselect" data-id="${id}" data-value="${esc(category)}" aria-pressed="${category===value}"><span>${esc(category)}</span>${category===value?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>':''}</button>`).join('')}</div>`;
+ const addCategory=id==='cat'?`<div class="category-dropdown-add">${categoryDropdownAdding?`<div class="category-dropdown-add-form"><input type="text" id="dropdownCategoryName" maxlength="40" value="${esc(categoryDropdownDraft)}" placeholder="Nom de la catégorie" aria-label="Nom de la nouvelle catégorie" ${categoryDropdownError?'aria-describedby="dropdownCategoryError"':''}><div class="category-dropdown-add-actions"><button type="button" data-a="dropdownCategoryCreate">Créer</button><button class="g" type="button" data-a="dropdownCategoryCancel">Annuler</button></div>${categoryDropdownError?`<p class="category-dropdown-error" id="dropdownCategoryError" role="alert">${esc(categoryDropdownError)}</p>`:''}</div>`:'<button class="category-dropdown-add-trigger" type="button" data-a="dropdownCategoryStart">+ Ajouter une catégorie</button>'}</div>`:'';
+ const categoryOptions=categoryDropdownAdding&&id==='cat'?'':categories.map(category=>`<button class="category-dropdown-option" type="button" data-a="dropdownselect" data-id="${id}" data-value="${esc(category)}" aria-pressed="${category===value}"><span>${esc(category)}</span>${category===value?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>':''}</button>`).join('');
+ const options=`<div class="category-dropdown-menu" id="menu-${id}" role="group" aria-label="Catégorie" ${openDropdownId===id?'':'hidden'}>${categoryOptions}${addCategory}</div>`;
  return `<div class="category-dropdown${id==='cat'?'':' opens-up'}"><input type="hidden" id="${id}" value="${esc(value)}"><button class="category-dropdown-trigger" type="button" id="dropdown-${id}" data-a="dropdowntoggle" data-id="${id}" aria-expanded="${openDropdownId===id}" aria-controls="menu-${id}"><span>${esc(value)}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>${options}</div>`;
 }
 const clock=ms=>{const s=Math.floor(ms/1000);return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)};
@@ -590,10 +606,21 @@ document.addEventListener('click',e=>{
  }
  else if(a==='range'){statRange=parseInt(id,10)===90?90:30}
  else if(a==='dropdowntoggle'){calendarOpen=false;openDropdownId=openDropdownId===id?'':id;calendarFocusTarget=`dropdown-${id}`}
+ else if(a==='dropdownCategoryStart'){categoryDropdownAdding=true;categoryDropdownDraft='';categoryDropdownError='';openDropdownId='cat';calendarFocusTarget='dropdownCategoryName'}
+ else if(a==='dropdownCategoryCreate'){
+  const raw=$('dropdownCategoryName').value,name=raw.trim();
+  categoryDropdownDraft=raw;categoryDropdownError='';
+  if(!name)categoryDropdownError='Saisissez un nom de catégorie.';
+  else if(!validCategoryName(name))categoryDropdownError='Le nom doit contenir de 1 à 40 caractères.';
+  else if(S.categories.some(category=>categoryKey(category)===categoryKey(name)))categoryDropdownError='Cette catégorie existe déjà.';
+  else{S.categories.push(name);activityCategory=name;categoryDropdownAdding=false;categoryDropdownDraft='';openDropdownId='';calendarFocusTarget='dropdown-cat'}
+  if(categoryDropdownError)calendarFocusTarget='dropdownCategoryName';
+ }
+ else if(a==='dropdownCategoryCancel'){categoryDropdownAdding=false;categoryDropdownDraft='';categoryDropdownError='';openDropdownId='cat';calendarFocusTarget='dropdown-cat'}
  else if(a==='dropdownselect'){
   const value=b.dataset.value,input=$(id);
   if(input)input.value=value;
-  if(id==='cat')activityCategory=value;
+  if(id==='cat'){activityCategory=value;categoryDropdownAdding=false;categoryDropdownDraft='';categoryDropdownError=''}
   else if(id==='goalCat')goalCategory=value;
   else if(id==='editCat')editingActivityCategory=value;
   openDropdownId='';calendarFocusTarget=`dropdown-${id}`;
@@ -676,13 +703,15 @@ document.addEventListener('keydown',e=>{
  if(e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.repeat&&!editingField&&SHORTCUT_TABS[e.key]){
   e.preventDefault();setActiveTab(SHORTCUT_TABS[e.key]);render();return;
  }
- if(target.id==='newCategory'&&e.key==='Enter'){e.preventDefault();document.querySelector('[data-a="addCategory"]').click()}
+ if(target.id==='dropdownCategoryName'&&e.key==='Enter'){e.preventDefault();document.querySelector('[data-a="dropdownCategoryCreate"]').click()}
+ else if(target.id==='newCategory'&&e.key==='Enter'){e.preventDefault();document.querySelector('[data-a="addCategory"]').click()}
  else if(calendarOpen&&e.key==='Escape'){calendarOpen=false;render();$('noteDateToggle').focus()}
- else if(openDropdownId&&e.key==='Escape'){const focusId=`dropdown-${openDropdownId}`;openDropdownId='';render();$(focusId).focus()}
+ else if(openDropdownId&&e.key==='Escape'){const focusId=`dropdown-${openDropdownId}`;openDropdownId='';categoryDropdownAdding=false;categoryDropdownDraft='';categoryDropdownError='';render();$(focusId).focus()}
 });
 document.addEventListener('input',e=>{
  if(e.target.id==='lbl'){activityDraft.label=e.target.value;return}
  if(e.target.id==='hours'||e.target.id==='minutes'){activityDraft[e.target.id]=e.target.value;return}
+ if(e.target.id==='dropdownCategoryName'){categoryDropdownDraft=e.target.value;return}
  if(e.target.id!=='todayNote')return;
  const value=e.target.value.slice(0,4000);
  if(value)S.notes[noteDay]=value;else delete S.notes[noteDay];
