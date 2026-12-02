@@ -46,3 +46,16 @@ Ce fichier journalise les mises à jour applicatives, les décisions techniques 
 
 - Vérification de la syntaxe JavaScript du fichier HTML avec `node --check`.
 - Vérification de la présence des principales fonctionnalités des analyses.
+
+## 2026-12-02
+
+### Phase 4 — PWA et mode hors ligne
+
+- Ajout du manifeste web avec démarrage autonome et nom d’application.
+- Ajout d’icônes PNG adaptées aux écrans mobiles et d’une icône SVG.
+- Ajout d’un point d’entrée `index.html` pour l’hébergement statique.
+- Ajout d’un service worker qui met en cache l’application et ses ressources nécessaires.
+- Ajout du repli vers la version en cache lorsque la connexion est indisponible.
+- Ajout de l’indication d’état hors ligne et du bouton d’installation lorsqu’il est proposé par le navigateur.
+- L’installation nécessite un contexte sécurisé : HTTPS ou `localhost`; l’ouverture directe du fichier HTML ne prend pas en charge les service workers.
+- Validation : syntaxe JavaScript vérifiée, manifeste et icônes contrôlés, scénario de pré-cache et de navigation hors ligne simulé.
