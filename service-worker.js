@@ -1,4 +1,4 @@
-const CACHE_NAME = 'suivi-shell-v22';
+const CACHE_NAME = 'suivi-shell-v25';
 const APP_PATH = './Suivi%20_%20habitudes%20et%20activit%C3%A9s.html';
 
 self.addEventListener('install', event => {
@@ -12,7 +12,15 @@ self.addEventListener('install', event => {
       new URL('./fmind-logo.png', self.registration.scope),
       new URL('./icon-192.png', self.registration.scope),
       new URL('./icon-512.png', self.registration.scope),
-      new URL('./apple-touch-icon.png', self.registration.scope)
+      new URL('./apple-touch-icon.png', self.registration.scope),
+      new URL('./landing/press-start-2p.ttf', self.registration.scope),
+      new URL('./landing/vt323.ttf', self.registration.scope),
+      new URL('./landing/app-today.png', self.registration.scope),
+      new URL('./landing/app-habits.png', self.registration.scope),
+      new URL('./landing/app-pomodoro.png', self.registration.scope),
+      new URL('./landing/app-stats.png', self.registration.scope),
+      new URL('./landing/app-pc.png', self.registration.scope),
+      new URL('./landing/app-tablet.png', self.registration.scope)
     ]);
     await self.skipWaiting();
   })());

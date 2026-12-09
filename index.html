@@ -3,11 +3,410 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0;url=./Suivi%20_%20habitudes%20et%20activit%C3%A9s.html">
-  <title>F-Mind — Méthode CALME</title>
+  <title>F-Mind — Monte en niveau dans ta vie réelle</title>
+  <meta name="description" content="F-Mind réunit habitudes, concentration et finances dans un seul système de progression, né de la méthode CALME. Gratuit, sans engagement.">
+  <meta name="theme-color" content="#0b0a1a">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <style>
+    @font-face{font-family:"Press Start 2P";src:url(./landing/press-start-2p.ttf) format("truetype");font-display:swap}
+    @font-face{font-family:"VT323";src:url(./landing/vt323.ttf) format("truetype");font-display:swap}
+    :root{--bg:#0b0a1a;--card:#14122b;--card2:#1b1838;--bd:#4b3fb8;--bd2:#7c6fff;--ink:#f0eef8;--mut:#b4afd0;--acc:#a99cff;--gold:#ffd34d;--ok:#4ade80;--px:"Press Start 2P",ui-monospace,monospace;--body:"VT323",ui-monospace,Consolas,monospace;color-scheme:dark}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);background-image:linear-gradient(rgba(124,111,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(124,111,255,.06) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:1.45rem/1.25 var(--body);overflow-x:hidden}
+    a{color:inherit}
+    :focus-visible{outline:4px solid var(--gold);outline-offset:4px}
+    .wrap{width:min(1120px,calc(100% - 48px));margin:0 auto}
+    .px{background:var(--card);box-shadow:0 -4px 0 0 var(--bd),0 4px 0 0 var(--bd),-4px 0 0 0 var(--bd),4px 0 0 0 var(--bd),8px 12px 0 0 rgba(0,0,0,.45)}
+    h1,h2,h3,.pxf{font-family:var(--px);font-weight:400;letter-spacing:0}
+    header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:4px solid var(--bd)}
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
+    .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--px);font-size:.95rem}
+    .logo img{width:36px;height:36px;image-rendering:auto}
+    nav.links{display:flex;gap:26px;font-size:1.3rem}
+    nav.links a{text-decoration:none;color:var(--mut)}
+    nav.links a:hover{color:var(--gold)}
+    .actions{display:flex;align-items:center;gap:14px}
+    .lang{display:flex;gap:4px;font-family:var(--px)}
+    .lang button{background:var(--card);color:var(--mut);border:0;padding:8px 10px;font:inherit;font-size:.65rem;cursor:pointer;box-shadow:0 0 0 3px var(--bd)}
+    .lang button[aria-pressed="true"]{background:var(--bd2);color:#fff}
+    .btn{display:inline-block;padding:16px 22px;font-family:var(--px);font-size:.72rem;line-height:1.3;text-decoration:none;color:#fff;background:var(--card2);box-shadow:0 -4px 0 0 var(--bd2),0 4px 0 0 var(--bd2),-4px 0 0 0 var(--bd2),4px 0 0 0 var(--bd2),0 10px 0 4px rgba(0,0,0,.45);transition:transform .1s}
+    .btn:hover{transform:translateY(2px)}
+    .btn:active{transform:translateY(6px)}
+    .btn.primary{background:var(--bd2);color:#0b0a1a;box-shadow:0 -4px 0 0 #fff,0 4px 0 0 #fff,-4px 0 0 0 #fff,4px 0 0 0 #fff,0 10px 0 4px #3a2fa0}
+    .btn.small{padding:11px 14px;font-size:.62rem}
+    .hero{text-align:center;padding:64px 0 24px}
+    .tag{display:inline-block;margin-bottom:26px;font-family:var(--px);font-size:.68rem;color:var(--gold);line-height:1.6}
+    .tag::after{content:"_";animation:blink 1s steps(1) infinite}
+    @keyframes blink{50%{opacity:0}}
+    h1{margin:0 auto 22px;max-width:900px;font-size:clamp(1.15rem,3.3vw,2rem);line-height:1.55}
+    .sub{max-width:640px;margin:0 auto;font-size:1.7rem;color:var(--mut)}
+    .sub b{color:var(--gold);font-weight:400}
+    .cta{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin:38px 0 22px}
+    .checks{display:flex;flex-wrap:wrap;gap:6px 26px;justify-content:center;list-style:none;padding:0;margin:0;color:var(--mut)}
+    .checks li::before{content:"■ ";color:var(--ok)}
+    .phones{display:flex;justify-content:center;align-items:flex-start;gap:34px;margin:64px 0 0}
+    .phone{width:min(250px,27vw);padding:0}
+    .phone.mid{margin-top:-24px}
+    .phone figure{margin:0}
+    .phone img{display:block;width:100%;height:auto}
+    .phone figcaption{padding:10px 8px;font-family:var(--px);font-size:.55rem;color:var(--acc);text-align:center;background:var(--card2);border-top:4px solid var(--bd)}
+    .devices{position:relative;width:min(1000px,100%);margin:70px auto 0;padding-bottom:70px}
+    .dev{overflow:hidden}
+    .dev img{display:block;width:100%;height:auto}
+    .dev.pc{width:80%;margin:0 auto}
+    .dev.pc .chrome{display:flex;gap:8px;padding:10px 12px;background:var(--card2);border-bottom:4px solid var(--bd)}
+    .dev.pc .chrome i{width:10px;height:10px;background:var(--bd2)}
+    .dev.tab{position:absolute;left:0;bottom:0;width:36%;z-index:2}
+    .dev.mob{position:absolute;right:0;bottom:0;width:15%;z-index:2}
+    .labels{margin-top:26px;font-family:var(--px);font-size:.6rem;gap:6px 34px}
+    .note{margin:30px 0 0;color:var(--mut);font-size:1.2rem}
+    section.block{padding:110px 0 0}
+    .kick{font-family:var(--px);font-size:.66rem;color:var(--gold);margin:0 0 16px}
+    h2{margin:0 0 18px;font-size:clamp(1rem,2.5vw,1.5rem);line-height:1.6}
+    .head{max-width:760px;margin:0 auto 50px;text-align:center}
+    .head p{margin:0;color:var(--mut);font-size:1.6rem}
+    .dialog{display:grid;grid-template-columns:150px 1fr;gap:30px;padding:34px;max-width:960px;margin:0 auto}
+    .who{text-align:center}
+    .who img{width:110px;height:110px;background:var(--card2);padding:10px;box-shadow:0 0 0 4px var(--bd2)}
+    .who span{display:block;margin-top:18px;font-family:var(--px);font-size:.58rem;line-height:1.6;color:var(--gold)}
+    .dialog p{margin:0 0 16px;font-size:1.65rem;line-height:1.25}
+    .dialog p:last-child{margin:0}
+    .dialog mark{background:none;color:var(--gold)}
+    .stat{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px}
+    .stat div{padding:14px 18px;background:var(--card2);box-shadow:0 0 0 3px var(--bd)}
+    .stat b{display:block;font-family:var(--px);font-weight:400;font-size:1.1rem;color:var(--ok);margin-bottom:6px}
+    .stat span{font-size:1.25rem;color:var(--mut)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-bottom:96px}
+    .row.flip .shot{order:2}
+    .row .shot{display:flex;justify-content:center}
+    .row .shot .phone{width:min(280px,100%)}
+    .row h3{margin:0 0 18px;font-size:clamp(.9rem,2vw,1.2rem);line-height:1.6}
+    .row p{margin:0 0 16px;font-size:1.6rem;color:var(--mut)}
+    .row ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:1.5rem}
+    .row li::before{content:"▶ ";color:var(--gold);font-size:1rem}
+    .inv{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+    .slot{padding:26px}
+    .slot svg{display:block;width:56px;height:56px;margin-bottom:18px;shape-rendering:crispEdges}
+    .slot h3{margin:0 0 12px;font-size:.8rem;line-height:1.6}
+    .slot p{margin:0;color:var(--mut);font-size:1.45rem}
+    .slot em{display:inline-block;margin-top:14px;padding:4px 10px;font-style:normal;font-family:var(--px);font-size:.5rem;background:var(--card2);color:var(--gold);box-shadow:0 0 0 2px var(--bd)}
+    .quests{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;counter-reset:q}
+    .quest{padding:24px;counter-increment:q}
+    .quest::before{content:"QUÊTE " counter(q);display:block;margin-bottom:14px;font-family:var(--px);font-size:.55rem;color:var(--gold)}
+    html[lang="en"] .quest::before{content:"QUEST " counter(q)}
+    .quest h3{margin:0 0 10px;font-size:.78rem;line-height:1.6}
+    .quest p{margin:0;color:var(--mut);font-size:1.4rem}
+    .price{max-width:540px;margin:0 auto;padding:38px;text-align:center}
+    .price .amount{font-family:var(--px);font-size:2.4rem;color:var(--gold)}
+    .price p{margin:8px 0 0;color:var(--mut)}
+    .price ul{list-style:none;margin:24px 0 30px;padding:0;display:grid;gap:8px;text-align:left;font-size:1.5rem}
+    .price li::before{content:"■ ";color:var(--ok)}
+    details{background:var(--card);box-shadow:0 0 0 4px var(--bd);padding:18px 22px;margin-bottom:22px}
+    summary{cursor:pointer;font-family:var(--px);font-size:.7rem;line-height:1.7}
+    details p{margin:14px 0 0;color:var(--mut);font-size:1.55rem}
+    .final{margin-top:120px;padding:60px 24px;text-align:center}
+    .final h2{font-size:clamp(1.1rem,3vw,1.8rem);margin-bottom:32px}
+    footer{margin-top:90px;padding:28px 0 44px;border-top:4px solid var(--bd);color:var(--mut)}
+    footer .fr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+    footer nav{display:flex;gap:24px}
+    footer a{text-decoration:none}
+    footer a:hover{color:var(--gold)}
+    @media(max-width:900px){
+      nav.links{display:none}
+      .logo span{display:none}
+      .btn.small{white-space:nowrap}
+      .phone{width:min(260px,70vw)}
+      .dev.pc{width:88%}
+      .dev.tab{width:40%}
+      .dev.mob{width:20%}
+      .phone.mid{margin-top:0}
+      .row,.row.flip{grid-template-columns:1fr;gap:34px}
+      .row.flip .shot{order:0}
+      .inv,.quests{grid-template-columns:1fr}
+      .dialog{grid-template-columns:1fr;padding:26px}
+      .who{display:flex;align-items:center;gap:20px;text-align:left}
+      .who span{margin:0}
+      .who img{width:72px;height:72px;padding:6px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tag::after{animation:none}.btn{transition:none}}
+  </style>
 </head>
 <body>
-  <p><a href="./Suivi%20_%20habitudes%20et%20activit%C3%A9s.html">Ouvrir F-Mind</a></p>
-  <script>location.replace('./Suivi%20_%20habitudes%20et%20activit%C3%A9s.html');</script>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><img src="./fmind-logo.png" alt="" width="36" height="36"><span>F-MIND</span></a>
+    <nav class="links" aria-label="Navigation">
+      <a href="#story" data-i18n="nav.story">Mon histoire</a>
+      <a href="#features" data-i18n="nav.features">L'app</a>
+      <a href="#pricing" data-i18n="nav.pricing">Tarifs</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="actions">
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn small" href="./Suivi%20_%20habitudes%20et%20activit%C3%A9s.html" data-i18n="nav.login">Se connecter</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="tag" data-i18n="hero.tag">NIVEAU 1 · MÉTHODE CALME</div>
+    <h1 data-i18n="hero.title">Le système qui te fait progresser, jour après jour.</h1>
+    <p class="sub"><b data-i18n="hero.tagline">Monte en niveau dans ta vie réelle.</b> <span data-i18n="hero.sub">Habitudes, concentration et finances dans un seul système.</span></p>
+    <div class="cta">
+      <a class="btn primary" href="./Suivi%20_%20habitudes%20et%20activit%C3%A9s.html" data-i18n="hero.cta">▶ Commencer gratuitement</a>
+      <a class="btn" href="#story" data-i18n="hero.more">Mon histoire</a>
+    </div>
+    <ul class="checks">
+      <li data-i18n="hero.c1">Gratuit</li>
+      <li data-i18n="hero.c2">Sans engagement</li>
+      <li data-i18n="hero.c3">PC, tablette, mobile</li>
+    </ul>
+
+    <div class="devices">
+      <div class="dev pc px"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div><img src="./landing/app-pc.png" alt="F-Mind sur ordinateur" data-i18n-alt="alt.pc" width="1440" height="900"></div>
+      <div class="dev tab px"><img src="./landing/app-tablet.png" alt="F-Mind sur tablette" data-i18n-alt="alt.tab" width="1536" height="1152"></div>
+      <div class="dev mob px"><img src="./landing/app-today.png" alt="F-Mind sur téléphone" data-i18n-alt="alt.mob" width="780" height="1600"></div>
+    </div>
+    <ul class="checks labels" aria-hidden="true">
+      <li data-i18n="dev.pc">PC</li><li data-i18n="dev.tab">TABLETTE</li><li data-i18n="dev.mob">MOBILE</li>
+    </ul>
+    <p class="note" data-i18n="hero.note">L'affichage s'adapte à ton appareil.</p>
+  </section>
+
+  <section class="block wrap" id="story">
+    <div class="head">
+      <p class="kick" data-i18n="s.kick">▶ L'HISTOIRE</p>
+      <h2 data-i18n="s.title">Pourquoi j'ai créé F-Mind</h2>
+    </div>
+    <div class="dialog px">
+      <div class="who"><img src="./fmind-logo.png" alt="" width="110" height="110"><span data-i18n="s.who">VIANNEY<br>CRÉATEUR</span></div>
+      <div>
+        <p data-i18n="s.p1">J'étais pris dans une boucle de désordre. Beaucoup d'efforts, peu de résultats, et toujours l'impression de courir après le temps.</p>
+        <p data-i18n="s.p2">Je voulais travailler moins, mais gagner plus : plus de temps, plus de productivité, plus de clarté.</p>
+        <p data-i18n="s.p3">La méthode CALME m'a sorti de cette boucle. Elle m'a fait avancer dans ma vie personnelle comme dans ma vie pro. F-Mind est l'outil que j'ai construit pour l'appliquer chaque jour.</p>
+        <div class="stat"><div><b>2/3</b><span data-i18n="s.stat">de mes objectifs 2026 atteints</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="features">
+    <div class="head">
+      <p class="kick" data-i18n="f.kick">▶ L'APPLICATION</p>
+      <h2 data-i18n="f.title">Ce que tu y trouves</h2>
+    </div>
+
+    <div class="row">
+      <div class="shot"><div class="phone px"><img src="./landing/app-today.png" alt="" width="780" height="1600" loading="lazy"></div></div>
+      <div>
+        <h3 data-i18n="r1.t">Un écran, ta journée</h3>
+        <p data-i18n="r1.p">Tes habitudes du jour, ta série et ton temps d'activité sont réunis. Tu coches, tu lances le chrono, c'est noté.</p>
+        <ul><li data-i18n="r1.l1">Habitudes du jour et séries</li><li data-i18n="r1.l2">Chrono ou ajout manuel du temps</li></ul>
+      </div>
+    </div>
+
+    <div class="row flip">
+      <div class="shot"><div class="phone px"><img src="./landing/app-habits.png" alt="" width="780" height="1600" loading="lazy"></div></div>
+      <div>
+        <h3 data-i18n="r2.t">Des habitudes qui tiennent</h3>
+        <p data-i18n="r2.p">Fixe un objectif par semaine pour chaque habitude et regarde ta chaîne de jours se remplir.</p>
+        <ul><li data-i18n="r2.l1">Objectif hebdomadaire par habitude</li><li data-i18n="r2.l2">Historique jour par jour</li></ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="shot"><div class="phone px"><img src="./landing/app-pomodoro.png" alt="" width="780" height="1600" loading="lazy"></div></div>
+      <div>
+        <h3 data-i18n="r3.t">Concentration Pomodoro</h3>
+        <p data-i18n="r3.p">Avance par sessions de concentration et pauses régulières, comme le veut la méthode CALME.</p>
+        <ul><li data-i18n="r3.l1">Durées réglables</li><li data-i18n="r3.l2">Pauses courtes et longues</li></ul>
+      </div>
+    </div>
+
+    <div class="row flip">
+      <div class="shot"><div class="phone px"><img src="./landing/app-stats.png" alt="" width="780" height="1600" loading="lazy"></div></div>
+      <div>
+        <h3 data-i18n="r4.t">Vois où part ton énergie</h3>
+        <p data-i18n="r4.p">Temps par catégorie, régularité des habitudes, objectifs : les chiffres te disent quoi ajuster.</p>
+        <ul><li data-i18n="r4.l1">Statistiques par période</li><li data-i18n="r4.l2">Objectifs par catégorie</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="inventory" style="padding-top:0">
+    <div class="head">
+      <p class="kick" data-i18n="i.kick">▶ INVENTAIRE</p>
+      <h2 data-i18n="i.title">Et aussi dans ton sac</h2>
+    </div>
+    <div class="inv">
+      <article class="slot px">
+        <svg viewBox="0 0 8 8" aria-hidden="true"><path fill="#ffd34d" d="M2 0h4v1h1v1h1v4H7v1H6v1H2V7H1V6H0V2h1V1h1z"/><path fill="#b8860b" d="M3 2h2v1H3zm0 3h2v1H3zM3 3h1v2H3z"/></svg>
+        <h3 data-i18n="i1.t">Finances</h3>
+        <p data-i18n="i1.p">Comptes, catégories, dépenses et virements, à côté de tes habitudes.</p>
+        <em data-i18n="i1.b">SUR ANDROID</em>
+      </article>
+      <article class="slot px">
+        <svg viewBox="0 0 8 8" aria-hidden="true"><path fill="#a99cff" d="M1 0h6v1H1zM0 1h1v5H0zm7 0h1v5H7zM1 6h6v1H1zM3 7h2v1H3z"/><path fill="#4b3fb8" d="M1 1h6v5H1z"/></svg>
+        <h3 data-i18n="i2.t">PC, tablette et mobile</h3>
+        <p data-i18n="i2.p">Installe F-Mind comme une application depuis ton navigateur sur ordinateur, tablette ou téléphone, ou utilise la version Android.</p>
+        <em data-i18n="i2.b">SYNC : BIENTÔT</em>
+      </article>
+      <article class="slot px">
+        <svg viewBox="0 0 8 8" aria-hidden="true"><path fill="#4ade80" d="M1 0h6v1H1zM0 1h1v4H0zm7 0h1v4H7zM1 5h1v1H1zm5 0h1v1H6zM2 6h1v1H2zm3 0h1v1H5zM3 7h2v1H3z"/><path fill="#166534" d="M1 1h6v4H1zM2 5h4v1H2zM3 6h2v1H3z"/></svg>
+        <h3 data-i18n="i3.t">Tes données</h3>
+        <p data-i18n="i3.p">Un mode local est possible, et notre politique de confidentialité explique tout simplement ce qui est stocké.</p>
+        <em data-i18n="i3.b">TRANSPARENT</em>
+      </article>
+    </div>
+  </section>
+
+  <section class="block wrap" id="how">
+    <div class="head">
+      <p class="kick" data-i18n="h.kick">▶ LE PRINCIPE</p>
+      <h2 data-i18n="h.title">Chaque jour est une quête</h2>
+    </div>
+    <div class="quests">
+      <div class="quest px"><h3 data-i18n="h1.t">Choisis</h3><p data-i18n="h1.p">Tes habitudes, tes sessions, tes objectifs.</p></div>
+      <div class="quest px"><h3 data-i18n="h2.t">Accomplis</h3><p data-i18n="h2.p">Coche, concentre-toi, note le temps passé.</p></div>
+      <div class="quest px"><h3 data-i18n="h3.t">Observe</h3><p data-i18n="h3.p">Séries, statistiques et objectifs te montrent le chemin.</p></div>
+      <div class="quest px"><h3 data-i18n="h4.t">Monte en niveau</h3><p data-i18n="h4.p">La régularité fait le reste, jour après jour.</p></div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="pricing">
+    <div class="head">
+      <p class="kick" data-i18n="p.kick">▶ TARIFS</p>
+      <h2 data-i18n="p.title">Gratuit, pour commencer</h2>
+      <p data-i18n="p.sub">Certaines fonctionnalités avancées seront payantes à l'avenir. Tu seras prévenu avant tout changement.</p>
+    </div>
+    <div class="price px">
+      <div class="amount">0 €</div>
+      <p data-i18n="p.now">Aujourd'hui</p>
+      <ul>
+        <li data-i18n="p.l1">Habitudes, Pomodoro et analyses</li>
+        <li data-i18n="p.l2">Finances sur Android</li>
+        <li data-i18n="p.l3">Sans engagement</li>
+      </ul>
+      <a class="btn primary" href="./Suivi%20_%20habitudes%20et%20activit%C3%A9s.html" data-i18n="hero.cta">▶ Commencer gratuitement</a>
+    </div>
+  </section>
+
+  <section class="block wrap" id="faq" style="max-width:780px">
+    <div class="head"><h2 data-i18n="q.title">Questions fréquentes</h2></div>
+    <details><summary data-i18n="q1.q">F-Mind est-il vraiment gratuit ?</summary><p data-i18n="q1.a">Oui, pour le moment. Des fonctionnalités payantes pourront arriver plus tard, sans engagement de ta part.</p></details>
+    <details><summary data-i18n="q2.q">Mes données sont-elles privées ?</summary><p data-i18n="q2.a">Tu peux utiliser F-Mind en mode local. Notre politique de confidentialité détaille l'usage des données.</p></details>
+    <details><summary data-i18n="q3.q">Sur quels appareils ?</summary><p data-i18n="q3.a">Sur ordinateur, tablette et téléphone via le Web (installable comme application), et sur Android.</p></details>
+    <details><summary data-i18n="q4.q">C'est quoi la méthode CALME ?</summary><p data-i18n="q4.a">C'est la méthode qui m'a aidé à sortir du désordre : avancer par sessions de concentration, avec des pauses régulières, et suivre ses progrès. F-Mind est construit autour d'elle.</p></details>
+  </section>
+
+  <section class="wrap">
+    <div class="final px">
+      <h2 data-i18n="end.title">Prêt à monter en niveau ?</h2>
+      <a class="btn primary" href="./Suivi%20_%20habitudes%20et%20activit%C3%A9s.html" data-i18n="hero.cta">▶ Commencer gratuitement</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap fr">
+    <span>© 2026 F-Mind</span>
+    <nav aria-label="Legal">
+      <a href="./cgu.md" data-i18n="ft.terms">CGU</a>
+      <a href="./politique-confidentialite.md" data-i18n="ft.privacy">Politique de confidentialité</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var T={
+    fr:{},
+    en:{
+      'meta.title':'F-Mind — Level up your real life',
+      'meta.desc':'F-Mind brings habits, focus and finances into one progression system, born from the CALME method. Free, no commitment.',
+      'nav.story':'My story','nav.features':'The app','nav.pricing':'Pricing','nav.faq':'FAQ','nav.login':'Log in',
+      'hero.tag':'LEVEL 1 · CALME METHOD',
+      'hero.title':'The system that levels you up, day after day.',
+      'hero.tagline':'Level up your real life.',
+      'hero.sub':'Habits, focus and finances in a single system.',
+      'hero.cta':'▶ Start for free','hero.more':'My story',
+      'hero.c1':'Free','hero.c2':'No commitment','hero.c3':'PC, tablet, mobile',
+      'hero.note':'App screenshots with demo data. The layout adapts to your device. The app interface is currently in French.',
+      'alt.pc':'F-Mind on a computer','alt.tab':'F-Mind on a tablet','alt.mob':'F-Mind on a phone',
+      'dev.pc':'PC','dev.tab':'TABLET','dev.mob':'MOBILE',
+      's.kick':'▶ THE STORY','s.title':'Why I built F-Mind',
+      's.who':'VIANNEY<br>CREATOR',
+      's.p1':'I was stuck in a loop of disorder. Lots of effort, few results, and always the feeling of chasing time.',
+      's.p2':'I wanted to work less but earn more: more time, more productivity, more clarity.',
+      's.p3':'The CALME method got me out of that loop. It helped me move forward in my personal and professional life. F-Mind is the tool I built to apply it every day.',
+      's.stat':'of my 2026 goals achieved',
+      'f.kick':'▶ THE APP','f.title':'What you get',
+      'r1.t':'One screen, your day','r1.p':'Your daily habits, your streak and your activity time in one place. Check in, start the timer, it is logged.',
+      'r1.l1':'Daily habits and streaks','r1.l2':'Timer or manual time entry',
+      'r2.t':'Habits that stick','r2.p':'Set a weekly goal for each habit and watch your chain of days fill up.',
+      'r2.l1':'Weekly goal per habit','r2.l2':'Day-by-day history',
+      'r3.t':'Pomodoro focus','r3.p':'Move forward in focus sessions with regular breaks, as the CALME method intends.',
+      'r3.l1':'Adjustable durations','r3.l2':'Short and long breaks',
+      'r4.t':'See where your energy goes','r4.p':'Time per category, habit consistency, goals: the numbers tell you what to adjust.',
+      'r4.l1':'Statistics by period','r4.l2':'Goals per category',
+      'i.kick':'▶ INVENTORY','i.title':'Also in your bag',
+      'i1.t':'Finances','i1.p':'Accounts, categories, expenses and transfers, right next to your habits.','i1.b':'ON ANDROID',
+      'i2.t':'PC, tablet and mobile','i2.p':'Install F-Mind as an app from your browser on a computer, tablet or phone, or use the Android version.','i2.b':'SYNC: SOON',
+      'i3.t':'Your data','i3.p':'A local mode is available, and our privacy policy explains in plain words what is stored.','i3.b':'TRANSPARENT',
+      'h.kick':'▶ THE PRINCIPLE','h.title':'Every day is a quest',
+      'h1.t':'Choose','h1.p':'Your habits, your sessions, your goals.',
+      'h2.t':'Complete','h2.p':'Check in, focus, log the time you spent.',
+      'h3.t':'Observe','h3.p':'Streaks, statistics and goals show you the way.',
+      'h4.t':'Level up','h4.p':'Consistency does the rest, day after day.',
+      'p.kick':'▶ PRICING','p.title':'Free to start','p.sub':'Some advanced features will become paid in the future. You will be notified before any change.',
+      'p.now':'Today','p.l1':'Habits, Pomodoro and analytics','p.l2':'Finances on Android','p.l3':'No commitment',
+      'q.title':'Frequently asked questions',
+      'q1.q':'Is F-Mind really free?','q1.a':'Yes, for now. Paid features may come later, with no commitment on your side.',
+      'q2.q':'Is my data private?','q2.a':'You can use F-Mind in local mode. Our privacy policy details how data is used.',
+      'q3.q':'Which devices?','q3.a':'On computer, tablet and phone through the web (installable as an app), and on Android.',
+      'q4.q':'What is the CALME method?','q4.a':'It is the method that helped me out of disorder: moving forward in focus sessions with regular breaks, and tracking progress. F-Mind is built around it.',
+      'end.title':'Ready to level up?',
+      'ft.terms':'Terms of use','ft.privacy':'Privacy policy'
+    }
+  };
+  var nodes=document.querySelectorAll('[data-i18n]');
+  var alts=document.querySelectorAll('[data-i18n-alt]');
+  nodes.forEach(function(n){T.fr[n.dataset.i18n]=n.innerHTML});
+  alts.forEach(function(n){T.fr[n.dataset.i18nAlt]=n.alt});
+  var descEl=document.querySelector('meta[name="description"]');
+  T.fr['meta.title']=document.title;
+  T.fr['meta.desc']=descEl.content;
+  var KEY='fmind.lang';
+  function detect(){
+    var saved;
+    try{saved=localStorage.getItem(KEY)}catch(e){}
+    if(saved==='fr'||saved==='en')return saved;
+    var langs=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'];
+    return String(langs[0]).toLowerCase().indexOf('fr')===0?'fr':'en';
+  }
+  function apply(lang){
+    var d=T[lang];
+    document.documentElement.lang=lang;
+    nodes.forEach(function(n){var v=d[n.dataset.i18n];if(v!==undefined)n.innerHTML=v});
+    alts.forEach(function(n){var v=d[n.dataset.i18nAlt];if(v!==undefined)n.alt=v});
+    document.title=d['meta.title'];
+    descEl.content=d['meta.desc'];
+    document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===lang))});
+  }
+  document.querySelectorAll('[data-lang]').forEach(function(b){
+    b.addEventListener('click',function(){
+      try{localStorage.setItem(KEY,b.dataset.lang)}catch(e){}
+      apply(b.dataset.lang);
+    });
+  });
+  apply(detect());
+})();
+</script>
 </body>
 </html>
