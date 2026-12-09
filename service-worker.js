@@ -1,4 +1,4 @@
-const CACHE_NAME = 'suivi-shell-v25';
+﻿const CACHE_NAME = 'suivi-shell-v26';
 const APP_PATH = './Suivi%20_%20habitudes%20et%20activit%C3%A9s.html';
 
 self.addEventListener('install', event => {
@@ -20,7 +20,9 @@ self.addEventListener('install', event => {
       new URL('./landing/app-pomodoro.png', self.registration.scope),
       new URL('./landing/app-stats.png', self.registration.scope),
       new URL('./landing/app-pc.png', self.registration.scope),
-      new URL('./landing/app-tablet.png', self.registration.scope)
+      new URL('./landing/app-tablet.png', self.registration.scope),
+      new URL('./auth.html', self.registration.scope),
+      new URL('./vendor/supabase.js', self.registration.scope)
     ]);
     await self.skipWaiting();
   })());
