@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self';">
+  <title>F-Mind — Politique de confidentialité</title>
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <style>
+    :root { --bg: #0a0a0f; --card: #14131c; --ink: #f0eef8; --mut: #aaa5bb; --line: #2b2938; --acc: #968cff; --brand: #7c6fff; --ok: #34d399; color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px 16px 64px; }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; letter-spacing: 0.03em; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .actions { display: flex; align-items: center; gap: 12px; }
+    .lang { display: flex; gap: 4px; }
+    .lang button { background: var(--card); color: var(--mut); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+    .lang button[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); color: var(--acc); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .btn:hover { border-color: var(--acc); }
+    article { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+    h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.25; }
+    h2 { margin: 28px 0 8px; font-size: 19px; color: var(--acc); }
+    .updated { color: var(--mut); font-size: 14px; margin: 0 0 22px; }
+    .summary { padding: 14px 16px; border-left: 3px solid var(--ok); background: rgba(52, 211, 153, 0.08); border-radius: 0 10px 10px 0; margin-bottom: 20px; }
+    ul { padding-left: 20px; }
+    a { color: var(--acc); }
+    footer { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; font-size: 14px; color: var(--mut); }
+    footer nav { display: flex; gap: 18px; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  </style>
+</head>
+<body data-title-fr="F-Mind — Politique de confidentialité" data-title-en="F-Mind — Privacy Policy">
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./index.html">
+        <img src="./fmind-logo.png" alt="" width="32" height="32">
+        <span>F-Mind</span>
+      </a>
+      <div class="actions">
+        <div class="lang" role="group" aria-label="Langue / Language">
+          <button type="button" data-lang-btn="fr" aria-pressed="true">FR</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn" href="./app.html" data-lang-block="fr">Ouvrir l'app</a>
+        <a class="btn" href="./app.html" data-lang-block="en" hidden>Open the app</a>
+      </div>
+    </header>
+
+    <article data-lang-block="fr">
+      <h1>Politique de confidentialité</h1>
+      <p class="updated">Dernière mise à jour : 19 décembre 2026</p>
+      <div class="summary"><strong>En résumé :</strong> F-Mind fonctionne localement par défaut, sans publicité, sans traceur, sans appel à des polices externes (Google Fonts supprimé). Tes données t'appartiennent.</div>
+
+      <h2>1. Données stockées localement (mode par défaut)</h2>
+      <p>Sans compte connecté, toutes les données restent strictement sur ton appareil dans le stockage du navigateur (<code>localStorage</code> et miroir <code>IndexedDB</code>) :</p>
+      <ul>
+        <li>Habitudes, dates de complétion, objectifs et état d'archivage ;</li>
+        <li>Activités chronométrées ou saisies manuellement, catégories et couleurs ;</li>
+        <li>Notes quotidiennes et réglages du minuteur Pomodoro ;</li>
+        <li>Préférences d'interface : thème (Clair/Sombre/Système), langue (FR/EN) et onglet actif ;</li>
+        <li>Sauvegarde de secours automatique locale (<code>suivi.v1.backup</code>).</li>
+      </ul>
+
+      <h2>2. Compte optionnel et synchronisation Supabase</h2>
+      <p>Si tu choisis de créer un compte ou de te connecter via <code>auth.html</code>, F-Mind utilise <strong>Supabase</strong> (authentification et base PostgreSQL) pour :</p>
+      <ul>
+        <li>Gérer ton adresse e-mail et ton authentification (mot de passe haché côté Supabase, vérification par code OTP, réinitialisation de mot de passe) ;</li>
+        <li>Stocker et synchroniser tes données F-Mind dans la table protégée <code>fmind_user_data</code>, isolée par politique RLS (<em>Row Level Security</em>) : seul ton compte authentifié peut lire ou modifier tes lignes.</li>
+      </ul>
+      <p>Aucune donnée n'est envoyée à Supabase tant que tu n'es pas connecté.</p>
+
+      <h2>3. Traceurs, publicité et services tiers</h2>
+      <ul>
+        <li><strong>Aucune publicité</strong> et <strong>aucun outil d'analytics ou de pistage</strong> ;</li>
+        <li><strong>Aucune requête Google Fonts</strong> : toutes les polices sont locales ou système, ton adresse IP n'est pas transmise à Google ;</li>
+        <li>Les fichiers du Service Worker sont stockés localement pour permettre le fonctionnement hors ligne.</li>
+      </ul>
+
+      <h2>4. Tes droits (RGPD et contrôle total)</h2>
+      <p>Depuis l'onglet <strong>Paramètres</strong> de l'application, tu peux à tout moment :</p>
+      <ul>
+        <li><strong>Exporter</strong> toutes tes données au format JSON ou CSV (portabilité) ;</li>
+        <li><strong>Importer</strong> une sauvegarde existante ou restaurer la sauvegarde de secours ;</li>
+        <li><strong>Effacer</strong> toutes tes données locales en un clic ;</li>
+        <li><strong>Supprimer ton compte</strong> cloud et les données associées si tu es connecté.</li>
+      </ul>
+
+      <h2>5. Conservation et sécurité</h2>
+      <p>En mode local, les données restent sur ton appareil jusqu'à suppression. En mode cloud, elles sont conservées tant que ton compte existe et supprimées en cascade lors de la suppression du compte. Les communications avec Supabase se font uniquement en HTTPS.</p>
+    </article>
+
+    <article data-lang-block="en" hidden>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: December 19, 2026</p>
+      <div class="summary"><strong>In short:</strong> F-Mind is local-first by default, with zero ads, zero trackers, and zero external font requests (Google Fonts removed). Your data belongs to you.</div>
+
+      <h2>1. Locally stored data (default mode)</h2>
+      <p>Without a signed-in account, all data stays strictly on your device inside browser storage (<code>localStorage</code> and an <code>IndexedDB</code> mirror):</p>
+      <ul>
+        <li>Habits, completion dates, weekly goals, and archive state;</li>
+        <li>Timed or manually logged activities, categories, and custom colors;</li>
+        <li>Daily notes and Pomodoro timer preferences;</li>
+        <li>UI preferences: theme (Light/Dark/System), language (FR/EN), and active tab;</li>
+        <li>Automatic local backup snapshot (<code>suivi.v1.backup</code>).</li>
+      </ul>
+
+      <h2>2. Optional account and Supabase sync</h2>
+      <p>If you choose to create an account or sign in via <code>auth.html</code>, F-Mind uses <strong>Supabase</strong> (authentication and PostgreSQL) to:</p>
+      <ul>
+        <li>Manage your email and authentication (hashed passwords handled by Supabase, OTP verification, password reset);</li>
+        <li>Store and sync your F-Mind data in the protected <code>fmind_user_data</code> table, isolated with Row Level Security (RLS) so only your authenticated account can read or modify your records.</li>
+      </ul>
+      <p>No data is transmitted to Supabase unless you are signed in.</p>
+
+      <h2>3. Trackers, ads, and third-party services</h2>
+      <ul>
+        <li><strong>No ads</strong> and <strong>no analytics or tracking scripts</strong>;</li>
+        <li><strong>No Google Fonts requests</strong>: fonts are local or system fonts so your IP address is never shared with Google;</li>
+        <li>Service Worker cache files stay locally on your device for offline use.</li>
+      </ul>
+
+      <h2>4. Your rights (GDPR &amp; full control)</h2>
+      <p>From the app's <strong>Settings</strong> tab, you can at any time:</p>
+      <ul>
+        <li><strong>Export</strong> all your data in JSON or CSV format (portability);</li>
+        <li><strong>Import</strong> an existing backup or restore the local safety backup;</li>
+        <li><strong>Delete</strong> all local data with confirmation;</li>
+        <li><strong>Delete your cloud account</strong> and its associated synced data when signed in.</li>
+      </ul>
+
+      <h2>5. Retention and security</h2>
+      <p>In local mode, data stays on your device until removed. In cloud mode, data is kept while your account exists and cascade-deleted when your account is removed. All communication with Supabase uses HTTPS.</p>
+    </article>
+
+    <footer>
+      <span>© 2026 F-Mind</span>
+      <nav aria-label="Navigation">
+        <a href="./index.html" data-lang-block="fr">← Retour à l'accueil</a>
+        <a href="./index.html" data-lang-block="en" hidden>← Back to home</a>
+        <a href="./cgu.html" data-lang-block="fr">CGU</a>
+        <a href="./cgu.html" data-lang-block="en" hidden>Terms of use</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="./js/legal.js"></script>
+</body>
+</html>

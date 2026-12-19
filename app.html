@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://efsgjuxtygvlwoviqrui.supabase.co;">
+  <title>F-Mind — Méthode CALME</title>
+  <meta name="theme-color" content="#0a0a0f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="icon" href="./fmind-logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <a id="skipLink" class="skip-link" href="#v">Aller au contenu principal</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="./index.html">
+        <img class="brand-mark" src="./fmind-logo.png" alt="" width="42" height="42">
+        <span class="brand-copy">
+          <strong>F-Mind</strong>
+          <small id="brandSub">MÉTHODE CALME</small>
+        </span>
+      </a>
+      <div class="sidebar-label" id="menuLabel">MENU PRINCIPAL</div>
+      <nav id="nav" aria-label="Navigation principale"></nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-mark"></div>
+        <strong id="footerTitle">Un jour à la fois.</strong>
+        <span id="footerSub">Chaque petit pas compte.</span>
+        <a id="homeLink" class="sidebar-home-link" href="./index.html">← Accueil</a>
+      </div>
+    </aside>
+    <main class="workspace">
+      <header class="page-header">
+        <div class="page-kicker" id="pageKicker">Ton espace de progression</div>
+        <h1 id="ttl"></h1>
+        <div id="storageAlert" class="storage-alert" role="alert" hidden></div>
+        <div id="appStatus" class="app-status" role="status" aria-live="polite" hidden></div>
+      </header>
+      <div id="v" tabindex="-1"></div>
+    </main>
+    <aside class="insights-panel" id="insights" aria-label="Résumé et statistiques"></aside>
+  </div>
+  <div id="modalRoot" class="modal-root"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+  <script src="./vendor/supabase.js" defer></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

@@ -1,10 +1,10 @@
 {
-  "id": "./Suivi%20_%20habitudes%20et%20activit%C3%A9s.html",
+  "id": "./app.html",
   "name": "F-Mind — Méthode CALME",
   "short_name": "F-Mind",
-  "description": "Votre espace de productivité basé sur la méthode CALME.",
+  "description": "Ton espace de productivité basé sur la méthode CALME.",
   "lang": "fr",
-  "start_url": "./Suivi%20_%20habitudes%20et%20activit%C3%A9s.html",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0a0a0f",
@@ -23,10 +23,36 @@
       "purpose": "any"
     },
     {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Aujourd'hui",
+      "short_name": "Aujourd'hui",
+      "url": "./app.html#today",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Habitudes",
+      "short_name": "Habitudes",
+      "url": "./app.html#habits",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Pomodoro",
+      "short_name": "Pomodoro",
+      "url": "./app.html#pomodoro",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
     }
   ]
 }

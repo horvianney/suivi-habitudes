@@ -1,29 +1,48 @@
-﻿const CACHE_NAME = 'suivi-shell-v26';
-const APP_PATH = './Suivi%20_%20habitudes%20et%20activit%C3%A9s.html';
+const CACHE_NAME = 'fmind-shell-v27';
+const APP_PATH = './app.html';
+
+const CORE_ASSETS = [
+  './index.html',
+  './app.html',
+  './auth.html',
+  './cgu.html',
+  './politique-confidentialite.html',
+  './Suivi%20_%20habitudes%20et%20activit%C3%A9s.html',
+  './manifest.webmanifest',
+  './css/app.css',
+  './js/config.js',
+  './js/i18n.js',
+  './js/utils.js',
+  './js/schema.js',
+  './js/storage.js',
+  './js/pomodoro.js',
+  './js/supabase-sync.js',
+  './js/ui-feedback.js',
+  './js/main.js',
+  './js/auth.js',
+  './js/landing.js',
+  './js/legal.js',
+  './js/redirect.js',
+  './js/views/components.js',
+  './js/views/today.js',
+  './js/views/habits.js',
+  './js/views/pomodoro.js',
+  './js/views/stats.js',
+  './js/views/settings.js',
+  './js/views/insights.js',
+  './vendor/supabase.js',
+  './icon.svg',
+  './fmind-logo.png',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
+  './apple-touch-icon.png',
+];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll([
-      new URL('./index.html', self.registration.scope),
-      new URL(APP_PATH, self.registration.scope),
-      new URL('./manifest.webmanifest', self.registration.scope),
-      new URL('./icon.svg', self.registration.scope),
-      new URL('./fmind-logo.png', self.registration.scope),
-      new URL('./icon-192.png', self.registration.scope),
-      new URL('./icon-512.png', self.registration.scope),
-      new URL('./apple-touch-icon.png', self.registration.scope),
-      new URL('./landing/press-start-2p.ttf', self.registration.scope),
-      new URL('./landing/vt323.ttf', self.registration.scope),
-      new URL('./landing/app-today.png', self.registration.scope),
-      new URL('./landing/app-habits.png', self.registration.scope),
-      new URL('./landing/app-pomodoro.png', self.registration.scope),
-      new URL('./landing/app-stats.png', self.registration.scope),
-      new URL('./landing/app-pc.png', self.registration.scope),
-      new URL('./landing/app-tablet.png', self.registration.scope),
-      new URL('./auth.html', self.registration.scope),
-      new URL('./vendor/supabase.js', self.registration.scope)
-    ]);
+    await cache.addAll(CORE_ASSETS.map(path => new URL(path, self.registration.scope)));
     await self.skipWaiting();
   })());
 });
@@ -31,7 +50,11 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    await Promise.all(names.filter(name => name.startsWith('suivi-shell-') && name !== CACHE_NAME).map(name => caches.delete(name)));
+    await Promise.all(
+      names
+        .filter(name => (name.startsWith('suivi-shell-') || name.startsWith('fmind-shell-')) && name !== CACHE_NAME)
+        .map(name => caches.delete(name))
+    );
     await self.clients.claim();
   })());
 });
@@ -45,25 +68,37 @@ self.addEventListener('fetch', event => {
     event.respondWith((async () => {
       try {
         const response = await fetch(request);
-        const cache = await caches.open(CACHE_NAME);
-        await cache.put(request, response.clone());
+        if (response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        }
         return response;
       } catch {
-        const cached = await caches.match(request);
+        const cached = await caches.match(request, { ignoreSearch: true });
         return cached || caches.match(new URL(APP_PATH, self.registration.scope));
       }
     })());
     return;
   }
 
+  // Stale-While-Revalidate for same-origin static assets
   event.respondWith((async () => {
-    const cached = await caches.match(request);
-    if (cached) return cached;
-    const response = await fetch(request);
-    if (response.ok) {
-      const cache = await caches.open(CACHE_NAME);
-      await cache.put(request, response.clone());
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request);
+    const networkPromise = fetch(request)
+      .then(response => {
+        if (response.ok) {
+          void cache.put(request, response.clone());
+        }
+        return response;
+      })
+      .catch(() => null);
+
+    if (cached) {
+      event.waitUntil(networkPromise);
+      return cached;
     }
-    return response;
+    const fresh = await networkPromise;
+    return fresh || new Response('Offline', { status: 503, statusText: 'Offline' });
   })());
 });

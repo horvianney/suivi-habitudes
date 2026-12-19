@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self';">
+  <title>F-Mind — Conditions Générales d'Utilisation</title>
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <style>
+    :root { --bg: #0a0a0f; --card: #14131c; --ink: #f0eef8; --mut: #aaa5bb; --line: #2b2938; --acc: #968cff; --brand: #7c6fff; color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px 16px 64px; }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; letter-spacing: 0.03em; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .actions { display: flex; align-items: center; gap: 12px; }
+    .lang { display: flex; gap: 4px; }
+    .lang button { background: var(--card); color: var(--mut); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+    .lang button[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); color: var(--acc); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .btn:hover { border-color: var(--acc); }
+    article { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+    h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.25; }
+    h2 { margin: 28px 0 8px; font-size: 19px; color: var(--acc); }
+    p, li { color: var(--ink); }
+    .updated { color: var(--mut); font-size: 14px; margin: 0 0 22px; }
+    ul { padding-left: 20px; }
+    a { color: var(--acc); }
+    footer { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; font-size: 14px; color: var(--mut); }
+    footer nav { display: flex; gap: 18px; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  </style>
+</head>
+<body data-title-fr="F-Mind — Conditions Générales d'Utilisation" data-title-en="F-Mind — Terms of Use">
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./index.html">
+        <img src="./fmind-logo.png" alt="" width="32" height="32">
+        <span>F-Mind</span>
+      </a>
+      <div class="actions">
+        <div class="lang" role="group" aria-label="Langue / Language">
+          <button type="button" data-lang-btn="fr" aria-pressed="true">FR</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn" href="./app.html" data-lang-block="fr">Ouvrir l'app</a>
+        <a class="btn" href="./app.html" data-lang-block="en" hidden>Open the app</a>
+      </div>
+    </header>
+
+    <article data-lang-block="fr">
+      <h1>Conditions Générales d'Utilisation</h1>
+      <p class="updated">Dernière mise à jour : 19 décembre 2026</p>
+
+      <h2>1. Objet</h2>
+      <p>F-Mind est une application web progressive (PWA) dédiée au suivi des habitudes, des activités, du temps de concentration (Pomodoro) et des notes quotidiennes, fondée sur la méthode CALME. En utilisant F-Mind, tu acceptes les présentes conditions.</p>
+
+      <h2>2. Accès et tarification</h2>
+      <p>F-Mind est actuellement accessible gratuitement et sans engagement. Des fonctionnalités avancées pourront être proposées à titre payant à l'avenir ; dans ce cas, tu en seras informé avant toute souscription et aucune facturation automatique ne sera appliquée sans ton accord explicite.</p>
+
+      <h2>3. Mode local et compte optionnel</h2>
+      <p>Tu peux utiliser F-Mind sans créer de compte : tes données restent alors stockées localement dans ton navigateur (localStorage et IndexedDB). La création d'un compte optionnel via Supabase permet d'activer la synchronisation cloud entre tes appareils.</p>
+
+      <h2>4. Tes données et ta responsabilité</h2>
+      <p>Tu restes propriétaire des contenus que tu saisis (habitudes, activités, catégories, objectifs, notes). En mode local, il t'appartient d'exporter régulièrement une sauvegarde JSON ou CSV depuis l'onglet Paramètres, car l'effacement des données du navigateur supprime le stockage local.</p>
+      <p>Tu t'engages à ne pas utiliser le service à des fins illégales, à ne pas tenter d'accéder aux données d'autres utilisateurs et à protéger tes identifiants de connexion si tu crées un compte.</p>
+
+      <h2>5. Disponibilité et garanties</h2>
+      <p>F-Mind est fourni « en l'état ». Nous faisons de notre mieux pour assurer la fiabilité de l'application, sa disponibilité et la préservation des données, sans pouvoir garantir une absence totale d'interruptions ou de bugs. Aucune donnée sensible (bancaire, médicale, mots de passe tiers) ne doit être saisie dans les notes quotidiennes.</p>
+
+      <h2>6. Suppression et résiliation</h2>
+      <p>Tu peux cesser d'utiliser F-Mind à tout moment, effacer tes données locales depuis les Paramètres et supprimer définitivement ton compte cloud si tu en as créé un.</p>
+
+      <h2>7. Modification des conditions</h2>
+      <p>Ces conditions peuvent évoluer afin d'accompagner les nouvelles fonctionnalités de F-Mind. La date de dernière mise à jour en haut de cette page indique la version en vigueur.</p>
+    </article>
+
+    <article data-lang-block="en" hidden>
+      <h1>Terms of Use</h1>
+      <p class="updated">Last updated: December 19, 2026</p>
+
+      <h2>1. Purpose</h2>
+      <p>F-Mind is a Progressive Web App (PWA) for tracking habits, activities, focus sessions (Pomodoro), and daily notes, built around the CALME method. By using F-Mind, you agree to these terms.</p>
+
+      <h2>2. Access and pricing</h2>
+      <p>F-Mind is currently free to use with no commitment. Advanced features may become paid in the future. If that happens, you will be notified beforehand and no automatic charge will ever occur without your explicit consent.</p>
+
+      <h2>3. Local mode and optional account</h2>
+      <p>You can use F-Mind without creating an account: your data stays stored locally in your browser (localStorage and IndexedDB). Creating an optional Supabase account enables cloud synchronization across your devices.</p>
+
+      <h2>4. Your data and responsibility</h2>
+      <p>You keep ownership of everything you create (habits, activities, categories, goals, notes). In local mode, you are responsible for exporting JSON or CSV backups regularly from Settings, since clearing browser storage deletes local data.</p>
+      <p>You agree not to use the service unlawfully, not to attempt unauthorized access to other users' data, and to keep your login credentials secure if you create an account.</p>
+
+      <h2>5. Availability and disclaimer</h2>
+      <p>F-Mind is provided "as is". We strive to keep the application reliable and protect your data, but we cannot guarantee uninterrupted or bug-free operation. Please do not store sensitive secrets (banking credentials, medical records, third-party passwords) in daily notes.</p>
+
+      <h2>6. Termination and deletion</h2>
+      <p>You may stop using F-Mind at any time, wipe your local data from Settings, and permanently delete your cloud account if you created one.</p>
+
+      <h2>7. Changes to these terms</h2>
+      <p>These terms may be updated as F-Mind evolves. The "Last updated" date at the top of this page reflects the current version.</p>
+    </article>
+
+    <footer>
+      <span>© 2026 F-Mind</span>
+      <nav aria-label="Navigation">
+        <a href="./index.html" data-lang-block="fr">← Retour à l'accueil</a>
+        <a href="./index.html" data-lang-block="en" hidden>← Back to home</a>
+        <a href="./politique-confidentialite.html" data-lang-block="fr">Confidentialité</a>
+        <a href="./politique-confidentialite.html" data-lang-block="en" hidden>Privacy policy</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="./js/legal.js"></script>
+</body>
+</html>

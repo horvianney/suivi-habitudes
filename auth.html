@@ -1,130 +1,75 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>F-Mind — Compte</title>
-<style>
-@font-face{font-family:"Press Start 2P";src:url(landing/press-start-2p.ttf)}
-@font-face{font-family:VT323;src:url(landing/vt323.ttf)}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0a0a0f;color:#e8e6ff;font:22px VT323,monospace;padding:16px}
-main{width:100%;max-width:420px;border:3px solid #7c6fff;background:#12121c;padding:22px;box-shadow:6px 6px 0 #7c6fff55}
-h1{font:16px "Press Start 2P",monospace;margin:0 0 16px;line-height:1.5}
-label{display:block;margin:12px 0 4px}
-input{width:100%;padding:10px;background:#0a0a0f;border:2px solid #3a3566;color:inherit;font:inherit}
-input:focus,button:focus-visible,a:focus-visible{outline:2px solid #b3a9ff;outline-offset:2px}
-button{margin-top:16px;width:100%;padding:10px;background:#7c6fff;border:0;color:#fff;font:12px "Press Start 2P",monospace;cursor:pointer}
-button:disabled{opacity:.5}
-.link{background:none;color:#b3a9ff;font:inherit;text-decoration:underline;margin-top:10px;padding:4px}
-#msg{min-height:26px;margin-top:12px;color:#ffb4b4}
-#msg.ok{color:#9dffb0}
-.row{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
-.row a{color:#b3a9ff}
-[hidden]{display:none!important}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://efsgjuxtygvlwoviqrui.supabase.co;">
+  <title>F-Mind — Compte</title>
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <style>
+    @font-face { font-family: "Press Start 2P"; src: url(./landing/press-start-2p.ttf) format("truetype"); font-display: swap; }
+    @font-face { font-family: "VT323"; src: url(./landing/vt323.ttf) format("truetype"); font-display: swap; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0a0a0f; color: #e8e6ff; font: 22px VT323, ui-monospace, monospace; padding: 16px; }
+    main { width: 100%; max-width: 430px; border: 3px solid #7c6fff; background: #12121c; padding: 22px; box-shadow: 6px 6px 0 #7c6fff55; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #e8e6ff; font: 11px "Press Start 2P", monospace; }
+    .lang { display: flex; gap: 4px; font-family: "Press Start 2P", monospace; }
+    .lang button { margin: 0; width: auto; background: #1b1838; color: #b4afd0; border: 2px solid #4b3fb8; padding: 6px 8px; font: inherit; font-size: 10px; cursor: pointer; }
+    .lang button[aria-pressed="true"] { background: #7c6fff; color: #fff; border-color: #fff; }
+    h1 { font: 16px "Press Start 2P", monospace; margin: 0 0 16px; line-height: 1.5; }
+    label { display: block; margin: 12px 0 4px; }
+    input { width: 100%; padding: 10px; background: #0a0a0f; border: 2px solid #3a3566; color: inherit; font: inherit; }
+    input:focus, button:focus-visible, a:focus-visible { outline: 2px solid #ffd34d; outline-offset: 2px; }
+    button, .cta-link { display: block; text-align: center; text-decoration: none; margin-top: 16px; width: 100%; padding: 12px; background: #7c6fff; border: 0; color: #fff; font: 12px "Press Start 2P", monospace; cursor: pointer; }
+    button.secondary { background: #1b1838; border: 2px solid #4b3fb8; color: #e8e6ff; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .link { background: none; color: #b3a9ff; font: inherit; text-decoration: underline; margin-top: 10px; padding: 4px; }
+    #msg { min-height: 26px; margin-top: 12px; color: #ffb4b4; }
+    #msg.ok { color: #9dffb0; }
+    .user-email { color: #ffd34d; word-break: break-all; margin: 6px 0 14px; font-size: 24px; }
+    .row { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; }
+    .row a { color: #b3a9ff; }
+    [hidden] { display: none !important; }
+  </style>
 </head>
 <body>
-<main>
-  <h1 id="title"></h1>
-  <form id="form" novalidate>
-    <div id="f-email"><label for="email" data-t="email"></label><input id="email" type="email" autocomplete="email" required></div>
-    <div id="f-pass"><label for="pass" data-t="pass"></label><input id="pass" type="password" autocomplete="current-password" minlength="12" required></div>
-    <div id="f-code" hidden><label for="code" data-t="code"></label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></div>
-    <button id="submit" type="submit"></button>
-  </form>
-  <div id="msg" role="status" aria-live="polite"></div>
-  <button class="link" id="switch" type="button"></button>
-  <button class="link" id="resend" type="button" hidden></button>
-  <div class="row"><a href="./" data-t="back"></a></div>
-</main>
-<script src="vendor/supabase.js"></script>
-<script>
-const SUPABASE_URL = 'https://efsgjuxtygvlwoviqrui.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_XT5Y0uOKNdXiwd2HoYnS0g_gZ7lrRwp';
-const T = {
-  fr:{signup:'Créer un compte',login:'Se connecter',confirm:'Confirmer le compte',email:'E-mail',pass:'Mot de passe (12 caractères min.)',code:'Code reçu par e-mail',
-    toLogin:'J’ai déjà un compte',toSignup:'Créer un compte',resend:'Renvoyer le code',back:'← Retour',
-    short:'Le mot de passe doit contenir au moins 12 caractères.',badEmail:'Adresse e-mail invalide.',
-    sent:'Code envoyé. Vérifie ta boîte e-mail.',badLogin:'E-mail ou mot de passe incorrect.',notConfirmed:'Compte non confirmé : saisis le code reçu.',
-    generic:'Une erreur est survenue. Réessaie.',badCode:'Code invalide ou expiré.',noCode:'Saisis le code reçu.'},
-  en:{signup:'Create an account',login:'Log in',confirm:'Confirm your account',email:'Email',pass:'Password (12 characters min.)',code:'Code received by email',
-    toLogin:'I already have an account',toSignup:'Create an account',resend:'Resend code',back:'← Back',
-    short:'Password must be at least 12 characters.',badEmail:'Invalid email address.',
-    sent:'Code sent. Check your inbox.',badLogin:'Incorrect email or password.',notConfirmed:'Account not confirmed: enter the code you received.',
-    generic:'Something went wrong. Try again.',badCode:'Invalid or expired code.',noCode:'Enter the code you received.'}
-};
-let lang = (()=>{try{const s=localStorage.getItem('fmind.lang');if(s==='fr'||s==='en')return s}catch(e){}
-  return (navigator.languages||[navigator.language||'fr']).some(l=>/^en/i.test(l))&&!(navigator.languages||[]).some(l=>/^fr/i.test(l))?'en':'fr'})();
-const t=k=>T[lang][k];
-const $=id=>document.getElementById(id);
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth:{persistSession:true,autoRefreshToken:true,storageKey:'fmind.auth'}});
-let mode = new URLSearchParams(location.search).get('mode')==='login' ? 'login' : 'signup';
-let pendingEmail = '';
+  <main>
+    <div class="top">
+      <a class="brand" href="./index.html"><img src="./fmind-logo.png" alt="" width="28" height="28"><span>F-MIND</span></a>
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button type="button" data-lang-btn="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
 
-function msg(text, ok){const m=$('msg');m.textContent=text||'';m.className=ok?'ok':''}
-function render(){
-  document.documentElement.lang=lang;
-  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
-  const confirming = mode==='confirm';
-  $('title').textContent = t(mode);
-  $('submit').textContent = t(mode);
-  $('f-pass').hidden = confirming; $('f-code').hidden = !confirming;
-  $('email').readOnly = confirming;
-  $('pass').autocomplete = mode==='signup' ? 'new-password' : 'current-password';
-  $('switch').textContent = confirming ? t('back') : (mode==='signup' ? t('toLogin') : t('toSignup'));
-  $('resend').textContent = t('resend'); $('resend').hidden = !confirming;
-}
-function fail(e){
-  const m=(e&&e.message||'').toLowerCase();
-  if(m.includes('not confirmed')) return t('notConfirmed');
-  if(m.includes('invalid login')) return t('badLogin');
-  if(m.includes('token')||m.includes('expired')) return t('badCode');
-  if(m.includes('at least')||m.includes('weak')) return t('short');
-  return t('generic');
-}
-async function done(){ location.href = './Suivi%20_%20habitudes%20et%20activit%C3%A9s.html'; }
+    <h1 id="title"></h1>
 
-$('switch').onclick=()=>{ mode = mode==='confirm' ? 'login' : (mode==='signup'?'login':'signup'); msg(''); render(); };
-$('resend').onclick=async()=>{
-  const {error}=await sb.auth.resend({type:'signup',email:pendingEmail});
-  msg(error?fail(error):t('sent'),!error);
-};
-$('form').onsubmit=async ev=>{
-  ev.preventDefault(); msg('');
-  const email=$('email').value.trim(), pass=$('pass').value;
-  const btn=$('submit'); btn.disabled=true;
-  try{
-    if(mode==='confirm'){
-      const token=$('code').value.trim();
-      if(!token) return msg(t('noCode'));
-      const {error}=await sb.auth.verifyOtp({email:pendingEmail,token,type:'signup'});
-      if(error) return msg(fail(error));
-      return done();
-    }
-    if(!/^\S+@\S+\.\S+$/.test(email)) return msg(t('badEmail'));
-    if(mode==='signup' && pass.length<12) return msg(t('short'));
-    if(mode==='signup'){
-      const {data,error}=await sb.auth.signUp({email,password:pass});
-      $('pass').value='';
-      if(error) return msg(fail(error));
-      pendingEmail=email;
-      if(data.session) return done();
-      mode='confirm'; render(); return msg(t('sent'),true);
-    }
-    const {error}=await sb.auth.signInWithPassword({email,password:pass});
-    $('pass').value='';
-    if(error){
-      if((error.message||'').toLowerCase().includes('not confirmed')){
-        pendingEmail=email; await sb.auth.resend({type:'signup',email}); mode='confirm'; render(); return msg(t('notConfirmed'));
-      }
-      return msg(fail(error));
-    }
-    done();
-  }catch(e){ msg(t('generic')); }
-  finally{ btn.disabled=false; }
-};
-render();
-</script>
+    <section id="signed-in-panel" hidden>
+      <p data-t="signedInDesc" style="margin:0"></p>
+      <div id="user-email" class="user-email"></div>
+      <a class="cta-link" href="./app.html" data-t="openApp"></a>
+      <button type="button" class="secondary" id="logout-btn" data-t="logout"></button>
+    </section>
+
+    <section id="auth-panel">
+      <form id="form" novalidate>
+        <div id="f-email"><label for="email" data-t="email"></label><input id="email" type="email" autocomplete="email" required></div>
+        <div id="f-pass"><label for="pass" id="pass-label" data-t="pass"></label><input id="pass" type="password" autocomplete="current-password" minlength="12" required></div>
+        <div id="f-code" hidden><label for="code" data-t="code"></label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></div>
+        <button id="submit" type="submit"></button>
+      </form>
+      <div id="msg" role="status" aria-live="polite"></div>
+      <button class="link" id="forgot-btn" type="button" hidden></button>
+      <button class="link" id="switch" type="button"></button>
+      <button class="link" id="resend" type="button" hidden></button>
+    </section>
+
+    <div class="row"><a href="./index.html" data-t="back"></a></div>
+  </main>
+  <script src="./vendor/supabase.js" defer></script>
+  <script type="module" src="./js/auth.js"></script>
 </body>
 </html>

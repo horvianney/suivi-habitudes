@@ -88,10 +88,47 @@ Ce fichier journalise les mises à jour applicatives, les décisions techniques 
 - Ajout direct d’une nouvelle catégorie depuis le menu de catégorie de l’activité, avec sélection immédiate et conservation du formulaire en cours.
 - Réduction des catégories par défaut à Code, Apprentissage et Business, avec migration des anciennes valeurs par défaut sans supprimer les catégories des activités historiques.
 - Conservation des sauvegardes/imports existants avec une migration automatique vers une collection de notes vide.
-- Validation : scénario simulé couvrant la sauvegarde d’une note, la migration d’anciennes données et la modification d’une activité.
-- Validation visuelle et interactive du calendrier : mois en français, sélection d’une date passée et retour à aujourd’hui.
 
-### Orientation recommandée pour la synchronisation
+## 2026-12-09
 
-- Utiliser Supabase et PostgreSQL comme base distante, avec authentification et règles d’accès par utilisateur.
-- Garder un stockage local IndexedDB pour préserver l’usage hors ligne; la synchronisation cloud reste prévue en Phase 7 et n’est pas encore activée.
+### Phase 6 — Page d’accueil et authentification initiale
+
+- Ajout d’une page d’accueil pixel RPG bilingue (`index.html`) avec captures PC/tablette/mobile et polices locales.
+- Ajout de `auth.html` et du SDK `vendor/supabase.js` pour l’inscription / connexion / vérification OTP via Supabase.
+
+## 2026-12-19
+
+### Phase 7 — Audit complet, correctifs P0–P4, architecture modulaire et synchronisation
+
+- **Correctifs critiques (P0)** :
+  - `saveStateToLocal` n’écrase plus `suivi.v1.backup` lors de clics sans mutation (changement d’onglet, menus, pagination).
+  - Création des pages légales bilingues `cgu.html` et `politique-confidentialite.html` (liens 404 corrigés).
+  - Correction de la navigation `›` du calendrier (`<=` au lieu de `<`) pour revenir au mois courant.
+  - Correction des graphiques de tendances 30/90 jours (`getTrendBuckets`) pour inclure aujourd’hui et hier et respecter le total de période à la journée complète (`00:00:00` → `23:59:59`).
+  - Validation stricte des identifiants (`validEntityId`) bloquant toute injection XSS via import JSON, validation réelle des dates (`validDateKey` rejette `2026-02-31`), rejet des noms d’habitudes vides et nettoyage des objectifs orphelins.
+  - Réinitialisation propre de `categoryDropdownAdding` à la fermeture extérieure du menu catégorie.
+  - Protection `try/catch` sur tous les accès `localStorage` et `sessionStorage` et affichage global de `storageError` sur tous les onglets.
+  - Protection contre le donut `NaN%` pour une activité de `0 ms`.
+  - Correction du décalage autour de minuit pour la saisie manuelle et autorisation des minutes > 59.
+  - Suppression possible des objectifs par catégorie et migration de catégories respectant les objectifs existants.
+- **UX, accessibilité et PWA (P1)** :
+  - Sélecteur de thème manuel (`Système` / `Clair` / `Sombre`) et sélecteur de langue (`FR` / `EN`) avec tutoiement harmonisé.
+  - Pomodoro enrichi : compteur journalier réinitialisable, carillon Web Audio, notifications navigateur, titre d’onglet dynamique, enregistrement automatique en activité et `skip` respectant la pause longue.
+  - Chrono d’activité avec pause/reprise et annulation, choix de la date à l’ajout manuel et édition directe dans *Aujourd’hui*.
+  - Habitudes : renommage, réorganisation, archivage/restauration, record de série (`bestStreak`) et grille 14 / 30 jours.
+  - Notes quotidiennes : points indicateurs dans le calendrier, compteur de caractères, liste déroulante et recherche instantanée.
+  - Catégories : renommage propagé partout et couleurs personnalisables stables.
+  - Historique : recherche, filtre par catégorie et export CSV (UTF-8 avec BOM).
+  - Remplacement des `alert()` / `confirm()` natifs par des modales accessibles et toasts avec action « Annuler » (Undo).
+  - Renommage du point d’entrée principal en `app.html` avec redirection de compatibilité depuis `Suivi _ habitudes et activités.html`.
+  - Suppression de Google Fonts externe (confidentialité + hors ligne), ajout de `icon-maskable-512.png`, remplacement de `icon.svg` par un vrai vecteur, raccourcis manifeste PWA, versionnage `fmind-shell-v27` léger avec garde `response.ok`, `{ ignoreSearch: true }` et Stale-While-Revalidate.
+  - Conversion des captures de la landing en `.webp` (`<picture>`), balises Open Graph / Twitter Card et menu mobile.
+- **Architecture modulaire, tests & CI (P2)** :
+  - Découpage en modules ES natifs (`css/app.css`, `js/*.js`, `js/views/*.js`) sans bundler.
+  - Suite de tests automatisés (`npm test` via `node --test`) + workflow GitHub Actions (`.github/workflows/ci.yml`) + `README.md` + `.gitignore` + `package.json`.
+  - Content Security Policy (CSP) stricte sans script en ligne sur toutes les pages.
+- **Compte & synchronisation Supabase (P3–P4)** :
+  - Connexion complète entre `auth.html` et `app.html` (statut compte, synchronisation manuelle/automatique LWW avec tombstones, déconnexion, suppression de compte).
+  - `auth.html` enrichi : détection de session existante, mot de passe oublié / réinitialisation, cooldown anti-spam sur le renvoi de code, bascule FR/EN unifiée.
+  - Passage aux identifiants `crypto.randomUUID()` et miroir local `IndexedDB`.
+  - Ajout de la migration SQL `supabase/migrations/001_initial_schema.sql` (table `fmind_user_data`, RLS strict `auth.uid() = user_id`, RPC `delete_user_account()`).

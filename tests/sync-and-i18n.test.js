@@ -1,0 +1,112 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { mergeStates } from '../js/supabase-sync.js';
+import { defaultState } from '../js/schema.js';
+import { DICT } from '../js/i18n.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+
+describe('sync, i18n, and static link integrity', () => {
+  it('mergeStates merges habits with days union, honors tombstones, and merges notes/activities', () => {
+    const local = defaultState();
+    local.updatedAt = 200;
+    local.habits.push({
+      id: 'h1',
+      name: 'Read 20m',
+      days: { '2026-12-18': 1 },
+      goal: 5,
+      archived: false,
+      updatedAt: 200,
+    });
+    local.habits.push({
+      id: 'h_deleted',
+      name: 'Old',
+      days: {},
+      goal: 7,
+      archived: false,
+      updatedAt: 100,
+    });
+    local.deleted.habits.h_deleted = 150;
+    local.acts.push({ id: 'a1', label: 'Local edit', cat: 'Code', start: 1000, end: 5000, updatedAt: 300 });
+    local.notes['2026-12-19'] = 'Today note';
+
+    const remote = defaultState();
+    remote.updatedAt = 180;
+    remote.habits.push({
+      id: 'h1',
+      name: 'Read',
+      days: { '2026-12-17': 1, '2026-12-18': 1 },
+      goal: 4,
+      archived: false,
+      updatedAt: 150,
+    });
+    remote.habits.push({
+      id: 'h_deleted',
+      name: 'Old',
+      days: {},
+      goal: 7,
+      archived: false,
+      updatedAt: 100,
+    });
+    remote.acts.push({ id: 'a1', label: 'Stale remote', cat: 'Code', start: 1000, end: 4000, updatedAt: 120 });
+    remote.acts.push({ id: 'a2', label: 'Remote only', cat: 'Business', start: 6000, end: 9000, updatedAt: 180 });
+    remote.notes['2026-12-18'] = 'Yesterday note';
+
+    const merged = mergeStates(local, remote);
+    assert.equal(merged.habits.length, 1);
+    assert.equal(merged.habits[0].name, 'Read 20m');
+    assert.equal(merged.habits[0].days['2026-12-17'], 1);
+    assert.equal(merged.habits[0].days['2026-12-18'], 1);
+    assert.equal(merged.acts.length, 2);
+    assert.equal(merged.acts.find(a => a.id === 'a1').label, 'Local edit');
+    assert.equal(merged.acts.find(a => a.id === 'a2').label, 'Remote only');
+    assert.equal(merged.notes['2026-12-18'], 'Yesterday note');
+    assert.equal(merged.notes['2026-12-19'], 'Today note');
+  });
+
+  it('DICT.fr and DICT.en have 100% identical key sets', () => {
+    const frKeys = Object.keys(DICT.fr).sort();
+    const enKeys = Object.keys(DICT.en).sort();
+    assert.deepEqual(frKeys, enKeys);
+  });
+
+  it('all relative local references in HTML pages, manifest, and service-worker exist on disk', () => {
+    const htmlFiles = [
+      'index.html',
+      'app.html',
+      'auth.html',
+      'cgu.html',
+      'politique-confidentialite.html',
+      'Suivi _ habitudes et activités.html',
+    ];
+    for (const file of htmlFiles) {
+      const content = fs.readFileSync(path.join(ROOT, file), 'utf8');
+      const regex = /(?:href|src|srcset)="\.\/([^"#?]+)"/g;
+      let match;
+      while ((match = regex.exec(content)) !== null) {
+        const rel = decodeURIComponent(match[1]);
+        const target = path.join(ROOT, rel);
+        assert.ok(fs.existsSync(target), `Missing target "${rel}" referenced from ${file}`);
+      }
+    }
+
+    const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8'));
+    const checkRel = (p, ctx) => {
+      const clean = decodeURIComponent(String(p).replace(/^\.\//, '').split('#')[0].split('?')[0]);
+      if (!clean) return;
+      assert.ok(fs.existsSync(path.join(ROOT, clean)), `Missing "${clean}" referenced in ${ctx}`);
+    };
+    checkRel(manifest.start_url, 'manifest.start_url');
+    manifest.icons.forEach((ic, i) => checkRel(ic.src, `manifest.icons[${i}]`));
+    manifest.shortcuts.forEach((sc, i) => checkRel(sc.url, `manifest.shortcuts[${i}]`));
+
+    const swContent = fs.readFileSync(path.join(ROOT, 'service-worker.js'), 'utf8');
+    const swPaths = [...swContent.matchAll(/'(\.\/[^']+)'/g)].map(m => m[1]);
+    assert.ok(swPaths.length > 10, 'Expected CORE_ASSETS paths in service-worker.js');
+    swPaths.forEach(p => checkRel(p, 'service-worker.js'));
+  });
+});
