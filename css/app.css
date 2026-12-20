@@ -220,14 +220,34 @@ body {
   color: rgba(227, 233, 244, 0.62);
   font-size: 12px;
 }
+.sidebar-footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 10px;
+}
 .sidebar-home-link {
   display: inline-block;
-  margin-top: 10px;
   color: #a99cff;
   font-size: 12px;
   text-decoration: none;
 }
 .sidebar-home-link:hover {
+  text-decoration: underline;
+}
+.sidebar-report-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(227, 233, 244, 0.72);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+.sidebar-report-link:hover {
+  color: #f3f2fa;
   text-decoration: underline;
 }
 
@@ -1805,4 +1825,69 @@ textarea {
     right: 12px;
     bottom: 76px;
   }
+}
+
+/* Report issue modal */
+.modal-dialog.report-dialog {
+  width: min(100%, 480px);
+}
+.report-dialog h2 {
+  margin: 0 0 4px;
+}
+.report-dialog > p {
+  margin: 0 0 14px;
+}
+.report-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.report-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.report-field select,
+.report-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+.report-field textarea {
+  resize: vertical;
+  min-height: 92px;
+}
+.report-field select:focus,
+.report-field textarea:focus {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+.report-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 4px 0 16px;
+  color: var(--mut);
+  font-size: 12.5px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.report-check input {
+  margin-top: 2px;
+  flex: none;
+}
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.report-actions button {
+  padding: 9px 14px;
+  font-size: 13.5px;
 }

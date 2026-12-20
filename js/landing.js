@@ -129,6 +129,7 @@ import { registerAppServiceWorker } from './sw-update.js';
       'q.contactLead': 'Have a question or feedback?',
       'end.title': 'Start today, in under 10 seconds.',
       'end.sub': 'No forced sign-up, no distractions. Just a calm space to keep your habits.',
+      'ft.report': 'Report a problem',
       'ft.terms': 'Terms of use',
       'ft.privacy': 'Privacy policy',
     },

@@ -41,4 +41,8 @@ export const SHORTCUT_TABS = {
   '5': 'stats',
 };
 
+export const APP_VERSION = '2.0.0';
+export const SUPPORT_EMAIL = 'contact@vianneyhor.com';
+export const SUPPORT_WHATSAPP = '22891839595';
+
 export const NOTE_MAX_LENGTH = 4000;

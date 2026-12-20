@@ -122,5 +122,11 @@ export function vSettings(ctx) {
   h += `<input type="file" id="importFile" accept=".json,application/json" hidden>`;
   h += `</section>`;
 
+  // Support card
+  h += `<section class="card"><h2>${esc(t('settings.supportTitle'))}</h2>`;
+  h += `<p class="mut">${esc(t('settings.supportDesc'))}</p>`;
+  h += `<div class="f"><button type="button" class="g" data-a="reportissue">${esc(t('app.reportIssue'))}</button></div>`;
+  h += `</section>`;
+
   return h;
 }

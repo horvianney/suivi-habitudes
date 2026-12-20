@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mergeStates, syncWithCloud } from '../js/neon-sync.js';
 import { setupServiceWorkerUpdates } from '../js/sw-update.js';
+import { buildIssueReport } from '../js/ui-feedback.js';
 import { defaultState } from '../js/schema.js';
 import { DICT } from '../js/i18n.js';
 
@@ -242,5 +243,44 @@ describe('sync, i18n, and static link integrity', () => {
     assert.ok(installBlock, 'Expected install listener in service-worker.js');
     assert.ok(!installBlock[0].includes('skipWaiting'), 'install must not call skipWaiting unconditionally');
     assert.ok(swContent.includes("'SKIP_WAITING'"), 'Expected SKIP_WAITING message handler');
+  });
+
+  it('buildIssueReport formats subject, body, optional diagnostics, and omits personal data', () => {
+    const withDiag = buildIssueReport({
+      category: 'Bug / Erreur',
+      description: '  Timer froze on resume  ',
+      includeDiagnostics: true,
+      diagnostics: {
+        appVersion: '2.0.0',
+        tab: 'today',
+        lang: 'fr',
+        theme: 'dark',
+        online: true,
+        viewport: '1280x800',
+        userAgent: 'TestBrowser/1.0',
+        habits: ['Secret Habit'],
+        email: 'private@example.com',
+      },
+    });
+    assert.equal(withDiag.subject, '[F-Mind] Bug / Erreur');
+    assert.ok(withDiag.body.startsWith('Timer froze on resume'));
+    assert.ok(withDiag.body.includes('Version: 2.0.0'));
+    assert.ok(withDiag.body.includes('Tab: today'));
+    assert.ok(withDiag.body.includes('Language: fr'));
+    assert.ok(withDiag.body.includes('Theme: dark'));
+    assert.ok(withDiag.body.includes('Online: true'));
+    assert.ok(withDiag.body.includes('Viewport: 1280x800'));
+    assert.ok(withDiag.body.includes('Browser: TestBrowser/1.0'));
+    assert.ok(!withDiag.body.includes('Secret Habit'));
+    assert.ok(!withDiag.body.includes('private@example.com'));
+
+    const withoutDiag = buildIssueReport({
+      category: 'Idée',
+      description: 'Add weekly summary',
+      includeDiagnostics: false,
+      diagnostics: { appVersion: '2.0.0', tab: 'stats', userAgent: 'TestBrowser/1.0' },
+    });
+    assert.equal(withoutDiag.subject, '[F-Mind] Idée');
+    assert.equal(withoutDiag.body, 'Add weekly summary');
   });
 });

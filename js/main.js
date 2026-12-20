@@ -5,6 +5,7 @@ import {
   TAB_SHORTCUTS,
   SHORTCUT_TABS,
   NOTE_MAX_LENGTH,
+  APP_VERSION,
 } from './config.js';
 import { t, setLang, getLocale, detectLang } from './i18n.js';
 import {
@@ -50,7 +51,7 @@ import {
   deleteAccount as cloudDeleteAccount,
   syncWithCloud,
 } from './neon-sync.js';
-import { openConfirmModal, showToast } from './ui-feedback.js';
+import { openConfirmModal, openReportModal, showToast } from './ui-feedback.js';
 import { registerAppServiceWorker } from './sw-update.js';
 import { vToday } from './views/today.js';
 import { vHabits } from './views/habits.js';
@@ -231,6 +232,7 @@ function renderShellCopy() {
     footerTitle: 'app.footerTitle',
     footerSub: 'app.footerSub',
     homeLink: 'app.homeLink',
+    reportLink: 'app.reportIssue',
     skipLink: 'app.skipToContent',
   };
   Object.entries(map).forEach(([id, key]) => {
@@ -1123,6 +1125,20 @@ document.addEventListener('click', async e => {
       showToast(t('settings.accountDeleted'), { type: 'ok' });
       break;
     }
+    case 'reportissue':
+      void openReportModal({
+        diagnostics: {
+          appVersion: APP_VERSION,
+          tab: UI.tab,
+          theme: UI.theme,
+          lang: document.documentElement.lang,
+          online: navigator.onLine,
+          viewport: `${window.innerWidth}x${window.innerHeight}`,
+          userAgent: navigator.userAgent,
+        },
+      });
+      shouldRender = false;
+      break;
     case 'historycat':
     case 'catcolor':
       // Handled via change event
