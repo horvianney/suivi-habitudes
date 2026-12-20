@@ -2,151 +2,957 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self';">
-  <title>F-Mind — Monte en niveau dans ta vie réelle</title>
-  <meta name="description" content="F-Mind réunit habitudes, concentration et suivi de progression dans un seul système, né de la méthode CALME. Gratuit, sans engagement.">
+  <title>F-Mind — Habitudes, concentration et clarté au quotidien</title>
+  <meta name="description" content="F-Mind réunit habitudes, concentration Pomodoro, notes quotidiennes et statistiques dans un espace calme et hors ligne. Gratuit et sans engagement.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="F-Mind — Monte en niveau dans ta vie réelle">
-  <meta property="og:description" content="Habitudes, Pomodoro, notes quotidiennes et statistiques dans un seul outil hors ligne. Gratuit et sans engagement.">
+  <meta property="og:title" content="F-Mind — Habitudes, concentration et clarté au quotidien">
+  <meta property="og:description" content="Habitudes, Pomodoro, notes quotidiennes et statistiques dans un seul outil simple et hors ligne. Gratuit et sans engagement.">
   <meta property="og:image" content="./landing/app-pc.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="F-Mind — Monte en niveau dans ta vie réelle">
-  <meta name="twitter:description" content="Habitudes, Pomodoro, notes quotidiennes et statistiques dans un seul outil hors ligne.">
+  <meta name="twitter:title" content="F-Mind — Habitudes, concentration et clarté au quotidien">
+  <meta name="twitter:description" content="Habitudes, Pomodoro, notes quotidiennes et statistiques dans un seul outil simple et hors ligne.">
   <meta name="twitter:image" content="./landing/app-pc.png">
-  <meta name="theme-color" content="#0b0a1a">
+  <meta name="theme-color" content="#f4f2ff">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <style>
-    @font-face{font-family:"Press Start 2P";src:url(./landing/press-start-2p.ttf) format("truetype");font-display:swap}
-    @font-face{font-family:"VT323";src:url(./landing/vt323.ttf) format("truetype");font-display:swap}
-    :root{--bg:#0b0a1a;--card:#14122b;--card2:#1b1838;--bd:#4b3fb8;--bd2:#7c6fff;--ink:#f0eef8;--mut:#b4afd0;--acc:#a99cff;--gold:#ffd34d;--ok:#4ade80;--px:"Press Start 2P",ui-monospace,monospace;--body:"VT323",ui-monospace,Consolas,monospace;color-scheme:dark}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);background-image:linear-gradient(rgba(124,111,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(124,111,255,.06) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:1.45rem/1.25 var(--body);overflow-x:hidden}
-    a{color:inherit}
-    :focus-visible{outline:4px solid var(--gold);outline-offset:4px}
-    .wrap{width:min(1120px,calc(100% - 48px));margin:0 auto}
-    .px{background:var(--card);box-shadow:0 -4px 0 0 var(--bd),0 4px 0 0 var(--bd),-4px 0 0 0 var(--bd),4px 0 0 0 var(--bd),8px 12px 0 0 rgba(0,0,0,.45)}
-    h1,h2,h3,.pxf{font-family:var(--px);font-weight:400;letter-spacing:0}
-    header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:4px solid var(--bd)}
-    .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;position:relative}
-    .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--px);font-size:.95rem}
-    .logo img{width:36px;height:36px}
-    nav.links{display:flex;gap:26px;font-size:1.3rem}
-    nav.links a{text-decoration:none;color:var(--mut)}
-    nav.links a:hover{color:var(--gold)}
-    .menu-toggle{display:none;background:var(--card);color:var(--ink);border:0;padding:8px 10px;font-family:var(--px);font-size:.6rem;cursor:pointer;box-shadow:0 0 0 3px var(--bd)}
-    .actions{display:flex;align-items:center;gap:12px}
-    .lang{display:flex;gap:4px;font-family:var(--px)}
-    .lang button{background:var(--card);color:var(--mut);border:0;padding:8px 10px;font:inherit;font-size:.65rem;cursor:pointer;box-shadow:0 0 0 3px var(--bd)}
-    .lang button[aria-pressed="true"]{background:var(--bd2);color:#fff}
-    .btn{display:inline-block;padding:16px 22px;font-family:var(--px);font-size:.72rem;line-height:1.3;text-decoration:none;color:#fff;background:var(--card2);box-shadow:0 -4px 0 0 var(--bd2),0 4px 0 0 var(--bd2),-4px 0 0 0 var(--bd2),4px 0 0 0 var(--bd2),0 10px 0 4px rgba(0,0,0,.45);transition:transform .1s}
-    .btn:hover{transform:translateY(2px)}
-    .btn:active{transform:translateY(6px)}
-    .btn.primary{background:var(--bd2);color:#0b0a1a;box-shadow:0 -4px 0 0 #fff,0 4px 0 0 #fff,-4px 0 0 0 #fff,4px 0 0 0 #fff,0 10px 0 4px #3a2fa0}
-    .btn.small{padding:11px 14px;font-size:.62rem}
-    .hero{text-align:center;padding:64px 0 24px}
-    .tag{display:inline-block;margin-bottom:26px;font-family:var(--px);font-size:.68rem;color:var(--gold);line-height:1.6}
-    .tag::after{content:"_";animation:blink 1s steps(1) infinite}
-    @keyframes blink{50%{opacity:0}}
-    h1{margin:0 auto 22px;max-width:900px;font-size:clamp(1.15rem,3.3vw,2rem);line-height:1.55}
-    .sub{max-width:640px;margin:0 auto;font-size:1.7rem;color:var(--mut)}
-    .sub b{color:var(--gold);font-weight:400}
-    .cta{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin:38px 0 22px}
-    .checks{display:flex;flex-wrap:wrap;gap:6px 26px;justify-content:center;list-style:none;padding:0;margin:0;color:var(--mut)}
-    .checks li::before{content:"■ ";color:var(--ok)}
-    .phone{width:min(250px,27vw);padding:0}
-    .phone img{display:block;width:100%;height:auto}
-    .devices{position:relative;width:min(1000px,100%);margin:70px auto 0;padding-bottom:70px}
-    .dev{overflow:hidden}
-    .dev img{display:block;width:100%;height:auto}
-    .dev.pc{width:80%;margin:0 auto}
-    .dev.pc .chrome{display:flex;gap:8px;padding:10px 12px;background:var(--card2);border-bottom:4px solid var(--bd)}
-    .dev.pc .chrome i{width:10px;height:10px;background:var(--bd2)}
-    .dev.tab{position:absolute;left:0;bottom:0;width:36%;z-index:2}
-    .dev.mob{position:absolute;right:0;bottom:0;width:15%;z-index:2}
-    .labels{margin-top:26px;font-family:var(--px);font-size:.6rem;gap:6px 34px}
-    .note{margin:30px 0 0;color:var(--mut);font-size:1.2rem}
-    section.block{padding:110px 0 0}
-    .kick{font-family:var(--px);font-size:.66rem;color:var(--gold);margin:0 0 16px}
-    h2{margin:0 0 18px;font-size:clamp(1rem,2.5vw,1.5rem);line-height:1.6}
-    .head{max-width:760px;margin:0 auto 50px;text-align:center}
-    .head p{margin:0;color:var(--mut);font-size:1.6rem}
-    .dialog{display:grid;grid-template-columns:150px 1fr;gap:30px;padding:34px;max-width:960px;margin:0 auto}
-    .who{text-align:center}
-    .who img{width:110px;height:110px;background:var(--card2);padding:10px;box-shadow:0 0 0 4px var(--bd2)}
-    .who-copy{display:grid;gap:4px;margin-top:16px;font-family:var(--px);font-size:.58rem;line-height:1.5;color:var(--gold)}
-    .dialog p{margin:0 0 16px;font-size:1.65rem;line-height:1.25}
-    .dialog p:last-child{margin:0}
-    .stat{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px}
-    .stat div{padding:14px 18px;background:var(--card2);box-shadow:0 0 0 3px var(--bd)}
-    .stat b{display:block;font-family:var(--px);font-weight:400;font-size:1.1rem;color:var(--ok);margin-bottom:6px}
-    .stat span{font-size:1.25rem;color:var(--mut)}
-    .row{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-bottom:96px}
-    .row.flip .shot{order:2}
-    .row .shot{display:flex;justify-content:center}
-    .row .shot .phone{width:min(280px,100%)}
-    .row h3{margin:0 0 18px;font-size:clamp(.9rem,2vw,1.2rem);line-height:1.6}
-    .row p{margin:0 0 16px;font-size:1.6rem;color:var(--mut)}
-    .row ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:1.5rem}
-    .row li::before{content:"▶ ";color:var(--gold);font-size:1rem}
-    .inv{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
-    .slot{padding:26px}
-    .slot svg{display:block;width:56px;height:56px;margin-bottom:18px;shape-rendering:crispEdges}
-    .slot h3{margin:0 0 12px;font-size:.8rem;line-height:1.6}
-    .slot p{margin:0;color:var(--mut);font-size:1.45rem}
-    .slot em{display:inline-block;margin-top:14px;padding:4px 10px;font-style:normal;font-family:var(--px);font-size:.5rem;background:var(--card2);color:var(--gold);box-shadow:0 0 0 2px var(--bd)}
-    .quests{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;counter-reset:q}
-    .quest{padding:24px;counter-increment:q}
-    .quest::before{content:"QUÊTE " counter(q);display:block;margin-bottom:14px;font-family:var(--px);font-size:.55rem;color:var(--gold)}
-    html[lang="en"] .quest::before{content:"QUEST " counter(q)}
-    .quest h3{margin:0 0 10px;font-size:.78rem;line-height:1.6}
-    .quest p{margin:0;color:var(--mut);font-size:1.4rem}
-    .price{max-width:540px;margin:0 auto;padding:38px;text-align:center}
-    .price .amount{font-family:var(--px);font-size:2.4rem;color:var(--gold)}
-    .price p{margin:8px 0 0;color:var(--mut)}
-    .price ul{list-style:none;margin:24px 0 30px;padding:0;display:grid;gap:8px;text-align:left;font-size:1.5rem}
-    .price li::before{content:"■ ";color:var(--ok)}
-    details{background:var(--card);box-shadow:0 0 0 4px var(--bd);padding:18px 22px;margin-bottom:22px}
-    summary{cursor:pointer;font-family:var(--px);font-size:.7rem;line-height:1.7}
-    details p{margin:14px 0 0;color:var(--mut);font-size:1.55rem}
-    .final{margin-top:120px;padding:60px 24px;text-align:center}
-    .final h2{font-size:clamp(1.1rem,3vw,1.8rem);margin-bottom:32px}
-    footer{margin-top:90px;padding:28px 0 44px;border-top:4px solid var(--bd);color:var(--mut)}
-    footer .fr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
-    footer nav{display:flex;gap:24px}
-    footer a{text-decoration:none}
-    footer a:hover{color:var(--gold)}
-    @media(max-width:900px){
-      .menu-toggle{display:inline-block}
-      nav.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:14px;padding:18px;background:var(--card);border:4px solid var(--bd);box-shadow:0 12px 24px rgba(0,0,0,.5)}
-      nav.links.open{display:flex}
-      .logo span{display:none}
-      .btn.small{white-space:nowrap}
-      .phone{width:min(260px,70vw)}
-      .dev.pc{width:88%}
-      .dev.tab{width:40%}
-      .dev.mob{width:20%}
-      .row,.row.flip{grid-template-columns:1fr;gap:34px}
-      .row.flip .shot{order:0}
-      .inv,.quests{grid-template-columns:1fr}
-      .dialog{grid-template-columns:1fr;padding:26px}
-      .who{display:flex;align-items:center;gap:20px;text-align:left}
-      .who-copy{margin:0}
-      .who img{width:72px;height:72px;padding:6px}
+    :root {
+      --bg: #f4f2ff;
+      --bg-header: rgba(244, 242, 255, 0.84);
+      --bg-glow: rgba(124, 111, 255, 0.14);
+      --card: #ffffff;
+      --surface: #f7f6fc;
+      --ink: #201d32;
+      --mut: #656078;
+      --line: #e2def1;
+      --line-strong: #cfc9e6;
+      --brand: #7c6fff;
+      --acc: #5b48db;
+      --acc-action: #604ce0;
+      --acc-action-hover: #513fd0;
+      --accb: #eeebff;
+      --ok: #17875a;
+      --okb: #dff4ea;
+      --shadow-sm: 0 4px 16px rgba(32, 29, 50, 0.05);
+      --shadow-md: 0 18px 46px rgba(32, 29, 50, 0.09), 0 2px 8px rgba(32, 29, 50, 0.04);
+      --shadow-lg: 0 28px 70px rgba(32, 29, 50, 0.14), 0 4px 14px rgba(32, 29, 50, 0.05);
+      color-scheme: light;
     }
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tag::after{animation:none}.btn{transition:none}}
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0a0a0f;
+        --bg-header: rgba(10, 10, 15, 0.82);
+        --bg-glow: rgba(124, 111, 255, 0.16);
+        --card: #14131c;
+        --surface: #1b1926;
+        --ink: #f0eef8;
+        --mut: #aaa5bb;
+        --line: #2b2938;
+        --line-strong: #3c3850;
+        --brand: #7c6fff;
+        --acc: #a59cff;
+        --acc-action: #705de8;
+        --acc-action-hover: #806ef2;
+        --accb: #292443;
+        --ok: #34d399;
+        --okb: #123a2e;
+        --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+        --shadow-md: 0 18px 48px rgba(0, 0, 0, 0.42);
+        --shadow-lg: 0 30px 80px rgba(0, 0, 0, 0.56);
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0a0a0f;
+      --bg-header: rgba(10, 10, 15, 0.82);
+      --bg-glow: rgba(124, 111, 255, 0.16);
+      --card: #14131c;
+      --surface: #1b1926;
+      --ink: #f0eef8;
+      --mut: #aaa5bb;
+      --line: #2b2938;
+      --line-strong: #3c3850;
+      --brand: #7c6fff;
+      --acc: #a59cff;
+      --acc-action: #705de8;
+      --acc-action-hover: #806ef2;
+      --accb: #292443;
+      --ok: #34d399;
+      --okb: #123a2e;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 18px 48px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 30px 80px rgba(0, 0, 0, 0.56);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse 80% 420px at 50% 0%, var(--bg-glow), transparent 72%),
+        var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      position: relative;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+      flex: none;
+    }
+
+    .logo img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      object-fit: cover;
+      display: block;
+    }
+
+    nav.links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14.5px;
+      font-weight: 500;
+    }
+
+    nav.links a {
+      text-decoration: none;
+      color: var(--mut);
+      transition: color 0.15s ease;
+    }
+
+    nav.links a:hover {
+      color: var(--ink);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      gap: 2px;
+    }
+
+    .lang button {
+      border: 0;
+      background: transparent;
+      color: var(--mut);
+      padding: 5px 9px;
+      border-radius: 6px;
+      font: 600 12px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lang button:hover { color: var(--ink); }
+
+    .lang button[aria-pressed="true"] {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font: 600 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 11px;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--ink);
+      font: 600 15px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--brand);
+      background: var(--surface);
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn.primary {
+      background: var(--acc-action);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(96, 76, 224, 0.25);
+    }
+
+    .btn.primary:hover {
+      background: var(--acc-action-hover);
+      box-shadow: 0 8px 22px rgba(96, 76, 224, 0.32);
+    }
+
+    .btn.ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--mut);
+    }
+
+    .btn.ghost:hover {
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .btn.small {
+      padding: 9px 14px;
+      font-size: 13.5px;
+      border-radius: 9px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 72px 0 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      margin-bottom: 22px;
+      border-radius: 999px;
+      background: var(--accb);
+      color: var(--acc);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--ok);
+    }
+
+    h1 {
+      margin: 0 auto 18px;
+      max-width: 780px;
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .sub {
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+      line-height: 1.6;
+      color: var(--mut);
+    }
+
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin: 32px 0 22px;
+    }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      justify-content: center;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 14px;
+      color: var(--mut);
+    }
+
+    .checks li {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .checks li svg {
+      width: 16px;
+      height: 16px;
+      color: var(--ok);
+      flex: none;
+    }
+
+    /* Device Showcase */
+    .devices {
+      position: relative;
+      width: min(1000px, 100%);
+      margin: 56px auto 0;
+      padding-bottom: 52px;
+    }
+
+    .dev {
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .dev img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .dev.pc {
+      width: 82%;
+      margin: 0 auto;
+    }
+
+    .dev.pc .chrome {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dev.pc .chrome i {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--line-strong);
+      display: block;
+    }
+
+    .dev.tab {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 34%;
+      z-index: 2;
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .dev.mob {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 15.5%;
+      z-index: 2;
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .note {
+      margin: 22px auto 0;
+      max-width: 560px;
+      color: var(--mut);
+      font-size: 13.5px;
+    }
+
+    /* Sections */
+    section.block {
+      padding: 96px 0 0;
+    }
+
+    .head {
+      max-width: 680px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .kick {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--acc);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      font-weight: 750;
+    }
+
+    .head p {
+      margin: 0;
+      color: var(--mut);
+      font-size: 16.5px;
+    }
+
+    /* Story card */
+    .story-card {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 32px;
+      align-items: start;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 36px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .who {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .who img {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 6px;
+      object-fit: cover;
+    }
+
+    .who strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .who span {
+      display: block;
+      font-size: 13px;
+      color: var(--mut);
+    }
+
+    .story-copy p {
+      margin: 0 0 14px;
+      font-size: 16px;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .story-copy p:last-of-type { margin-bottom: 0; }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: 22px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: var(--okb);
+      border: 1px solid transparent;
+    }
+
+    .stat-pill b {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ok);
+    }
+
+    .stat-pill span {
+      font-size: 14px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Features rows */
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      margin-bottom: 84px;
+    }
+
+    .row:last-child { margin-bottom: 0; }
+    .row.flip .shot { order: 2; }
+    .row .shot { display: flex; justify-content: center; }
+
+    .phone {
+      width: min(275px, 100%);
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .phone img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .row h3 {
+      margin: 0 0 12px;
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .row p {
+      margin: 0 0 18px;
+      color: var(--mut);
+      font-size: 16px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--ink);
+    }
+
+    .feature-list svg {
+      width: 18px;
+      height: 18px;
+      color: var(--acc);
+      flex: none;
+      margin-top: 3px;
+    }
+
+    /* Highlights */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      padding: 28px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--accb);
+      color: var(--acc);
+      margin-bottom: 18px;
+    }
+
+    .icon-box svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--mut);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .pill {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--mut);
+      border: 1px solid var(--line);
+    }
+
+    /* Steps */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .step-card {
+      padding: 24px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-num {
+      display: inline-block;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--acc);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .step-card p {
+      margin: 0;
+      color: var(--mut);
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    /* Pricing */
+    .price-card {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 36px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .price-card .amount {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .price-card .period {
+      margin: 6px 0 0;
+      color: var(--mut);
+      font-size: 15px;
+    }
+
+    .price-card ul {
+      list-style: none;
+      margin: 26px 0 28px;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      text-align: left;
+      font-size: 15px;
+    }
+
+    .price-card li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .price-card li svg {
+      width: 18px;
+      height: 18px;
+      color: var(--ok);
+      flex: none;
+    }
+
+    .price-card .btn { width: 100%; }
+
+    /* FAQ Accordion */
+    .faq-wrap {
+      max-width: 720px;
+    }
+
+    .accordion {
+      display: grid;
+      gap: 12px;
+    }
+
+    .accordion details {
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .accordion summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 20px;
+      font-weight: 600;
+      font-size: 15.5px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .accordion summary::-webkit-details-marker { display: none; }
+
+    .accordion summary::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      flex: none;
+      background-color: var(--acc);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+
+    .accordion details[open] > summary::before {
+      rotate: 0deg;
+    }
+
+    .accordion details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    .accordion details:not([open])::details-content {
+      block-size: 0;
+    }
+
+    .accordion p {
+      margin: 0;
+      padding: 0 20px 18px 50px;
+      color: var(--mut);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .faq-contact {
+      margin: 24px 0 0;
+      text-align: center;
+      color: var(--mut);
+      font-size: 14.5px;
+    }
+
+    .faq-contact a {
+      color: var(--acc);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .faq-contact a:hover {
+      text-decoration: underline;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .accordion summary::before {
+        transition: rotate 0.2s ease;
+      }
+      .accordion details::details-content {
+        transition: block-size 0.25s ease, content-visibility 0.25s ease;
+        transition-behavior: allow-discrete;
+      }
+    }
+
+    /* Final CTA */
+    .final-card {
+      margin-top: 96px;
+      padding: 56px 28px;
+      border-radius: 24px;
+      background:
+        radial-gradient(ellipse 65% 90% at 50% 0%, var(--bg-glow), transparent 70%),
+        var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .final-card h2 {
+      max-width: 560px;
+      margin: 0 auto 12px;
+    }
+
+    .final-card p {
+      max-width: 520px;
+      margin: 0 auto 28px;
+      color: var(--mut);
+    }
+
+    .final-card .cta { margin: 0; }
+
+    /* Footer */
+    footer {
+      margin-top: 72px;
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--mut);
+      font-size: 14px;
+    }
+
+    footer .fr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    footer nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    footer a {
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .menu-toggle { display: inline-flex; }
+      nav.links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding: 14px 20px 18px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 0 0 16px 16px;
+        box-shadow: var(--shadow-md);
+      }
+      nav.links.open { display: flex; }
+      nav.links a { padding: 8px 6px; }
+      .header-cta { display: none; }
+      .story-card { grid-template-columns: 1fr; padding: 26px; }
+      .who { flex-direction: row; text-align: left; }
+      .row, .row.flip { grid-template-columns: 1fr; gap: 28px; margin-bottom: 64px; }
+      .row.flip .shot { order: 0; }
+      .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .dev.pc { width: 92%; }
+      .dev.tab { width: 38%; }
+      .dev.mob { width: 19%; }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 28px); }
+      .hero { padding-top: 48px; }
+      .devices { padding-bottom: 30px; }
+      .actions .btn.small { padding: 8px 11px; font-size: 13px; }
+      .logo span { display: none; }
+      .final-card { padding: 40px 20px; }
+      .price-card { padding: 28px 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
   </style>
 </head>
 <body>
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#top"><img src="./fmind-logo.png" alt="" width="36" height="36"><span>F-MIND</span></a>
+    <a class="logo" href="#top">
+      <img src="./fmind-logo.png" alt="" width="34" height="34">
+      <span>F-Mind</span>
+    </a>
     <nav class="links" id="mainNavLinks" aria-label="Navigation">
-      <a href="#story" data-i18n="nav.story">Mon histoire</a>
-      <a href="#features" data-i18n="nav.features">L'app</a>
+      <a href="#story" data-i18n="nav.story">Méthode</a>
+      <a href="#features" data-i18n="nav.features">Fonctionnalités</a>
       <a href="#pricing" data-i18n="nav.pricing">Tarifs</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
     </nav>
@@ -156,188 +962,231 @@
         <button type="button" data-lang="fr" aria-pressed="true">FR</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
-      <a class="btn small" href="./auth.html?mode=login" data-i18n="nav.login">Se connecter</a>
+      <a class="btn ghost small" href="./auth.html?mode=login" data-i18n="nav.login">Se connecter</a>
+      <a class="btn primary small header-cta" href="./app.html" data-i18n="nav.open">Ouvrir l’app</a>
     </div>
   </div>
 </header>
 
 <main id="top">
   <section class="hero wrap">
-    <div class="tag" data-i18n="hero.tag">NIVEAU 1 · MÉTHODE CALME</div>
-    <h1 data-i18n="hero.title">Le système qui te fait progresser, jour après jour.</h1>
-    <p class="sub"><b data-i18n="hero.tagline">Monte en niveau dans ta vie réelle.</b> <span data-i18n="hero.sub">Habitudes, concentration et suivi de progression dans un seul système.</span></p>
+    <div class="badge"><span class="badge-dot" aria-hidden="true"></span><span data-i18n="hero.badge">Méthode CALME · Gratuit et hors ligne</span></div>
+    <h1 data-i18n="hero.title">Organise tes habitudes et avance avec clarté, jour après jour.</h1>
+    <p class="sub" data-i18n="hero.sub">Habitudes, minuteur Pomodoro, notes quotidiennes et statistiques réunis dans un seul espace simple, rapide et respectueux de ta vie privée.</p>
     <div class="cta">
-      <a class="btn primary" href="./app.html" data-i18n="hero.cta">▶ Commencer gratuitement</a>
-      <a class="btn" href="#story" data-i18n="hero.more">Mon histoire</a>
+      <a class="btn primary" href="./app.html" data-i18n="hero.cta">Commencer gratuitement</a>
+      <a class="btn" href="./auth.html" data-i18n="hero.signup">Créer un compte</a>
     </div>
     <ul class="checks">
-      <li data-i18n="hero.c1">Gratuit</li>
-      <li data-i18n="hero.c2">Sans engagement</li>
-      <li data-i18n="hero.c3">PC, tablette, mobile</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hero.c1">Gratuit</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hero.c2">Sans compte obligatoire</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hero.c3">PC, tablette et mobile</span></li>
     </ul>
 
     <div class="devices">
-      <div class="dev pc px">
+      <div class="dev pc">
         <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
         <picture>
           <source srcset="./landing/app-pc.webp" type="image/webp">
-          <img src="./landing/app-pc.png" alt="F-Mind sur ordinateur" data-i18n-alt="alt.pc" width="1440" height="900">
+          <img src="./landing/app-pc.png" alt="F-Mind sur ordinateur" data-i18n-alt="alt.pc" width="1440" height="900" fetchpriority="high">
         </picture>
       </div>
-      <div class="dev tab px">
+      <div class="dev tab">
         <picture>
           <source srcset="./landing/app-tablet.webp" type="image/webp">
           <img src="./landing/app-tablet.png" alt="F-Mind sur tablette" data-i18n-alt="alt.tab" width="1536" height="1152">
         </picture>
       </div>
-      <div class="dev mob px">
+      <div class="dev mob">
         <picture>
           <source srcset="./landing/app-today.webp" type="image/webp">
           <img src="./landing/app-today.png" alt="F-Mind sur téléphone" data-i18n-alt="alt.mob" width="780" height="1600">
         </picture>
       </div>
     </div>
-    <ul class="checks labels" aria-hidden="true">
-      <li data-i18n="dev.pc">PC</li><li data-i18n="dev.tab">TABLETTE</li><li data-i18n="dev.mob">MOBILE</li>
-    </ul>
-    <p class="note" data-i18n="hero.note">Captures avec données de démo. L'affichage s'adapte à ton appareil. Disponible en français et en anglais.</p>
+    <p class="note" data-i18n="hero.note">Captures avec données de démonstration. L’interface s’adapte automatiquement à ton écran et est disponible en français et en anglais.</p>
   </section>
 
   <section class="block wrap" id="story">
     <div class="head">
-      <p class="kick" data-i18n="s.kick">▶ L'HISTOIRE</p>
-      <h2 data-i18n="s.title">Pourquoi j'ai créé F-Mind</h2>
+      <p class="kick" data-i18n="s.kick">À propos</p>
+      <h2 data-i18n="s.title">Pourquoi j’ai créé F-Mind</h2>
     </div>
-    <div class="dialog px">
+    <div class="story-card">
       <div class="who">
-        <img src="./fmind-logo.png" alt="" width="110" height="110">
-        <div class="who-copy">
-          <span data-i18n="s.whoName">VIANNEY</span>
-          <span data-i18n="s.whoRole">CRÉATEUR</span>
+        <img src="./fmind-logo.png" alt="" width="78" height="78">
+        <div>
+          <strong data-i18n="s.whoName">Vianney HOR</strong>
+          <span data-i18n="s.whoRole">Créateur de F-Mind</span>
         </div>
       </div>
-      <div>
-        <p data-i18n="s.p1">J'étais pris dans une boucle de désordre. Beaucoup d'efforts, peu de résultats, et toujours l'impression de courir après le temps.</p>
-        <p data-i18n="s.p2">Je voulais travailler moins, mais gagner plus : plus de temps, plus de productivité, plus de clarté.</p>
-        <p data-i18n="s.p3">La méthode CALME m'a sorti de cette boucle. Elle m'a fait avancer dans ma vie personnelle comme dans ma vie pro. F-Mind est l'outil que j'ai construit pour l'appliquer chaque jour.</p>
-        <div class="stat"><div><b>2/3</b><span data-i18n="s.stat">de mes objectifs 2026 atteints</span></div></div>
+      <div class="story-copy">
+        <p data-i18n="s.p1">J’étais pris dans une boucle de désordre. Beaucoup d’efforts, peu de résultats, et toujours l’impression de courir après le temps.</p>
+        <p data-i18n="s.p2">Je voulais travailler moins, mais mieux : plus de temps libre, plus de constance et plus de clarté au quotidien.</p>
+        <p data-i18n="s.p3">La méthode CALME m’a permis de structurer mes journées aussi bien dans ma vie personnelle que professionnelle. F-Mind est l’outil simple que j’ai conçu pour l’appliquer chaque jour.</p>
+        <div class="stat-pill"><b>2/3</b><span data-i18n="s.stat">de mes objectifs 2026 atteints</span></div>
       </div>
     </div>
   </section>
 
   <section class="block wrap" id="features">
     <div class="head">
-      <p class="kick" data-i18n="f.kick">▶ L'APPLICATION</p>
-      <h2 data-i18n="f.title">Ce que tu y trouves</h2>
+      <p class="kick" data-i18n="f.kick">Fonctionnalités</p>
+      <h2 data-i18n="f.title">L’essentiel pour rester régulier</h2>
+      <p data-i18n="f.sub">Pas de distractions superflues : chaque écran répond à un besoin concret de ta journée.</p>
     </div>
 
     <div class="row">
-      <div class="shot"><div class="phone px"><picture><source srcset="./landing/app-today.webp" type="image/webp"><img src="./landing/app-today.png" alt="" width="780" height="1600" loading="lazy"></picture></div></div>
+      <div class="shot"><div class="phone"><picture><source srcset="./landing/app-today.webp" type="image/webp"><img src="./landing/app-today.png" alt="Vue Aujourd’hui" data-i18n-alt="alt.today" width="780" height="1600" loading="lazy"></picture></div></div>
       <div>
-        <h3 data-i18n="r1.t">Un écran, ta journée</h3>
-        <p data-i18n="r1.p">Tes habitudes du jour, ta série et ton temps d'activité sont réunis. Tu coches, tu lances le chrono, c'est noté.</p>
-        <ul><li data-i18n="r1.l1">Habitudes du jour et séries</li><li data-i18n="r1.l2">Chrono (pause/reprise) ou ajout manuel</li></ul>
+        <h3 data-i18n="r1.t">Un écran clair pour ta journée</h3>
+        <p data-i18n="r1.p">Tes habitudes du jour, ton chronomètre et tes notes quotidiennes sont réunis au même endroit. Tu coches, tu enregistres, tu avances.</p>
+        <ul class="feature-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="r1.l1">Habitudes du jour et suivi des séries</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="r1.l2">Chronomètre (pause/reprise) ou saisie manuelle</span></li>
+        </ul>
       </div>
     </div>
 
     <div class="row flip">
-      <div class="shot"><div class="phone px"><picture><source srcset="./landing/app-habits.webp" type="image/webp"><img src="./landing/app-habits.png" alt="" width="780" height="1600" loading="lazy"></picture></div></div>
+      <div class="shot"><div class="phone"><picture><source srcset="./landing/app-habits.webp" type="image/webp"><img src="./landing/app-habits.png" alt="Vue Habitudes" data-i18n-alt="alt.habits" width="780" height="1600" loading="lazy"></picture></div></div>
       <div>
-        <h3 data-i18n="r2.t">Des habitudes qui tiennent</h3>
-        <p data-i18n="r2.p">Fixe un objectif par semaine pour chaque habitude et regarde ta chaîne de jours se remplir.</p>
-        <ul><li data-i18n="r2.l1">Objectif hebdo, renommage, archivage et grille 14/30 j</li><li data-i18n="r2.l2">Série en cours et meilleur record</li></ul>
+        <h3 data-i18n="r2.t">Des habitudes qui durent</h3>
+        <p data-i18n="r2.p">Fixe un objectif hebdomadaire pour chaque habitude et visualise ta régularité sur 14 ou 30 jours.</p>
+        <ul class="feature-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="r2.l1">Objectif hebdomadaire, renommage, réorganisation et archivage</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="r2.l2">Série en cours et meilleur record</span></li>
+        </ul>
       </div>
     </div>
 
     <div class="row">
-      <div class="shot"><div class="phone px"><picture><source srcset="./landing/app-pomodoro.webp" type="image/webp"><img src="./landing/app-pomodoro.png" alt="" width="780" height="1600" loading="lazy"></picture></div></div>
+      <div class="shot"><div class="phone"><picture><source srcset="./landing/app-pomodoro.webp" type="image/webp"><img src="./landing/app-pomodoro.png" alt="Vue Pomodoro" data-i18n-alt="alt.pomo" width="780" height="1600" loading="lazy"></picture></div></div>
       <div>
         <h3 data-i18n="r3.t">Concentration Pomodoro</h3>
-        <p data-i18n="r3.p">Avance par sessions de concentration et pauses régulières, comme le veut la méthode CALME.</p>
-        <ul><li data-i18n="r3.l1">Durées réglables, son et notifications</li><li data-i18n="r3.l2">Journalisation automatique dans tes stats</li></ul>
+        <p data-i18n="r3.p">Travaille par sessions structurées entrecoupées de pauses régulières, au cœur de la méthode CALME.</p>
+        <ul class="feature-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="r3.l1">Durées configurables, signal sonore et notifications</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="r3.l2">Enregistrement automatique dans tes statistiques</span></li>
+        </ul>
       </div>
     </div>
 
     <div class="row flip">
-      <div class="shot"><div class="phone px"><picture><source srcset="./landing/app-stats.webp" type="image/webp"><img src="./landing/app-stats.png" alt="" width="780" height="1600" loading="lazy"></picture></div></div>
+      <div class="shot"><div class="phone"><picture><source srcset="./landing/app-stats.webp" type="image/webp"><img src="./landing/app-stats.png" alt="Vue Statistiques" data-i18n-alt="alt.stats" width="780" height="1600" loading="lazy"></picture></div></div>
       <div>
-        <h3 data-i18n="r4.t">Vois où part ton énergie</h3>
-        <p data-i18n="r4.p">Temps par catégorie, régularité des habitudes, objectifs : les chiffres te disent quoi ajuster.</p>
-        <ul><li data-i18n="r4.l1">Statistiques 7, 30 et 90 jours + export CSV</li><li data-i18n="r4.l2">Objectifs et couleurs par catégorie</li></ul>
+        <h3 data-i18n="r4.t">Des indicateurs lisibles</h3>
+        <p data-i18n="r4.p">Temps par catégorie, régularité des habitudes et objectifs hebdomadaires pour ajuster ton rythme simplement.</p>
+        <ul class="feature-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="r4.l1">Analyses sur 7, 30 et 90 jours avec export CSV</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="r4.l2">Objectifs et couleurs personnalisables par catégorie</span></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="block wrap" id="inventory" style="padding-top:0">
+  <section class="block wrap" id="highlights">
     <div class="head">
-      <p class="kick" data-i18n="i.kick">▶ INVENTAIRE</p>
-      <h2 data-i18n="i.title">Et aussi dans ton sac</h2>
+      <p class="kick" data-i18n="i.kick">Conçu pour le quotidien</p>
+      <h2 data-i18n="i.title">Simple, fiable et transparent</h2>
     </div>
-    <div class="inv">
-      <article class="slot px">
-        <svg viewBox="0 0 8 8" aria-hidden="true"><path fill="#ffd34d" d="M2 0h4v1h1v1h1v4H7v1H6v1H2V7H1V6H0V2h1V1h1z"/><path fill="#b8860b" d="M3 2h2v1H3zm0 3h2v1H3zM3 3h1v2H3z"/></svg>
-        <h3 data-i18n="i1.t">Finances</h3>
-        <p data-i18n="i1.p">Comptes, catégories, dépenses et virements à côté de tes habitudes — en préparation sur Android.</p>
-        <em data-i18n="i1.b">FEUILLE DE ROUTE ANDROID</em>
+    <div class="grid-3">
+      <article class="card">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+        </div>
+        <h3 data-i18n="i1.t">Multi-appareils</h3>
+        <p data-i18n="i1.p">Installe F-Mind depuis ton navigateur comme une application hors ligne sur ordinateur, tablette ou téléphone.</p>
+        <span class="pill" data-i18n="i1.b">Synchronisation optionnelle</span>
       </article>
-      <article class="slot px">
-        <svg viewBox="0 0 8 8" aria-hidden="true"><path fill="#a99cff" d="M1 0h6v1H1zM0 1h1v5H0zm7 0h1v5H7zM1 6h6v1H1zM3 7h2v1H3z"/><path fill="#4b3fb8" d="M1 1h6v5H1z"/></svg>
-        <h3 data-i18n="i2.t">PC, tablette et mobile</h3>
-        <p data-i18n="i2.p">Installe F-Mind comme une application hors ligne depuis ton navigateur sur ordinateur, tablette ou téléphone.</p>
-        <em data-i18n="i2.b">SYNC : OPTIONNELLE</em>
+      <article class="card">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <h3 data-i18n="i2.t">Confidentialité par défaut</h3>
+        <p data-i18n="i2.p">Tes données restent locales sans compte. Zéro publicité, zéro traceur, export JSON/CSV et suppression à tout moment.</p>
+        <span class="pill" data-i18n="i2.b">Mode local par défaut</span>
       </article>
-      <article class="slot px">
-        <svg viewBox="0 0 8 8" aria-hidden="true"><path fill="#4ade80" d="M1 0h6v1H1zM0 1h1v4H0zm7 0h1v4H7zM1 5h1v1H1zm5 0h1v1H6zM2 6h1v1H2zm3 0h1v1H5zM3 7h2v1H3z"/><path fill="#166534" d="M1 1h6v4H1zM2 5h4v1H2zM3 6h2v1H3z"/></svg>
-        <h3 data-i18n="i3.t">Tes données</h3>
-        <p data-i18n="i3.p">Mode local par défaut, export JSON/CSV et politique de confidentialité claire sur tout ce qui est stocké.</p>
-        <em data-i18n="i3.b">TRANSPARENT</em>
+      <article class="card">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        </div>
+        <h3 data-i18n="i3.t">Suivi financier</h3>
+        <p data-i18n="i3.p">Comptes, catégories, dépenses et virements aux côtés de tes habitudes — actuellement en préparation pour Android.</p>
+        <span class="pill" data-i18n="i3.b">Feuille de route Android</span>
       </article>
     </div>
   </section>
 
   <section class="block wrap" id="how">
     <div class="head">
-      <p class="kick" data-i18n="h.kick">▶ LE PRINCIPE</p>
-      <h2 data-i18n="h.title">Chaque jour est une quête</h2>
+      <p class="kick" data-i18n="h.kick">Comment ça marche</p>
+      <h2 data-i18n="h.title">Quatre étapes simples</h2>
     </div>
-    <div class="quests">
-      <div class="quest px"><h3 data-i18n="h1.t">Choisis</h3><p data-i18n="h1.p">Tes habitudes, tes sessions, tes objectifs.</p></div>
-      <div class="quest px"><h3 data-i18n="h2.t">Accomplis</h3><p data-i18n="h2.p">Coche, concentre-toi, note le temps passé.</p></div>
-      <div class="quest px"><h3 data-i18n="h3.t">Observe</h3><p data-i18n="h3.p">Séries, statistiques et objectifs te montrent le chemin.</p></div>
-      <div class="quest px"><h3 data-i18n="h4.t">Monte en niveau</h3><p data-i18n="h4.p">La régularité fait le reste, jour après jour.</p></div>
+    <div class="grid-4">
+      <div class="step-card"><span class="step-num">01</span><h3 data-i18n="h1.t">Choisis</h3><p data-i18n="h1.p">Définis tes habitudes, tes catégories et tes objectifs.</p></div>
+      <div class="step-card"><span class="step-num">02</span><h3 data-i18n="h2.t">Agis</h3><p data-i18n="h2.p">Coche tes actions, lance un Pomodoro et note ton temps.</p></div>
+      <div class="step-card"><span class="step-num">03</span><h3 data-i18n="h3.t">Mesure</h3><p data-i18n="h3.p">Suis tes séries, ton historique et ta progression hebdomadaire.</p></div>
+      <div class="step-card"><span class="step-num">04</span><h3 data-i18n="h4.t">Ajuste</h3><p data-i18n="h4.p">Garde un rythme durable, semaine après semaine.</p></div>
     </div>
   </section>
 
   <section class="block wrap" id="pricing">
     <div class="head">
-      <p class="kick" data-i18n="p.kick">▶ TARIFS</p>
-      <h2 data-i18n="p.title">Gratuit, pour commencer</h2>
-      <p data-i18n="p.sub">Certaines fonctionnalités avancées seront payantes à l'avenir. Tu seras prévenu avant tout changement.</p>
+      <p class="kick" data-i18n="p.kick">Tarifs</p>
+      <h2 data-i18n="p.title">Gratuit pour commencer</h2>
+      <p data-i18n="p.sub">Certaines fonctionnalités avancées pourront devenir payantes plus tard. Tu seras prévenu avant tout changement.</p>
     </div>
-    <div class="price px">
+    <div class="price-card">
       <div class="amount">0 €</div>
-      <p data-i18n="p.now">Aujourd'hui</p>
+      <p class="period" data-i18n="p.now">Aujourd’hui</p>
       <ul>
-        <li data-i18n="p.l1">Habitudes, Pomodoro, notes et analyses</li>
-        <li data-i18n="p.l2">Compte et synchronisation optionnels</li>
-        <li data-i18n="p.l3">Sans engagement</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="p.l1">Habitudes, Pomodoro, notes et analyses</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="p.l2">Compte et synchronisation cloud optionnels</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="p.l3">Sans engagement ni carte bancaire</span></li>
       </ul>
-      <a class="btn primary" href="./app.html" data-i18n="hero.cta">▶ Commencer gratuitement</a>
+      <a class="btn primary" href="./app.html" data-i18n="hero.cta">Commencer gratuitement</a>
     </div>
   </section>
 
-  <section class="block wrap" id="faq" style="max-width:780px">
-    <div class="head"><h2 data-i18n="q.title">Questions fréquentes</h2></div>
-    <details><summary data-i18n="q1.q">F-Mind est-il vraiment gratuit ?</summary><p data-i18n="q1.a">Oui, pour le moment. Des fonctionnalités payantes pourront arriver plus tard, sans engagement de ta part.</p></details>
-    <details><summary data-i18n="q2.q">Mes données sont-elles privées ?</summary><p data-i18n="q2.a">Tu peux utiliser F-Mind totalement hors ligne en mode local, sans pub ni traceur Google Fonts. Notre politique de confidentialité détaille l'usage des données.</p></details>
-    <details><summary data-i18n="q3.q">Sur quels appareils ?</summary><p data-i18n="q3.a">Sur ordinateur, tablette et téléphone via le Web (PWA installable hors ligne). Une version Android dédiée avec Finances est prévue.</p></details>
-    <details><summary data-i18n="q4.q">C'est quoi la méthode CALME ?</summary><p data-i18n="q4.a">C'est la méthode qui m'a aidé à sortir du désordre : avancer par sessions de concentration, avec des pauses régulières, et suivre ses progrès. F-Mind est construit autour d'elle.</p></details>
+  <section class="block wrap faq-wrap" id="faq" aria-labelledby="faq-heading">
+    <div class="head">
+      <h2 id="faq-heading" data-i18n="q.title">Questions fréquentes</h2>
+    </div>
+    <div class="accordion">
+      <details name="faq">
+        <summary data-i18n="q1.q">F-Mind est-il vraiment gratuit ?</summary>
+        <p data-i18n="q1.a">Oui, pour le moment. Des fonctionnalités payantes pourront arriver plus tard, sans engagement ni facturation automatique.</p>
+      </details>
+      <details name="faq">
+        <summary data-i18n="q2.q">Mes données sont-elles privées ?</summary>
+        <p data-i18n="q2.a">Tu peux utiliser F-Mind totalement hors ligne en mode local, sans publicité ni traceur. La politique de confidentialité détaille le fonctionnement du compte optionnel.</p>
+      </details>
+      <details name="faq">
+        <summary data-i18n="q3.q">Sur quels appareils puis-je l’utiliser ?</summary>
+        <p data-i18n="q3.a">Sur ordinateur, tablette et téléphone via le Web (PWA installable hors ligne). Une version Android dédiée avec suivi financier est prévue.</p>
+      </details>
+      <details name="faq">
+        <summary data-i18n="q4.q">En quoi consiste la méthode CALME ?</summary>
+        <p data-i18n="q4.a">C’est une approche simple pour sortir du désordre : avancer par sessions de concentration avec des pauses régulières et suivre ses progrès sans pression inutile.</p>
+      </details>
+    </div>
+    <p class="faq-contact">
+      <span data-i18n="q.contactLead">Une question ou un retour ?</span>
+      <a href="mailto:contact@vianneyhor.com">contact@vianneyhor.com</a>
+      ·
+      <a href="https://wa.me/22891839595" target="_blank" rel="noopener noreferrer">WhatsApp (+228 91 83 95 95)</a>
+    </p>
   </section>
 
   <section class="wrap">
-    <div class="final px">
-      <h2 data-i18n="end.title">Prêt à monter en niveau ?</h2>
-      <a class="btn primary" href="./app.html" data-i18n="hero.cta">▶ Commencer gratuitement</a>
+    <div class="final-card">
+      <h2 data-i18n="end.title">Prêt à retrouver du calme et de la régularité ?</h2>
+      <p data-i18n="end.sub">Lance l’application immédiatement en local ou crée un compte pour synchroniser tes appareils.</p>
+      <div class="cta">
+        <a class="btn primary" href="./app.html" data-i18n="hero.cta">Commencer gratuitement</a>
+        <a class="btn" href="./auth.html?mode=login" data-i18n="nav.login">Se connecter</a>
+      </div>
     </div>
   </section>
 </main>
@@ -345,9 +1194,12 @@
 <footer>
   <div class="wrap fr">
     <span>© 2026 F-Mind</span>
-    <nav aria-label="Legal">
+    <nav aria-label="Liens utiles">
+      <a href="mailto:contact@vianneyhor.com">contact@vianneyhor.com</a>
+      <a href="https://wa.me/22891839595" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       <a href="./cgu.html" data-i18n="ft.terms">CGU</a>
       <a href="./politique-confidentialite.html" data-i18n="ft.privacy">Politique de confidentialité</a>
+      <a href="./auth.html?mode=login" data-i18n="nav.login">Se connecter</a>
     </nav>
   </div>
 </footer>

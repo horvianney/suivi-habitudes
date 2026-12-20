@@ -67,13 +67,13 @@
         <li>Sauvegarde de secours automatique locale (<code>suivi.v1.backup</code>).</li>
       </ul>
 
-      <h2>2. Compte optionnel et synchronisation Supabase</h2>
-      <p>Si tu choisis de créer un compte ou de te connecter via <code>auth.html</code>, F-Mind utilise <strong>Supabase</strong> (authentification et base PostgreSQL) pour :</p>
+      <h2>2. Compte optionnel et synchronisation Neon</h2>
+      <p>Si tu choisis de créer un compte ou de te connecter via <code>auth.html</code>, F-Mind utilise <strong>Neon</strong> (Neon Auth / Better Auth et base PostgreSQL) pour :</p>
       <ul>
-        <li>Gérer ton adresse e-mail et ton authentification (mot de passe haché côté Supabase, vérification par code OTP, réinitialisation de mot de passe) ;</li>
+        <li>Gérer ton adresse e-mail et ton authentification (mot de passe haché côté Neon Auth, vérification par code OTP, réinitialisation de mot de passe) ;</li>
         <li>Stocker et synchroniser tes données F-Mind dans la table protégée <code>fmind_user_data</code>, isolée par politique RLS (<em>Row Level Security</em>) : seul ton compte authentifié peut lire ou modifier tes lignes.</li>
       </ul>
-      <p>Aucune donnée n'est envoyée à Supabase tant que tu n'es pas connecté.</p>
+      <p>Aucune donnée n'est envoyée à Neon tant que tu n'es pas connecté.</p>
 
       <h2>3. Traceurs, publicité et services tiers</h2>
       <ul>
@@ -92,7 +92,10 @@
       </ul>
 
       <h2>5. Conservation et sécurité</h2>
-      <p>En mode local, les données restent sur ton appareil jusqu'à suppression. En mode cloud, elles sont conservées tant que ton compte existe et supprimées en cascade lors de la suppression du compte. Les communications avec Supabase se font uniquement en HTTPS.</p>
+      <p>En mode local, les données restent sur ton appareil jusqu'à suppression. En mode cloud, elles sont conservées tant que ton compte existe et supprimées en cascade lors de la suppression du compte. Les communications avec Neon se font uniquement en HTTPS.</p>
+
+      <h2>6. Contact</h2>
+      <p>Pour toute question sur la confidentialité ou pour exercer tes droits RGPD, écris à <a href="mailto:contact@vianneyhor.com">contact@vianneyhor.com</a>.</p>
     </article>
 
     <article data-lang-block="en" hidden>
@@ -110,13 +113,13 @@
         <li>Automatic local backup snapshot (<code>suivi.v1.backup</code>).</li>
       </ul>
 
-      <h2>2. Optional account and Supabase sync</h2>
-      <p>If you choose to create an account or sign in via <code>auth.html</code>, F-Mind uses <strong>Supabase</strong> (authentication and PostgreSQL) to:</p>
+      <h2>2. Optional account and Neon sync</h2>
+      <p>If you choose to create an account or sign in via <code>auth.html</code>, F-Mind uses <strong>Neon</strong> (Neon Auth / Better Auth and PostgreSQL) to:</p>
       <ul>
-        <li>Manage your email and authentication (hashed passwords handled by Supabase, OTP verification, password reset);</li>
+        <li>Manage your email and authentication (hashed passwords handled by Neon Auth, OTP verification, password reset);</li>
         <li>Store and sync your F-Mind data in the protected <code>fmind_user_data</code> table, isolated with Row Level Security (RLS) so only your authenticated account can read or modify your records.</li>
       </ul>
-      <p>No data is transmitted to Supabase unless you are signed in.</p>
+      <p>No data is transmitted to Neon unless you are signed in.</p>
 
       <h2>3. Trackers, ads, and third-party services</h2>
       <ul>
@@ -135,7 +138,10 @@
       </ul>
 
       <h2>5. Retention and security</h2>
-      <p>In local mode, data stays on your device until removed. In cloud mode, data is kept while your account exists and cascade-deleted when your account is removed. All communication with Supabase uses HTTPS.</p>
+      <p>In local mode, data stays on your device until removed. In cloud mode, data is kept while your account exists and cascade-deleted when your account is removed. All communication with Neon uses HTTPS.</p>
+
+      <h2>6. Contact</h2>
+      <p>For any privacy question or GDPR request, contact <a href="mailto:contact@vianneyhor.com">contact@vianneyhor.com</a>.</p>
     </article>
 
     <footer>

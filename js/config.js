@@ -9,8 +9,8 @@ export const IDB_NAME = 'fmind-db';
 export const IDB_VERSION = 1;
 export const IDB_STORE = 'kv';
 
-export const SUPABASE_URL = 'https://efsgjuxtygvlwoviqrui.supabase.co';
-export const SUPABASE_KEY = 'sb_publishable_XT5Y0uOKNdXiwd2HoYnS0g_gZ7lrRwp';
+export const NEON_AUTH_BASE_URL = 'https://ep-nameless-frost-bgdkhuid.neonauth.c-9.eu-central-1.aws.neon.tech/neondb/auth';
+export const NEON_DATA_API_URL = 'https://ep-nameless-frost-bgdkhuid.apirest.c-9.eu-central-1.aws.neon.tech/neondb/rest/v1';
 
 export const DEFAULT_CATS = ['Code', 'Apprentissage', 'Business'];
 export const LEGACY_DEFAULT_CATS = ['Code', 'Apprentissage', 'Business', 'Sport', 'Repos', 'Autre'];

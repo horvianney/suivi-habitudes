@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fmind-shell-v27';
+const CACHE_NAME = 'fmind-shell-v31';
 const APP_PATH = './app.html';
 
 const CORE_ASSETS = [
@@ -16,7 +16,7 @@ const CORE_ASSETS = [
   './js/schema.js',
   './js/storage.js',
   './js/pomodoro.js',
-  './js/supabase-sync.js',
+  './js/neon-sync.js',
   './js/ui-feedback.js',
   './js/main.js',
   './js/auth.js',
@@ -30,7 +30,6 @@ const CORE_ASSETS = [
   './js/views/stats.js',
   './js/views/settings.js',
   './js/views/insights.js',
-  './vendor/supabase.js',
   './icon.svg',
   './fmind-logo.png',
   './icon-192.png',

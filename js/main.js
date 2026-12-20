@@ -46,10 +46,10 @@ import {
 import {
   getSession,
   onAuthStateChange,
-  signOut as supabaseSignOut,
-  deleteAccount as supabaseDeleteAccount,
+  signOut as cloudSignOut,
+  deleteAccount as cloudDeleteAccount,
   syncWithCloud,
-} from './supabase-sync.js';
+} from './neon-sync.js';
 import { openConfirmModal, showToast } from './ui-feedback.js';
 import { vToday } from './views/today.js';
 import { vHabits } from './views/habits.js';
@@ -1098,7 +1098,7 @@ document.addEventListener('click', async e => {
       await runCloudSync(true);
       return;
     case 'signout':
-      await supabaseSignOut();
+      await cloudSignOut();
       auth.session = null;
       auth.syncStatus = 'idle';
       auth.lastSyncAt = 0;
@@ -1111,7 +1111,7 @@ document.addEventListener('click', async e => {
         danger: true,
       });
       if (!confirmed) return;
-      const { error } = await supabaseDeleteAccount();
+      const { error } = await cloudDeleteAccount();
       if (error) {
         showToast(t('settings.accountDeleteError'), { type: 'error' });
         return;
@@ -1378,7 +1378,7 @@ void hydrateFromIndexedDB(S).then(recovered => {
   }
 });
 
-// Check Supabase session and trigger initial sync
+// Check Neon session and trigger initial sync
 void getSession().then(session => {
   auth.session = session;
   if (session) {

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mergeStates } from '../js/supabase-sync.js';
+import { mergeStates, syncWithCloud } from '../js/neon-sync.js';
 import { defaultState } from '../js/schema.js';
 import { DICT } from '../js/i18n.js';
 
@@ -108,5 +108,54 @@ describe('sync, i18n, and static link integrity', () => {
     const swPaths = [...swContent.matchAll(/'(\.\/[^']+)'/g)].map(m => m[1]);
     assert.ok(swPaths.length > 10, 'Expected CORE_ASSETS paths in service-worker.js');
     swPaths.forEach(p => checkRel(p, 'service-worker.js'));
+  });
+
+  it('no legacy supabase.co or vendor/supabase.js references remain in HTML/JS files', () => {
+    const filesToCheck = [
+      'index.html',
+      'app.html',
+      'auth.html',
+      'cgu.html',
+      'politique-confidentialite.html',
+      'service-worker.js',
+      ...fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js')).map(f => path.join('js', f)),
+      ...fs.readdirSync(path.join(ROOT, 'js', 'views')).filter(f => f.endsWith('.js')).map(f => path.join('js', 'views', f)),
+    ];
+    for (const rel of filesToCheck) {
+      const content = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+      assert.ok(!content.includes('supabase.co'), `Unexpected supabase.co reference in ${rel}`);
+      assert.ok(!content.includes('vendor/supabase.js'), `Unexpected vendor/supabase.js reference in ${rel}`);
+    }
+  });
+
+  it('syncWithCloud returns offline when navigator.onLine is false and unauthenticated when signed out', async () => {
+    const state = defaultState();
+    const prevNav = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+    const prevFetch = globalThis.fetch;
+    try {
+      Object.defineProperty(globalThis, 'navigator', {
+        value: { onLine: false },
+        configurable: true,
+      });
+      const offlineRes = await syncWithCloud(state);
+      assert.equal(offlineRes.status, 'offline');
+      assert.equal(offlineRes.mergedState, state);
+
+      Object.defineProperty(globalThis, 'navigator', {
+        value: { onLine: true },
+        configurable: true,
+      });
+      globalThis.fetch = async () => new Response(JSON.stringify(null), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+      const unauthRes = await syncWithCloud(state);
+      assert.equal(unauthRes.status, 'unauthenticated');
+      assert.equal(unauthRes.mergedState, state);
+    } finally {
+      globalThis.fetch = prevFetch;
+      if (prevNav) Object.defineProperty(globalThis, 'navigator', prevNav);
+      else delete globalThis.navigator;
+    }
   });
 });
