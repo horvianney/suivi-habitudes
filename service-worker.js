@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fmind-shell-v31';
+const CACHE_NAME = 'fmind-shell-v32';
 const APP_PATH = './app.html';
 
 const CORE_ASSETS = [
