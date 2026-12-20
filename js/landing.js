@@ -1,3 +1,5 @@
+import { registerAppServiceWorker } from './sw-update.js';
+
 (() => {
   const T = {
     fr: {},
@@ -329,7 +331,5 @@
   applyThemePreference();
   apply(detect());
 
-  if (window.isSecureContext && 'serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./service-worker.js').catch(() => {});
-  }
+  registerAppServiceWorker();
 })();

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fmind-shell-v32';
+const CACHE_NAME = 'fmind-shell-v33';
 const APP_PATH = './app.html';
 
 const CORE_ASSETS = [
@@ -18,6 +18,7 @@ const CORE_ASSETS = [
   './js/pomodoro.js',
   './js/neon-sync.js',
   './js/ui-feedback.js',
+  './js/sw-update.js',
   './js/main.js',
   './js/auth.js',
   './js/landing.js',
@@ -42,8 +43,13 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     await cache.addAll(CORE_ASSETS.map(path => new URL(path, self.registration.scope)));
-    await self.skipWaiting();
   })());
+});
+
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    void self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', event => {

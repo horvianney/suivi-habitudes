@@ -149,11 +149,12 @@ Ce fichier journalise les mises à jour applicatives, les décisions techniques 
   - `auth.html` enrichi : onglets segmentés Connexion / Inscription, bouton Afficher / Masquer le mot de passe, indication « 12 caractères minimum. » au-dessus du champ, validation différée après interaction et lien direct pour continuer en mode local.
   - `index.html` enrichi : en-tête collant translucide, aperçus multi-appareils arrondis, cartes de fonctionnalités et étapes numérotées, accordéon FAQ exclusif, nom de créateur mis à jour en **Vianney HOR**, et dictionnaire anglais réécrit.
   - Ajout sobre des contacts : `contact@vianneyhor.com` (FAQ, pied de page et sections Contact des pages `cgu.html` et `politique-confidentialite.html` FR/EN) et `WhatsApp (+228 91 83 95 95)` (`https://wa.me/22891839595`).
-  - Cache PWA `service-worker.js` incrémenté jusqu’à `fmind-shell-v32` (`neon-sync.js` ajouté, `vendor/supabase.js` retiré).
+  - Cache PWA `service-worker.js` incrémenté jusqu’à `fmind-shell-v33` (`neon-sync.js` et `sw-update.js` ajoutés, `vendor/supabase.js` retiré).
+  - Bouton de mise à jour PWA en un clic (`js/sw-update.js`, activation contrôlée via `SKIP_WAITING` dans `service-worker.js`, intégré sur `app.html`, `auth.html` et `index.html` avec sauvegarde des notes en cours avant rechargement).
   - Optimisation conversion de la landing page (`index.html`, `js/landing.js`) : hero en 2 colonnes avec mini-démo interactive (habitudes cliquables `1/3 → 3/3` + minuteur Pomodoro `25:00`), comparatif Avant / Avec F-Mind, tarifs transparents côte à côte (Mode local `0 €` vs Avec compte sync `0 €`), FAQ orientée objections (5 questions) et 125/125 clés FR/EN complètes.
 - **Validation technique** :
   - Audit complet du dépôt et de l’historique Git : aucune clé secrète ni fichier `.env` / `.neon` exposé.
-  - Tests unitaires étendus dans `tests/sync-and-i18n.test.js` (absence de références `supabase.co` / `vendor/supabase.js`, gestion `offline` / `unauthenticated`) : **26/26 tests passent** (`npm test`).
+  - Tests unitaires étendus dans `tests/sync-and-i18n.test.js` (absence de références `supabase.co` / `vendor/supabase.js`, gestion `offline` / `unauthenticated`, cycle de mise à jour contrôlée `SKIP_WAITING`) : **28/28 tests passent** (`npm test`).
   - Test E2E réel contre Neon Auth + Data API (inscription, session, JWT EdDSA, upsert/merge, lecture authentifiée, rejet anonyme HTTP 401, suppression de compte en cascade et invalidation de session).
   - Vérification navigateur sur `index.html` et `auth.html?mode=login` sans erreur console ni violation CSP (onglets, afficher/masquer mot de passe et accordéon FAQ exclusif).
   - Push sur GitHub (`origin/main`, commit `348f81b`).

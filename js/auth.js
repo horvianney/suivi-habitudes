@@ -1,4 +1,5 @@
 import { LANG_KEY, THEME_KEY } from './config.js';
+import { registerAppServiceWorker } from './sw-update.js';
 import { detectLang, setLang } from './i18n.js';
 import {
   getSession,
@@ -459,6 +460,4 @@ getSession()
   })
   .catch(() => render());
 
-if (window.isSecureContext && 'serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./service-worker.js').catch(() => {});
-}
+registerAppServiceWorker();

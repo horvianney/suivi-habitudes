@@ -269,6 +269,9 @@ export const DICT = {
     'status.swReady': 'Application disponible hors ligne.',
     'status.swInsecure': 'Pour l’installation hors ligne, ouvre F-Mind depuis localhost ou une adresse HTTPS.',
     'status.swFailed': 'Le mode hors ligne n’a pas pu être activé. Vérifie le déploiement des fichiers PWA.',
+    'status.updateAvailable': 'Nouvelle mise à jour disponible',
+    'status.updateBtn': 'Mettre à jour',
+    'status.updating': 'Mise à jour…',
 
     'err.storageWrite': 'Impossible d’écrire les données dans ce navigateur (stockage plein ou bloqué).',
     'err.corruptRecovered': 'Des données sauvegardées étaient illisibles : la sauvegarde de secours a été restaurée.',
@@ -545,6 +548,9 @@ export const DICT = {
     'status.swReady': 'App available offline.',
     'status.swInsecure': 'For offline install, open F-Mind over localhost or HTTPS.',
     'status.swFailed': 'Offline mode could not be enabled. Check PWA file deployment.',
+    'status.updateAvailable': 'New update available',
+    'status.updateBtn': 'Update',
+    'status.updating': 'Updating…',
 
     'err.storageWrite': 'Unable to write data in this browser (storage full or blocked).',
     'err.corruptRecovered': 'Saved data was unreadable: the safety backup has been restored.',

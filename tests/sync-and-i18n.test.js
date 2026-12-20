@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mergeStates, syncWithCloud } from '../js/neon-sync.js';
+import { setupServiceWorkerUpdates } from '../js/sw-update.js';
 import { defaultState } from '../js/schema.js';
 import { DICT } from '../js/i18n.js';
 
@@ -157,5 +158,89 @@ describe('sync, i18n, and static link integrity', () => {
       if (prevNav) Object.defineProperty(globalThis, 'navigator', prevNav);
       else delete globalThis.navigator;
     }
+  });
+
+  it('setupServiceWorkerUpdates skips prompt on initial install and reloads once on user-approved update', async () => {
+    const createTarget = () => {
+      const map = new Map();
+      return {
+        addEventListener: (ev, fn) => {
+          if (!map.has(ev)) map.set(ev, new Set());
+          map.get(ev).add(fn);
+        },
+        removeEventListener: (ev, fn) => map.get(ev)?.delete(fn),
+        emit: ev => map.get(ev)?.forEach(fn => fn()),
+      };
+    };
+
+    // 1. Initial install (no active controller yet) -> must NOT prompt
+    const firstSw = {
+      ...createTarget(),
+      controller: null,
+      ready: Promise.resolve(),
+      register: async () => ({
+        ...createTarget(),
+        waiting: { postMessage: () => {} },
+        installing: null,
+      }),
+    };
+    let firstPrompted = false;
+    const h1 = setupServiceWorkerUpdates({
+      swContainer: firstSw,
+      win: { isSecureContext: true, location: { reload: () => {} }, addEventListener: () => {}, removeEventListener: () => {} },
+      doc: { addEventListener: () => {}, removeEventListener: () => {}, visibilityState: 'visible' },
+      checkIntervalMs: 0,
+      onUpdateReady: () => { firstPrompted = true; },
+    });
+    await h1.ready;
+    assert.equal(firstPrompted, false);
+    h1.dispose();
+
+    // 2. Subsequent update (controller exists + waiting worker) -> prompt, post SKIP_WAITING, reload once
+    const messages = [];
+    let reloads = 0;
+    let flushed = false;
+    let capturedApply = null;
+    const waitingWorker = { postMessage: msg => messages.push(msg) };
+    const nextSw = {
+      ...createTarget(),
+      controller: { state: 'activated' },
+      ready: Promise.resolve(),
+      register: async () => ({
+        ...createTarget(),
+        waiting: waitingWorker,
+        installing: null,
+      }),
+    };
+    const h2 = setupServiceWorkerUpdates({
+      swContainer: nextSw,
+      win: { isSecureContext: true, location: { reload: () => { reloads++; } }, addEventListener: () => {}, removeEventListener: () => {} },
+      doc: { addEventListener: () => {}, removeEventListener: () => {}, visibilityState: 'visible' },
+      checkIntervalMs: 0,
+      onBeforeReload: () => { flushed = true; },
+      onUpdateReady: apply => { capturedApply = apply; },
+    });
+    await h2.ready;
+    assert.equal(typeof capturedApply, 'function');
+    // Unrequested controllerchange must not reload
+    nextSw.emit('controllerchange');
+    assert.equal(reloads, 0);
+    // User clicks Update
+    capturedApply();
+    assert.equal(flushed, true);
+    assert.deepEqual(messages, [{ type: 'SKIP_WAITING' }]);
+    // Now controllerchange fires -> reload exactly once
+    nextSw.emit('controllerchange');
+    nextSw.emit('controllerchange');
+    assert.equal(reloads, 1);
+    h2.dispose();
+  });
+
+  it('service-worker.js uses controlled SKIP_WAITING instead of unconditional skipWaiting on install', () => {
+    const swContent = fs.readFileSync(path.join(ROOT, 'service-worker.js'), 'utf8');
+    const installBlock = swContent.match(/addEventListener\('install'[\s\S]*?\}\);/);
+    assert.ok(installBlock, 'Expected install listener in service-worker.js');
+    assert.ok(!installBlock[0].includes('skipWaiting'), 'install must not call skipWaiting unconditionally');
+    assert.ok(swContent.includes("'SKIP_WAITING'"), 'Expected SKIP_WAITING message handler');
   });
 });

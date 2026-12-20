@@ -51,6 +51,7 @@ import {
   syncWithCloud,
 } from './neon-sync.js';
 import { openConfirmModal, showToast } from './ui-feedback.js';
+import { registerAppServiceWorker } from './sw-update.js';
 import { vToday } from './views/today.js';
 import { vHabits } from './views/habits.js';
 import { vPomodoro } from './views/pomodoro.js';
@@ -1341,19 +1342,14 @@ if (window.matchMedia) {
   });
 }
 
-if (!window.isSecureContext || !('serviceWorker' in navigator)) {
-  updateAppStatus('status.swInsecure', false);
-} else {
-  navigator.serviceWorker
-    .register('./service-worker.js')
-    .then(() => navigator.serviceWorker.ready)
-    .then(() => {
-      updateAppStatus(navigator.onLine ? 'status.swReady' : 'status.offline', Boolean(installPrompt));
-    })
-    .catch(() => {
-      updateAppStatus('status.swFailed', false);
-    });
-}
+registerAppServiceWorker({
+  onInsecure: () => updateAppStatus('status.swInsecure', false),
+  onReady: () => {
+    updateAppStatus(navigator.onLine ? 'status.swReady' : 'status.offline', Boolean(installPrompt));
+  },
+  onError: () => updateAppStatus('status.swFailed', false),
+  onBeforeReload: flushPendingNote,
+});
 
 // Initialization
 applyTheme(UI.theme);
