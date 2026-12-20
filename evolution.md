@@ -132,3 +132,30 @@ Ce fichier journalise les mises à jour applicatives, les décisions techniques 
   - `auth.html` enrichi : détection de session existante, mot de passe oublié / réinitialisation, cooldown anti-spam sur le renvoi de code, bascule FR/EN unifiée.
   - Passage aux identifiants `crypto.randomUUID()` et miroir local `IndexedDB`.
   - Ajout de la migration SQL `supabase/migrations/001_initial_schema.sql` (table `fmind_user_data`, RLS strict `auth.uid() = user_id`, RPC `delete_user_account()`).
+
+## 2026-12-20
+
+### Phase 8 — Migration Neon Auth & Data API et refonte professionnelle
+
+- **Migration Supabase → Neon (`calm-hill-68963977` / `F-Mind`, `aws-eu-central-1`)** :
+  - Liaison du projet en local (`.neon` ajouté à `.gitignore`, `.env.local` non versionné).
+  - Remplacement de `supabase/migrations/001_initial_schema.sql` par `neon/migrations/001_initial_schema.sql` appliquée sur `neondb` : table `public.fmind_user_data` (`ON DELETE CASCADE` vers `neon_auth."user"(id)`), trigger `updated_at`, RLS activé (`SELECT`, `INSERT`, `UPDATE`, `DELETE`) limité au rôle `authenticated` via `auth.user_id() = user_id::text` (droits révoqués pour `public` et `anonymous`), et RPC `public.delete_user_account()` (`SECURITY DEFINER`).
+  - Remplacement de `js/supabase-sync.js` par `js/neon-sync.js` : client `fetch` natif sans dépendance pour Neon Auth (Better Auth, cookie `HttpOnly`, cache JWT EdDSA avec rafraîchissement auto via `/token`) et PostgREST Data API, en conservant la fusion `mergeStates` LWW avec tombstones.
+  - Mise à jour de `js/config.js`, `js/auth.js` (support `?token=` pour la réinitialisation), `js/main.js`, `js/i18n.js`, `cgu.html`, `politique-confidentialite.html`, `README.md` et de la CSP `connect-src` dans `app.html` et `auth.html`.
+  - Suppression de `vendor/supabase.js` (-222 Ko) et de l’ancien dossier `supabase/`.
+- **Refonte sobre et professionnelle de l’accueil et de l’authentification** :
+  - Refonte complète de `index.html` / `js/landing.js` et `auth.html` / `js/auth.js` dans un style calme et épuré aligné sur `css/app.css` (thèmes clair / sombre / système et typographie système sans-serif).
+  - Suppression des éléments pixel/RPG et des polices `landing/press-start-2p.ttf` et `landing/vt323.ttf` (-262 Ko).
+  - `auth.html` enrichi : onglets segmentés Connexion / Inscription, bouton Afficher / Masquer le mot de passe, indication « 12 caractères minimum. » au-dessus du champ, validation différée après interaction et lien direct pour continuer en mode local.
+  - `index.html` enrichi : en-tête collant translucide, aperçus multi-appareils arrondis, cartes de fonctionnalités et étapes numérotées, accordéon FAQ exclusif, nom de créateur mis à jour en **Vianney HOR**, et dictionnaire anglais réécrit.
+  - Ajout sobre des contacts : `contact@vianneyhor.com` (FAQ, pied de page et sections Contact des pages `cgu.html` et `politique-confidentialite.html` FR/EN) et `WhatsApp (+228 91 83 95 95)` (`https://wa.me/22891839595`).
+  - Cache PWA `service-worker.js` incrémenté jusqu’à `fmind-shell-v31` (`neon-sync.js` ajouté, `vendor/supabase.js` retiré).
+- **Validation technique** :
+  - Tests unitaires étendus dans `tests/sync-and-i18n.test.js` (absence de références `supabase.co` / `vendor/supabase.js`, gestion `offline` / `unauthenticated`) : **26/26 tests passent** (`npm test`).
+  - Test E2E réel contre Neon Auth + Data API (inscription, session, JWT EdDSA, upsert/merge, lecture authentifiée, rejet anonyme HTTP 401, suppression de compte en cascade et invalidation de session).
+  - Vérification navigateur sur `index.html` et `auth.html?mode=login` sans erreur console ni violation CSP (onglets, afficher/masquer mot de passe et accordéon FAQ exclusif).
+  - Push sur GitHub (`origin/main`, commit `348f81b`).
+- **Prochaines étapes prévues** :
+  - Achat du nom de domaine et déploiement HTTPS (avec ajout du domaine dans **Neon Console → Better Auth → Trusted domains**).
+  - Évaluer un proxy sur le même domaine pour éviter tout blocage de cookies tiers sur Safari / iOS.
+  - Ajouter 2 ou 3 habitudes d’exemple cliquables au premier lancement.
