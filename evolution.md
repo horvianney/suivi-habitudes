@@ -163,3 +163,16 @@ Ce fichier journalise les mises à jour applicatives, les décisions techniques 
   - Achat du nom de domaine et déploiement HTTPS (avec ajout du domaine dans **Neon Console → Better Auth → Trusted domains**).
   - Évaluer un proxy sur le même domaine pour éviter tout blocage de cookies tiers sur Safari / iOS.
   - Ajouter 2 ou 3 habitudes d’exemple cliquables au premier lancement.
+
+## 2026-12-21
+
+### Phase 9 — Optimisation Mobile-First & Audit de sécurité
+
+- **Architecture Mobile-First (`css/app.css`)** :
+  - Passage d’une base desktop à une base mobile (`0px+`) avec montée progressive par `min-width` (`821px`, `1000px`, `1200px`).
+  - Support complet `100dvh`, marges `env(safe-area-inset-*)` sur la barre de navigation fixe inférieure et les bannières, `scroll-padding-bottom` pour éviter le masquage au focus clavier.
+  - Prévention du zoom automatique iOS (saisies à `16px` sur mobile), cibles tactiles ≥ `44px` sur `@media (pointer: coarse)`, et grilles d’habitudes adaptées sur petit écran (`7` colonnes × 2 rangées pour 14 jours, `6` colonnes pour 30 jours).
+  - Cache PWA `service-worker.js` incrémenté à `fmind-shell-v35`.
+- **Audit de sécurité complet** :
+  - Test d’intrusion RLS en direct sur Neon PostgreSQL (`User A` vs `User B` + anonyme) : isolation inter-utilisateurs (`SELECT`, `INSERT` forgé `403`, `UPDATE`, `DELETE`) et blocage anonyme de `rpc/delete_user_account` (`401`) validés.
+  - Vérification navigateur mobile (`390×844`) et desktop (`1280×800`) sans débordement horizontal, zéro erreur console et zéro violation CSP ; **29/29 tests passent** (`npm test`).
