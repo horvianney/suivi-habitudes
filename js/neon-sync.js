@@ -28,7 +28,6 @@ function readStoredAuth() {
     if (!parsed || typeof parsed !== 'object') return null;
     if (!parsed.user || typeof parsed.user !== 'object') return null;
     return {
-      token: typeof parsed.token === 'string' && parsed.token ? parsed.token : '',
       user: parsed.user,
     };
   } catch {
@@ -41,11 +40,15 @@ function writeStoredAuth(authObj) {
   if (!store) return;
   try {
     if (authObj && authObj.user) {
+      // Only persist non-sensitive user metadata for offline display; auth relies on HttpOnly cookie
       store.setItem(
         AUTH_STORAGE_KEY,
         JSON.stringify({
-          token: authObj.token || '',
-          user: authObj.user,
+          user: {
+            id: authObj.user.id || '',
+            email: authObj.user.email || '',
+            name: authObj.user.name || '',
+          },
         })
       );
     } else {
@@ -72,7 +75,7 @@ function ensureStorageListener() {
     if (event.key !== AUTH_STORAGE_KEY) return;
     cachedJwt = null;
     const stored = readStoredAuth();
-    notifyAuthListeners(stored ? { user: stored.user, token: stored.token, session: null } : null);
+    notifyAuthListeners(stored ? { user: stored.user, token: '', session: null } : null);
   });
 }
 
@@ -84,7 +87,7 @@ function setActiveSession(session, { notify = true } = {}) {
       token: session.token || session.session?.token || '',
       session: session.session || null,
     };
-    writeStoredAuth(normalized);
+    writeStoredAuth({ user: normalized.user });
     if (notify) notifyAuthListeners(normalized);
     else currentSessionCache = normalized;
     return normalized;
@@ -132,8 +135,7 @@ function extractError(data, status) {
 }
 
 async function authRequest(path, { method = 'GET', body, token } = {}) {
-  const stored = readStoredAuth();
-  const bearer = token !== undefined ? token : stored?.token || '';
+  const bearer = token !== undefined ? token : currentSessionCache?.token || '';
   const headers = {
     Accept: 'application/json',
   };
@@ -155,10 +157,8 @@ async function authRequest(path, { method = 'GET', body, token } = {}) {
     (data?.session && typeof data.session.token === 'string' && data.session.token) ||
     '';
 
-  if (response.ok && nextToken && stored && stored.user && data?.user) {
-    // Will be persisted by caller via setActiveSession
-  } else if (response.ok && nextToken && stored && stored.user && path !== '/sign-out') {
-    writeStoredAuth({ token: nextToken, user: stored.user });
+  if (response.ok && nextToken && currentSessionCache && path !== '/sign-out') {
+    currentSessionCache = { ...currentSessionCache, token: nextToken };
   }
 
   if (!response.ok) {
@@ -325,7 +325,7 @@ export function mergeStates(localRaw, remoteRaw) {
 export async function getSession() {
   const stored = readStoredAuth();
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-    return stored ? { user: stored.user, token: stored.token, session: null, offline: true } : null;
+    return stored ? { user: stored.user, token: '', session: null, offline: true } : null;
   }
   try {
     const res = await authRequest('/get-session', { method: 'GET' });
@@ -334,7 +334,7 @@ export async function getSession() {
       return null;
     }
     if (res.error) {
-      return stored ? { user: stored.user, token: stored.token, session: null, offline: true } : null;
+      return stored ? { user: stored.user, token: '', session: null, offline: true } : null;
     }
     const user = res.data?.user || null;
     const sessionObj = res.data?.session || null;
@@ -342,10 +342,10 @@ export async function getSession() {
       setActiveSession(null);
       return null;
     }
-    const token = res.token || sessionObj?.token || stored?.token || '';
+    const token = res.token || sessionObj?.token || currentSessionCache?.token || '';
     return setActiveSession({ user, session: sessionObj, token }, { notify: false });
   } catch {
-    return stored ? { user: stored.user, token: stored.token, session: null, offline: true } : null;
+    return stored ? { user: stored.user, token: '', session: null, offline: true } : null;
   }
 }
 

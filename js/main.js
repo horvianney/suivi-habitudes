@@ -1297,6 +1297,11 @@ document.addEventListener('change', async e => {
   }
   if (target.id !== 'importFile' || !target.files.length) return;
   const file = target.files[0];
+  if (file.size > 5 * 1024 * 1024) {
+    showToast(t('settings.importTooLarge'), { type: 'error' });
+    target.value = '';
+    return;
+  }
   try {
     const checked = validateData(JSON.parse(await file.text()));
     if (!checked.ok) {

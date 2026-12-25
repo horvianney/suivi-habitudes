@@ -176,3 +176,9 @@ Ce fichier journalise les mises à jour applicatives, les décisions techniques 
 - **Audit de sécurité complet** :
   - Test d’intrusion RLS en direct sur Neon PostgreSQL (`User A` vs `User B` + anonyme) : isolation inter-utilisateurs (`SELECT`, `INSERT` forgé `403`, `UPDATE`, `DELETE`) et blocage anonyme de `rpc/delete_user_account` (`401`) validés.
   - Vérification navigateur mobile (`390×844`) et desktop (`1280×800`) sans débordement horizontal, zéro erreur console et zéro violation CSP ; **29/29 tests passent** (`npm test`).
+- **Durcissement sécurité (suite à l’audit)** :
+  - Retrait du `token` de session dans `localStorage` (`js/neon-sync.js`) : seules les métadonnées utilisateur non sensibles restent en cache hors ligne, l’authentification s’appuyant exclusivement sur le cookie `HttpOnly`.
+  - Neutralisation des préfixes de formules CSV (`=`, `+`, `-`, `@`, `\t`, `\r`) dans `csvCell()` (`js/utils.js`).
+  - Rejet des clés réservées de prototype (`__proto__`, `constructor`, `prototype`) dans `validCategoryName()` et `Object.create(null)` pour `categoryColors` (`js/schema.js`).
+  - Plafond de `5 Mo` à l’import de fichiers JSON (`js/main.js`, `js/i18n.js`).
+  - Cache PWA `service-worker.js` incrémenté à `fmind-shell-v36` ; **31/31 tests passent**.

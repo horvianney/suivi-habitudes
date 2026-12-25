@@ -31,7 +31,7 @@ export const defaultDeleted = () => ({ habits: {}, acts: {}, notes: {} });
 
 export const defaultState = () => ({
   categories: DEFAULT_CATS.slice(),
-  categoryColors: {},
+  categoryColors: Object.create(null),
   habits: [],
   acts: [],
   run: null,
@@ -84,7 +84,7 @@ export function validateData(value) {
   }
   if (!categories.length) errors.push('empty_categories');
 
-  const categoryColors = {};
+  const categoryColors = Object.create(null);
   if (value.categoryColors !== undefined) {
     if (!isPlainObject(value.categoryColors)) {
       errors.push('invalid_category_colors');

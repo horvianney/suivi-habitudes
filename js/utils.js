@@ -29,11 +29,14 @@ export function validDateKey(v) {
   return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
 }
 
+const RESERVED_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
 export const validCategoryName = value =>
   typeof value === 'string' &&
   value.trim() === value &&
   value.length > 0 &&
   value.length <= 40 &&
+  !RESERVED_KEYS.has(value) &&
   !/[\u0000-\u001f\u007f]/.test(value);
 
 export const categoryKey = value => value.normalize('NFKC').toLocaleLowerCase('fr-FR');
@@ -200,8 +203,9 @@ export function computeManualActivityRange(dateKey, totalMinutes, now = Date.now
 }
 
 function csvCell(value) {
-  const str = String(value ?? '');
-  const escaped = str.replace(/"/g, '""');
+  const raw = String(value ?? '');
+  const neutralized = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  const escaped = neutralized.replace(/"/g, '""');
   return /[",\r\n]/.test(escaped) ? `"${escaped}"` : escaped;
 }
 

@@ -283,4 +283,11 @@ describe('sync, i18n, and static link integrity', () => {
     assert.equal(withoutDiag.subject, '[F-Mind] Idée');
     assert.equal(withoutDiag.body, 'Add weekly summary');
   });
+
+  it('neon-sync.js never persists session tokens in localStorage', () => {
+    const syncContent = fs.readFileSync(path.join(ROOT, 'js', 'neon-sync.js'), 'utf8');
+    const writeBlock = syncContent.match(/function writeStoredAuth[\s\S]*?\n\}/);
+    assert.ok(writeBlock, 'Expected writeStoredAuth in js/neon-sync.js');
+    assert.ok(!writeBlock[0].includes('token'), 'writeStoredAuth must not persist tokens in localStorage');
+  });
 });

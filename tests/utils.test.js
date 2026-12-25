@@ -2,6 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   validDateKey,
+  validCategoryName,
   validEntityId,
   uid,
   dk,
@@ -120,5 +121,21 @@ describe('utils', () => {
     assert.ok(csv.startsWith('\uFEFFid,date,start,end,duration_minutes,category,label'));
     assert.ok(csv.includes('"Say ""hi"", world"'));
     assert.ok(csv.includes(',60,Code,'));
+  });
+
+  it('activitiesToCsv neutralizes CSV formula injection prefixes and validCategoryName rejects prototype keys', () => {
+    const csv = activitiesToCsv([
+      { id: '1', label: '=cmd|"/C calc"!A0', cat: '+SUM(1,2)', start: 1700000000000, end: 1700003600000 },
+      { id: '2', label: '@evil', cat: '-1+1', start: 1700000000000, end: 1700003600000 },
+    ]);
+    assert.ok(csv.includes("'=cmd|"));
+    assert.ok(csv.includes("'+SUM(1,2)"));
+    assert.ok(csv.includes("'@evil"));
+    assert.ok(csv.includes("'-1+1"));
+
+    assert.equal(validCategoryName('__proto__'), false);
+    assert.equal(validCategoryName('constructor'), false);
+    assert.equal(validCategoryName('prototype'), false);
+    assert.equal(validCategoryName('Code'), true);
   });
 });
